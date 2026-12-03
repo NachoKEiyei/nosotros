@@ -184,7 +184,13 @@ button.dc.td{border-color:var(--ac)}button.dc.sl{background:var(--ac);color:var(
 .g-c4{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:380px;margin:14px auto;padding:8px;border-radius:20px;background:color-mix(in srgb,var(--ac2) 60%,var(--sf))}
 .g-c4 button{display:flex;flex-direction:column;gap:5px;padding:0;border:0;background:none}
 .cc{display:block;aspect-ratio:1;border-radius:50%;background:var(--sf);box-shadow:inset 0 2px 4px rgba(0,0,0,.15)}.cc.x{background:var(--ac)}.cc.o{background:#f6c445}
+.g-b button,.g-rps button,.g-c4 button{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;outline:none}
+.g-b button:focus,.g-b button:focus-visible,.g-rps button:focus,.g-c4 button:focus{outline:none;box-shadow:none}
+html,body{overscroll-behavior-y:contain}
 .g-mem{grid-template-columns:repeat(4,1fr)}
+.g-mem button img{display:block;width:100%;height:100%;object-fit:contain;padding:9%;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.g-mem button img.ph{padding:0;object-fit:cover;border-radius:12px}
+.g-mem button.up:has(img){padding:0;overflow:hidden}
 .g-mem button{aspect-ratio:1;font-size:2rem;line-height:1;padding:0;border-radius:16px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:transparent}
 .g-mem button.up{background:var(--sf);color:var(--fg);border:2px solid var(--bd)}.g-mem button.dn{opacity:.55;border-color:var(--ac)}
 .g-rps{display:flex;gap:10px;justify-content:center;margin:16px 0}
@@ -322,6 +328,40 @@ button.dc.td{border-color:var(--ac)}button.dc.sl{background:var(--ac);color:var(
 .kmbb{position:absolute;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;border:2px solid #fff;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(150,215,255,.3));box-shadow:0 0 0 1px rgba(70,150,215,.45);animation:kmbb 1.6s ease-out forwards}
 @keyframes kmbb{0%{opacity:0;transform:translateY(10px) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1.2)}}
 @media (prefers-reduced-motion:reduce){.kmzz b,.kmbb,.kmdrl,.kmfrog.zz img{animation:none}}
+
+/* === cartas de memoria mejoradas === */
+.g-b.g-mem{perspective:800px;gap:10px;max-width:360px}
+.g-b.g-mem button{position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.38),transparent 55%),linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 4px 0 color-mix(in srgb,var(--ac) 60%,#000),0 8px 14px rgba(0,0,0,.16);transition:transform .12s,box-shadow .12s}
+.g-b.g-mem button:not(.up)::before{content:"";position:absolute;inset:6px;border-radius:13px;border:2px dashed rgba(255,255,255,.6);background:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 6px,transparent 6px 12px)}
+.g-b.g-mem button:not(.up)::after{content:"♥";position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.25)}
+.g-b.g-mem button:not(.up):active{transform:translateY(3px) scale(.97);box-shadow:0 1px 0 color-mix(in srgb,var(--ac) 60%,#000),0 3px 8px rgba(0,0,0,.16)}
+.g-b.g-mem button.up{background:var(--sf);border:2px solid var(--bd);box-shadow:0 4px 0 var(--bd),0 8px 14px rgba(0,0,0,.1)}
+.g-b.g-mem button.fl{animation:mflip .38s ease-out}
+.g-b.g-mem button.dn{opacity:.95;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 35%,transparent),0 0 18px color-mix(in srgb,var(--ac) 50%,transparent)}
+.g-b.g-mem button.mt{animation:mpop .5s}
+@keyframes mflip{0%{transform:rotateY(90deg) scale(.92)}100%{transform:none}}
+@keyframes mpop{0%{transform:scale(1)}40%{transform:scale(1.12) rotate(-3deg)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.g-b.g-mem button.fl,.g-b.g-mem button.mt{animation:none}}
+
+/* === Hilos (carretes) === */
+.hl{max-width:430px;margin:10px auto}
+.hl-b{position:relative;width:100%;aspect-ratio:9/10;border-radius:14px;background-color:#b9795a;background-image:linear-gradient(rgba(0,0,0,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.14) 1px,transparent 1px);background-size:11.111% 10%;box-shadow:inset 0 0 0 4px #8a5238,0 6px 0 #3d2418;touch-action:none;overflow:hidden;-webkit-user-select:none;user-select:none}
+.hl-p{position:absolute;padding:3px 1px;transition:left .12s,top .13s ease-in;cursor:grab}
+.hl-p.drag{z-index:3;filter:brightness(1.1)}
+.hl-p i{display:block;position:relative;height:100%;border-radius:6px;background:repeating-linear-gradient(100deg,rgba(255,255,255,.2) 0 3px,rgba(0,0,0,.08) 3px 6px),var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),0 2px 2px rgba(0,0,0,.25)}
+.hl-p i::before,.hl-p i::after{content:"";position:absolute;top:-1px;bottom:-1px;width:8px;border-radius:3px;background:#f0aa68;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.hl-p i::before{left:0}.hl-p i::after{right:0}
+.hl-p.out{animation:hlout .35s forwards;pointer-events:none}
+@keyframes hlout{40%{filter:brightness(2)}100%{transform:scale(.3);opacity:0}}
+.hl-pw{display:flex;align-items:center;gap:8px;margin-top:14px}
+.hl-bar{flex:1;height:24px;border-radius:12px;background:color-mix(in srgb,var(--ac2) 35%,var(--sf));border:1.5px solid var(--bd);overflow:hidden;position:relative}
+.hl-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+.hl-bar span{position:absolute;inset:0;text-align:center;font-size:.8rem;line-height:22px;font-weight:600}
+#hpk{display:flex;align-items:center;gap:6px;padding:6px 12px;font-weight:700}
+#hpk img{width:28px;height:28px;object-fit:contain}
+#hpk.on{animation:hlpulse 1s infinite}
+@keyframes hlpulse{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#hpk.on{animation:none}.hl-p{transition:none}}
 </style></head><body>
 <div id="app"></div><div id="fr"></div><div id="md"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -554,7 +594,7 @@ function cfgV(){
  <button class="bigb alt" data-a="stm:">Poner stickers en las páginas</button>
  <div class="sg">${data.stickers.filter(x=>di(x.src)).map(x=>`<div><img src="${esc(x.src)}" alt=""><button class="x" data-a="ds2:" data-i="${x.id}" data-o="✕">✕</button></div>`).join('')}</div>`}
 let ready=0;
-function render(force){if(drag){pend=1;return}if(V=='kerman'&&!force&&document.getElementById('kmStage')){kmUpd();return}if(V=='game'&&gm&&gm.g=='snake'&&gm.run&&!force){pend=1;return}if(V=='spot'&&sd&&$('#s_n'))sd=rd();if(V=='memories'&&mm&&$('#mm_t'))mm=rdMm();if(V=='vault'&&vt&&vt.open&&$('#vs_t'))vt.f=rdVt();if(V=='roulette'&&rl&&rl.spin){pend=1;return}if(V=='cal'&&ev&&$('#cal_t'))ev=rdEv();
+function render(force){if(drag){pend=1;return}if(V=='kerman'&&!force&&document.getElementById('kmStage')){kmUpd();return}if(V=='game'&&gm&&(gm.g=='snake'||gm.g=='hilos')&&gm.run&&!force){pend=1;return}if(V=='spot'&&sd&&$('#s_n'))sd=rd();if(V=='memories'&&mm&&$('#mm_t'))mm=rdMm();if(V=='vault'&&vt&&vt.open&&$('#vs_t'))vt.f=rdVt();if(V=='roulette'&&rl&&rl.spin){pend=1;return}if(V=='cal'&&ev&&$('#cal_t'))ev=rdEv();
  const a=document.activeElement;
  if(!force&&a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.value&&!a.closest('.md')){pend=1;return}
  pend=0;
@@ -743,6 +783,7 @@ Object.assign(IC,{
  trophy:_i('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a1.5 1.5 0 0 0 0 4H8M16 6h2.5a1.5 1.5 0 0 1 0 4H16"/><path d="M12 13v4M9 17h6M8 20h8"/>')
 });
 
+Object.assign(IC,{g_hilos:_i('<path d="M6 6v12M18 6v12"/><rect x="6" y="8.5" width="12" height="7" rx="1"/><path d="M9.5 8.5v7M13 8.5v7"/>')});
 Object.assign(IC,{g_bub:_i('<circle cx="8.5" cy="14.5" r="5"/><circle cx="16.5" cy="8" r="3.8"/><circle cx="17" cy="17.5" r="2.4"/><path d="M6.4 12.8a2.6 2.6 0 0 1 1.8-1.5"/>')});
 
 /* ---- puntos y KermanCoins ---- */
@@ -752,8 +793,8 @@ function award(k,p){ // los puntos se acumulan; se cambian por KermanCoins en la
  else locP(k,{pts:PTS(k)+p});
  return 0}
 /* dificultad: más difícil = más puntos */
-const GLV={mem:1,hang:1,snake:1,bub:1},LVN=['Fácil','Medio','Difícil'],LVM=[1,1.5,2];
-const LVD={mem:['12 cartas (6 parejas)','16 cartas (8 parejas)','32 cartas (16 parejas)'],hang:['Palabras cortas, con pista','Palabras medianas, con pista','Palabras largas y sin pista'],snake:['Velocidad tranquila','Velocidad normal','Velocidad rápida'],bub:['4 colores · las burbujas bajan despacio','5 colores · bajan a ritmo normal','6 colores · bajan rápido']};
+const GLV={mem:1,hang:1,snake:1,bub:1,hilos:1},LVN=['Fácil','Medio','Difícil'],LVM=[1,1.5,2];
+const LVD={mem:['12 cartas (6 parejas)','16 cartas (8 parejas)','32 cartas (16 parejas)'],hang:['Palabras cortas, con pista','Palabras medianas, con pista','Palabras largas y sin pista'],hilos:['Sube una fila nueva cada 4 movimientos','Sube una fila nueva cada 3 movimientos','Sube una fila nueva cada 2 movimientos'],snake:['Velocidad tranquila','Velocidad normal','Velocidad rápida'],bub:['4 colores · las burbujas bajan despacio','5 colores · bajan a ritmo normal','6 colores · bajan rápido']};
 const lvp=p=>Math.round(p*(gm&&gm.lv!=null?LVM[gm.lv]:1));
 const loadLv=g=>{try{const v=+(JSON.parse(localStorage.getItem('nos-lv')||'{}')[g]);return v>=0&&v<=2?v:1}catch(e){return 1}};
 const saveLv=(g,v)=>{try{const o=JSON.parse(localStorage.getItem('nos-lv')||'{}');o[g]=v;localStorage.setItem('nos-lv',JSON.stringify(o))}catch(e){}};
@@ -765,6 +806,7 @@ function payout(w){
 const ttl=r=>r=='draw'?'¡Empate!':gm.mode=='cpu'?(r=='me'?'¡Ganaste!':'Ganó la compu'):'¡Ganó '+pname(r=='me'?me:oth())+'!';
 const emo=r=>r=='draw'?'🤝':gm.mode=='cpu'&&r!='me'?'🤖':'🎉';
 function finish(title,L,em){
+ try{localStorage.removeItem('nos-gm')}catch(e){}
  if(!gm||gm.res)return;
  L.forEach(l=>{l.c=award(l.k,l.p)});
  gm.res={title,emoji:em||'🎉',L};gm.over=1;render(1)}
@@ -776,6 +818,7 @@ function gmBusy(){
  if(!gm||gm.setup||gm.over||gm.res)return false;
  switch(gm.g){
   case'bub':case'snake':return true;
+  case'hilos':return gm.mv>0;
   case'mem':return gm.mv>0;
   case'hang':return gm.ph=='play';
   case'ttt':case'c4':return gm.b.some(Boolean);
@@ -783,6 +826,7 @@ function gmBusy(){
  }return false}
 function gmPay(){
  const g=gm.g,Z='🏳️';
+ if(g=='hilos')return['Te rendiste · Filas completas: '+gm.sc,[{k:me,p:lvp(Math.min(30,Math.floor(gm.sc*1.5)))}],Z];
  if(g=='bub')return['Te rendiste · Burbujas: '+gm.sc,[{k:me,p:lvp(Math.min(30,Math.floor(gm.sc/6)))}],Z];
  if(g=='snake')return['Te rendiste · Puntaje: '+gm.sc+(gm.sc==1?' manzana':' manzanas'),[{k:me,p:lvp(Math.min(30,gm.sc))}],Z];
  if(g=='mem'&&gm.mode=='cpu'){const f=gm.c.filter(c=>c.d).length/2;return['Te rendiste · '+f+' de '+gm.np+' parejas',[{k:me,p:lvp(Math.floor(f/gm.np*5))}],Z]}
@@ -809,9 +853,10 @@ const GAMES=[
  {id:'rps',e:'✂️',t:'Piedra, papel o tijera',d:'Gana quien llegue a 3 rondas',m:'Los dos'},
  {id:'hang',e:'🔤',t:'Ahorcado',d:'Adivina la palabra',m:'Solo o los dos'},
  {id:'snake',e:'🐍',t:'Culebrita',d:'Come y crece sin chocar',m:'Solo'},
- {id:'bub',e:'🫧',t:'Burbujas',d:'Junta 3 del mismo color y revienta todo antes de que bajen',m:'Solo'}];
+ {id:'bub',e:'🫧',t:'Burbujas',d:'Junta 3 del mismo color y revienta todo antes de que bajen',m:'Solo'},
+ {id:'hilos',e:'🧶',t:'Hilos',d:'Desliza los carretes y completa filas',m:'Solo'}];
 const DUO=[['duo','Los dos, por turnos']];
-const GMODES={ttt:DUO,c4:DUO,mem:[['cpu','Yo solo'],['duo','Los dos, por turnos']],rps:[['duo','Los dos, pasándose el celular']],hang:[['cpu','Yo solo'],['duo1','Yo pongo la palabra'],['duo2','Yo adivino']],snake:[['cpu','Empezar']],bub:[['cpu','Empezar']]};
+const GMODES={ttt:DUO,c4:DUO,mem:[['cpu','Yo solo'],['duo','Los dos, por turnos']],rps:[['duo','Los dos, pasándose el celular']],hang:[['cpu','Yo solo'],['duo1','Yo pongo la palabra'],['duo2','Yo adivino']],snake:[['cpu','Empezar']],bub:[['cpu','Empezar']],hilos:[['cpu','Empezar']]};
 let mkOpen=0; // marcador flotante abierto
 function topV(){
  const L=['y','e'].map(k=>({k,p:PTS(k),c:COINS(k)})),
@@ -1202,13 +1247,13 @@ if(window.KERMAN)kmReady();
 
 /* ---- empezar / jugar ---- */
 function openGame(id){if(!me){toast('Primero toca quién eres 👆');return}gm={g:id,setup:1,lvSel:loadLv(id)};V='game';render(1)}
-function startMode(m){const g=gm.g,sel=gm.lvSel??1;gm={g,mode:m,lvSel:sel,lv:(GLV[g]&&!(g=='hang'&&m!='cpu'))?sel:null};({ttt:iTtt,c4:iC4,mem:iMem,rps:iRps,hang:iHang,snake:iSnake,bub:iBub})[g]();render(1);if(g=='snake')snakeGo();if(g=='bub')bubGo()}
+function startMode(m){const g=gm.g,sel=gm.lvSel??1;gm={g,mode:m,lvSel:sel,lv:(GLV[g]&&!(g=='hang'&&m!='cpu'))?sel:null};({ttt:iTtt,c4:iC4,mem:iMem,rps:iRps,hang:iHang,snake:iSnake,bub:iBub,hilos:iHilos})[g]();render(1);if(g=='snake')snakeGo();if(g=='bub')bubGo()}
 function gPlay(v){({ttt:pTtt,c4:pC4,mem:pMem,rps:pRps,hang:pHang})[gm.g](gm.g=='ttt'||gm.g=='c4'||gm.g=='mem'?+v:v)}
 function gameV(){
  if(!gm)return hd('Juegos',1);
  const g=GAMES.find(x=>x.id==gm.g);
  if(gm.setup)return hd(g.t,1)+`<div class="card" style="text-align:center"><i class="ic" style="margin:0 auto 10px">${IC['g_'+g.id]}</i><p style="margin:6px 0">${esc(g.d)}.</p><p class="mu">Juegas como <b>${esc(pname(me))}</b>${GMODES[gm.g].length>1?'. ¿Cómo quieres jugar?':''}</p>${lvUI(gm.g)}<div style="display:grid;gap:10px;max-width:340px;margin:14px auto 0">${GMODES[gm.g].map(([k,l])=>`<button class="bigb" data-a="zm:${k}">${l}</button>`).join('')}</div></div>`;
- return hd(g.t,1)+({ttt:gTtt,c4:gC4,mem:gMem,rps:gRps,hang:gHang,snake:gSnake,bub:gBub})[gm.g]()+(gm.res?resMd():gm.ask?askMd():'')}
+ return hd(g.t,1)+({ttt:gTtt,c4:gC4,mem:gMem,rps:gRps,hang:gHang,snake:gSnake,bub:gBub,hilos:gHilos})[gm.g]()+(gm.res?resMd():gm.ask?askMd():'')}
 
 /* ---- tres en raya ---- */
 const L3=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -1235,8 +1280,18 @@ function gC4(){const X=pname(me),O=pname(oth()),dot=c=>`<i class="cc ${c}" style
  return stt(gm.over?'&nbsp;':`Turno de <b>${esc(gm.t=='X'?X:O)}</b> ${dot(gm.t=='X'?'x':'o')}`)+`<div class="g-c4">${[0,1,2,3,4,5,6].map(c=>`<button data-a="zc:${c}" aria-label="Columna ${c+1}">${[0,1,2,3,4,5].map(r=>`<i class="cc ${gm.b[r*7+c]=='X'?'x':gm.b[r*7+c]=='O'?'o':''}"></i>`).join('')}</button>`).join('')}</div>`+stt(`${dot('x')} ${esc(X)} · ${dot('o')} ${esc(O)}`)}
 
 /* ---- memoria ---- */
-const MEMO='🌸 🐱 🍓 🎈 ⭐ 🍀 🦋 🍩 🌙 🎧 🧸 🍒 🐼 🌈 🍪 🦄'.split(' ');
-function iMem(){const np=[6,8,16][gm.lv??1];gm.np=np;const e=MEMO.slice().sort(()=>Math.random()-.5).slice(0,np);gm.c=[...e,...e].sort(()=>Math.random()-.5).map(x=>({e:x,f:0,d:0}));gm.s=[];gm.mv=0;gm.t='me';gm.sc={me:0,oth:0};gm.lock=0}
+/* Iconos de "nosotros": imágenes en la carpeta iconos/ (junto a index.html). Hacen falta 16.
+   Para cambiar uno, reemplaza el archivo con el mismo nombre. Las fotos con fondo (ph) se muestran a tarjeta completa. */
+const MEMO=Array.from({length:16},(_,i)=>'iconos/m'+String(i+1).padStart(2,'0')+'.webp');
+const MPH=['iconos/m11.webp','iconos/m12.webp'];
+const mFace=e=>e.startsWith('iconos/')?`<img src="${e}" alt="" draggable="false" class="${MPH.includes(e)?'ph':''}">`:e;
+const memCards=()=>{const pu=window.__mu||[],pd=window.__md||[];const h=gm.c.map((c,i)=>{const up=c.f||c.d;return `<button class="${up?'up':''} ${c.d?'dn':''} ${up&&!pu[i]?'fl':''} ${c.d&&!pd[i]?'mt':''}" data-a="zc:${i}">${up?mFace(c.e):''}</button>`}).join('');window.__mu=gm.c.map(c=>!!(c.f||c.d));window.__md=gm.c.map(c=>!!c.d);return h};
+const mPre=()=>MEMO.forEach(u=>{const i=new Image();i.src=u});
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const MCOLS=4; // columnas del tablero de memoria
+function iMem(){const np=[6,8,16][gm.lv??1];gm.np=np;const e=shuf(MEMO).slice(0,np);let L,t=0;
+ do{L=shuf([...e,...e]);t++}while(t<500&&L.some((x,i)=>(i%MCOLS<MCOLS-1&&L[i+1]==x)||(i+MCOLS<L.length&&L[i+MCOLS]==x)));
+ gm.c=L.map(x=>({e:x,f:0,d:0}));mPre();gm.s=[];gm.mv=0;gm.t='me';gm.sc={me:0,oth:0};gm.lock=0}
 function memEnd(){
  if(gm.mode=='cpu'){const m=gm.mv,np=gm.np,p=lvp(m<=np*1.5?10:m<=np*2?7:m<=np*2.75?5:3);finish('¡Encontraste todas!',[{k:me,p}],'🎉');return}
  const r=gm.sc.me==gm.sc.oth?'draw':gm.sc.me>gm.sc.oth?'me':'oth';finish(ttl(r)+` (${gm.sc.me}–${gm.sc.oth})`,payout(r),'🎉')}
@@ -1248,7 +1303,7 @@ function pMem(i){
  if(gm.c[a].e==gm.c[b].e){gm.c[a].d=gm.c[b].d=1;gm.sc[gm.t]++;gm.s=[];if(gm.c.every(x=>x.d))memEnd();else render(1)}
  else{gm.lock=1;render(1);setTimeout(()=>{if(gm!==G)return;G.c[a].f=G.c[b].f=0;G.s=[];G.lock=0;if(G.mode!='cpu')G.t=G.t=='me'?'oth':'me';render(1)},850)}}
 function gMem(){const duo=gm.mode!='cpu',t=gm.t=='me'?me:oth();
- return stt(duo?`<b>${esc(pname(me))}</b> ${gm.sc.me} — ${gm.sc.oth} <b>${esc(pname(oth()))}</b><br>Turno de <b>${esc(pname(t))}</b>`:`Movimientos: <b>${gm.mv}</b> · Parejas: <b>${gm.c.filter(x=>x.d).length/2}</b>/${gm.np}`)+`<div class="g-b g-mem${gm.np>8?' big':''}">${gm.c.map((c,i)=>`<button class="${c.f||c.d?'up':''} ${c.d?'dn':''}" data-a="zc:${i}">${c.f||c.d?c.e:'?'}</button>`).join('')}</div>`}
+ return stt(duo?`<b>${esc(pname(me))}</b> ${gm.sc.me} — ${gm.sc.oth} <b>${esc(pname(oth()))}</b><br>Turno de <b>${esc(pname(t))}</b>`:`Movimientos: <b>${gm.mv}</b> · Parejas: <b>${gm.c.filter(x=>x.d).length/2}</b>/${gm.np}`)+`<div class="g-b g-mem${gm.np>8?' big':''}">${memCards()}</div>`}
 
 /* ---- piedra, papel o tijera ---- */
 const RPSE={r:'🪨',p:'📄',s:'✂️'},RPSN={r:'Piedra',p:'Papel',s:'Tijera'};
@@ -1687,8 +1742,9 @@ document.addEventListener('click',e=>{
  else if(a=='zn')nextRps()
  else if(a=='zset')hangSet()
  else if(a=='zd')snDir(...({u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[v]||[0,0]))
+ else if(a=='zk')hPower()
  else if(a=='zagain'){if(gm)startMode(gm.mode)}
- else if(a=='zback'){gm=null;V='games';render(1)}
+ else if(a=='zback'){try{localStorage.removeItem('nos-gm')}catch(x){}gm=null;V='games';render(1)}
  else if(a=='zcalc'){clcS.t='chem';V='calc';render(1)}
  else if(a=='zct'){clcS.t=v;render(1)}
  else if(a=='zk')qKey(v)
@@ -1703,7 +1759,7 @@ document.addEventListener('click',e=>{
  else if(a=='znclr'){NT.rows.forEach(r=>r.n='');ntSave();render(1)}
  else if(a=='zsur')gmSurrender()
  else if(a=='zkeep'){if(gm){gm.ask=0;gm.paused=0;render(1)}}
- else if(a=='zbye'){gm=null;V='games';render(1)}
+ else if(a=='zbye'){try{localStorage.removeItem('nos-gm')}catch(x){}gm=null;V='games';render(1)}
  else if(a=='zshop'){V='shop';render(1)}
  else if(a=='zbuy')buy(v)
  else if(a=='zrl'){rl={src:'custom',sel:null,rot:0,spin:0,winner:null,opts:loadOpts()};V='roulette';render(1)}
@@ -1724,6 +1780,92 @@ const HV=['home','search','projects','lists','places','cal','soon','cfg','memori
 const hv=h=>HV.includes(h)?h:h=='spot'&&sid?'spot':h=='game'&&gm?'game':h=='roulette'&&rl?'roulette':h=='secret'&&sid2?'secret':'home';
 let hsk=0;const syncHash=()=>{const h=V=='home'?'':V;if(location.hash.slice(1)!==h){hsk=1;location.hash=h}};
 addEventListener('hashchange',()=>{if(hsk){hsk=0;return}if(V=='game'&&gm&&hv(location.hash.slice(1))!='game'&&gmBusy()){if(!gm.ask){gm.ask=1;gm.paused=1}render(1);return}V=hv(location.hash.slice(1));if(V!='lists'){cat=null;pf=null}ed=null;ev=null;frame=null;md=null;sm=null;if(V!='vault')vt=null;render(1)});
+/* ---- partida protegida: se guarda sola y se recupera si se recarga la página ---- */
+
+/* ---- Hilos: desliza carretes, completa filas ----
+   Puntos (para no inflar la economía): 1 fila = 1.5 pts base, tope 30 por partida
+   (igual que Culebrita y Burbujas), luego × dificultad. El Poder de Kerman no da puntos. */
+const HW=9,HH=10,HCOL=['#3b8fd9','#d6402f','#3a9d3f','#f1f1ee','#f2c230'],HRISE=[4,3,2];
+const hR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function hFill(r,a,b){let c=a;while(c<b){const l=Math.min(hR(1,4),b-c);gm.P.push({id:++gm.uid,r,c,len:l,col:hR(0,4)});c+=l}}
+function hRow(r){const g=hR(1,3),s=hR(0,HW-g);hFill(r,0,s);hFill(r,s+g,HW)}
+function iHilos(){gm.P=[];gm.uid=0;gm.sc=0;gm.mv=0;gm.en=0;gm.busy=0;gm.run=1;for(let r=HH-4;r<HH;r++)hRow(r)}
+const hSt=p=>`left:${p.c*100/HW}%;top:${p.r*100/HH}%;width:${p.len*100/HW}%;height:${100/HH}%`;
+const hPc=p=>`<div class="hl-p" data-id="${p.id}" style="${hSt(p)}"><i style="--c:${HCOL[p.col]}"></i></div>`;
+const hKer=()=>{const K=KMI();return K&&typeof K.happy=='string'&&K.happy?`<img src="${K.happy}" alt="">`:'🐸'};
+function gHilos(){return stt(`🧶 Filas: <b id="hsc">${gm.sc}</b> · ${LVN[gm.lv??1]}`)+`<div class="hl"><div id="hb" class="hl-b">${gm.P.map(hPc).join('')}</div><div class="hl-pw"><div class="hl-bar"><i id="hpf" style="width:${gm.en/10}%"></i><span id="hpt">${gm.en}/1000</span></div><button id="hpk" data-a="zk:"${gm.en>=1000&&!gm.busy?' class="on"':' disabled'}>${hKer()} Poder de Kerman</button></div></div><p class="g-st" style="font-size:.92rem;color:var(--mu)">Desliza los carretes hacia los lados; si no tienen nada debajo, caen. Cada ${HRISE[gm.lv??1]} movimientos sube una fila nueva.</p>`}
+const hGrid=()=>{const g=Array.from({length:HH},()=>Array(HW).fill(0));gm.P.forEach(p=>{for(let k=0;k<p.len;k++)g[p.r][p.c+k]=p.id});return g};
+const hSl=ms=>new Promise(r=>setTimeout(r,ms));
+function hSync(){
+ const B=$('#hb');if(!B||!gm||gm.g!='hilos')return;const seen=new Set();
+ gm.P.forEach(p=>{seen.add(p.id);const e=B.querySelector(`[data-id="${p.id}"]`);if(!e)B.insertAdjacentHTML('beforeend',hPc(p));else e.style.cssText=hSt(p)});
+ [...B.children].forEach(e=>{if(!seen.has(+e.dataset.id)&&!e.classList.contains('out')){e.classList.add('out');setTimeout(()=>e.remove(),350)}});
+ const t=(id,v)=>{const x=$(id);if(x)x.textContent=v};t('#hsc',gm.sc);t('#hpt',gm.en+'/1000');
+ const f=$('#hpf');if(f)f.style.width=gm.en/10+'%';
+ const b=$('#hpk'),ok=gm.en>=1000&&!gm.busy&&!gm.res;if(b){b.disabled=!ok;b.classList.toggle('on',ok)}}
+async function hSettle(G){
+ for(;;){
+  let mv=0;
+  for(const p of [...G.P].sort((a,b)=>b.r-a.r)){
+   if(p.r>=HH-1)continue;const g=hGrid();let ok=1;
+   for(let k=0;k<p.len;k++)if(g[p.r+1][p.c+k])ok=0;
+   if(ok){p.r++;mv=1}}
+  if(gm!==G)return;
+  if(mv){hSync();await hSl(110);if(gm!==G)return;continue}
+  const full=[];hGrid().forEach((row,r)=>{if(row.every(Boolean))full.push(r)});
+  if(!full.length)return;
+  G.P=G.P.filter(p=>!full.includes(p.r));G.sc+=full.length;G.en=Math.min(1000,G.en+full.length*150);
+  hSync();await hSl(380);if(gm!==G)return}}
+function hEnd(G){G.run=0;G.busy=0;finish('Filas completas: '+G.sc,[{k:me,p:lvp(Math.min(30,Math.floor(G.sc*1.5)))}],'🧶')}
+async function hAfter(G){
+ G.busy=1;hSync();await hSettle(G);if(gm!==G)return;G.mv++;
+ if(G.mv%HRISE[G.lv??1]==0){
+  if(G.P.some(p=>p.r===0))return hEnd(G);
+  G.P.forEach(p=>p.r--);hRow(HH-1);hSync();await hSl(150);if(gm!==G)return;await hSettle(G);if(gm!==G)return}
+ G.busy=0;hSync()}
+async function hPower(){
+ const G=gm;if(!G||G.g!='hilos'||G.en<1000||G.busy||G.res||G.paused)return;
+ G.busy=1;G.en=0;G.P=G.P.filter(p=>p.r<HH-2);hSync();await hSl(400);if(gm!==G)return;
+ await hSettle(G);if(gm!==G)return;G.busy=0;hSync()}
+let hSel=null;
+document.addEventListener('pointerdown',e=>{
+ const el=e.target.closest&&e.target.closest('.hl-p');if(!el||!gm||gm.g!='hilos'||gm.busy||gm.paused||gm.res)return;
+ const p=gm.P.find(x=>x.id==el.dataset.id);if(!p)return;
+ hSel={p,x0:e.clientX,c0:p.c,el,G:gm};el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(x){}});
+document.addEventListener('pointermove',e=>{
+ if(!hSel||gm!==hSel.G)return;const B=$('#hb');if(!B)return;
+ const p=hSel.p,t=hSel.c0+Math.round((e.clientX-hSel.x0)/(B.clientWidth/HW));
+ while(p.c!==t){const d=Math.sign(t-p.c),n=p.c+d,chk=d>0?p.c+p.len:n;if(chk<0||chk>=HW||hGrid()[p.r][chk])break;p.c=n}
+ hSync()});
+const hEndDrag=()=>{if(!hSel)return;hSel.el.classList.remove('drag');const s=hSel;hSel=null;if(gm===s.G&&s.p.c!==s.c0)hAfter(gm)};
+document.addEventListener('pointerup',hEndDrag);document.addEventListener('pointercancel',hEndDrag);
+const GMK='nos-gm';let gmReady=0,gmSaved=null;
+try{gmSaved=JSON.parse(localStorage.getItem(GMK)||'null')}catch(e){}
+function gmSave(){
+ if(!gmReady)return;
+ try{
+  if(V=='game'&&gm&&gmBusy()){
+   const live=gm.g=='snake'||gm.g=='bub'||gm.g=='hilos';
+   const o=live?{g:gm.g,mode:gm.mode,lv:gm.lv,lvSel:gm.lvSel,sc:gm.sc,live:1,me}:{...gm,live:0,me,ask:0,paused:0,res:null};
+   localStorage.setItem(GMK,JSON.stringify(o))
+  }else localStorage.removeItem(GMK)
+ }catch(e){}}
+setInterval(gmSave,1200);
+addEventListener('pagehide',gmSave);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)gmSave()});
+addEventListener('beforeunload',e=>{if(gmReady&&V=='game'&&gm&&gmBusy()){gmSave();e.preventDefault();e.returnValue=''}});
+function gmRestore(){
+ gmReady=1;const o=gmSaved;gmSaved=null;if(!o||!o.g)return;
+ try{
+  if(o.me&&!me)me=o.me;
+  if(o.live){ // culebrita / burbujas no se pueden retomar: se paga como rendición
+   gm={g:o.g,mode:o.mode,lv:o.lv,lvSel:o.lvSel,sc:o.sc||0};
+   const[t,L]=gmPay();gm=null;L.forEach(l=>award(l.k,l.p));localStorage.removeItem(GMK);
+   const mine=L.find(l=>l.k==me);toast('Se recargó la página: tu partida sumó ⭐ +'+(mine?mine.p:0));return}
+  delete o.live;gm=o;gm.lock=0;gm.over=0;
+  if(gm.g=='mem'&&gm.c){gm.c.forEach(c=>{if(!c.d)c.f=0});gm.s=[]}
+  gm.ask=1;gm.paused=1;V='game';render(1)
+ }catch(e){gm=null;try{localStorage.removeItem(GMK)}catch(x){}}}
 V=hv(location.hash.slice(1));applyPref();render(1);
 /* Imágenes: cada foto se guarda en su propio documento (colección "imgs") y el resto de los datos solo lleva una referencia "ref:ID". Se descargan una vez y quedan en el caché del teléfono. */
 const IMGK=['img','menuImg','photo','src'],imc={},idOf=new Map(),raw={},busy={};let rht=0;
@@ -1744,4 +1886,5 @@ function startDB(){if(started)return;started=1;['cats','items','projects','soon'
  seedCats();
  render(1);
 })();
+gmRestore();
 </script></body></html>
