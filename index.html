@@ -131,7 +131,7 @@ button.dc.td{border-color:var(--ac)}button.dc.sl{background:var(--ac);color:var(
 .rb i{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1.8rem;background:color-mix(in srgb,var(--ac) 16%,var(--sf));border:2px solid var(--ac);box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 30%,transparent);transition:transform .15s}
 .rb:active i{transform:scale(.92)}
 .rb svg{width:29px;height:29px;stroke:var(--ac);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.grid.sq{grid-template-columns:repeat(auto-fill,minmax(96px,112px));gap:12px;margin-top:12px}
+.grid.sq{grid-template-columns:repeat(auto-fill,minmax(96px,112px));justify-content:center;gap:12px;margin-top:12px}
 .grid.sq .tile{aspect-ratio:1/1;padding:8px;align-items:center;justify-content:center;text-align:center;gap:0;border-radius:24px}
 .grid.sq .ic{width:42px;height:42px;margin-bottom:6px}.grid.sq .ic svg{width:21px;height:21px}
 .grid.sq .tile b{font-size:.82rem;line-height:1.15;font-weight:600}
@@ -257,7 +257,7 @@ html,body{overscroll-behavior-y:contain}
 .kms{position:relative;margin:12px 0;height:min(56vh,420px);min-height:330px;border-radius:30px;overflow:hidden;border:1px solid var(--bd);background:linear-gradient(color-mix(in srgb,var(--ac2) 20%,var(--sf)) 0,color-mix(in srgb,var(--ac2) 8%,var(--sf)) 66%,color-mix(in srgb,var(--ac) 26%,var(--sf)) 66%,color-mix(in srgb,var(--ac) 26%,var(--sf)) 100%)}
 .kms.th-navidad{border-color:rgba(255,255,255,.18);background:linear-gradient(#0e1336 0,#232862 40%,#463a84 72%,#6a4f93 100%)}
 .kms.th-navidad .kmbub{top:36px}
-.kmbub{transition:opacity .2s}.kms:has(.kmfrog.lift) .kmbub{opacity:.3}
+.kmbub{transition:opacity .2s}.kmsp{font-size:.8rem;margin-left:6px;opacity:.7}.kms:has(.kmfrog.lift) .kmbub{opacity:.3}
 .kmscene{position:absolute;inset:0;z-index:0;pointer-events:none}.kmscene svg{position:absolute;inset:0;width:100%;height:100%}
 .kmsnow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .kmsnow i{position:absolute;left:0;right:0;top:-260px;bottom:0;background-repeat:repeat;animation:kmsnf linear infinite;will-change:transform}
@@ -353,15 +353,23 @@ html,body{overscroll-behavior-y:contain}
 .hl-p i::before{left:0}.hl-p i::after{right:0}
 .hl-p.out{animation:hlout .35s forwards;pointer-events:none}
 @keyframes hlout{40%{filter:brightness(2)}100%{transform:scale(.3);opacity:0}}
-.hl-pw{display:flex;align-items:center;gap:8px;margin-top:14px}
+.hl-pw{display:flex;align-items:flex-end;gap:12px;margin:34px 0 12px}
+.hl-ker{flex:0 0 76px;width:76px;text-align:center;font-size:2.6rem;line-height:1;pointer-events:none;-webkit-user-select:none;user-select:none}
+.hl-ker>*{display:block;width:100%;height:auto;transform-origin:50% 100%}
+.hl-ker img{filter:drop-shadow(0 4px 4px rgba(0,0,0,.22))}
+.hl-ker.jump>*{animation:hlj .62s ease-out}.hl-ker.spin>*{animation:hlsp .85s cubic-bezier(.3,.7,.4,1)}
+@keyframes hlj{0%{transform:scale(1,1)}18%{transform:scale(1.07,.88)}55%{transform:translateY(-30px) scale(.96,1.08)}80%{transform:scale(1.06,.9)}100%{transform:none}}
+@keyframes hlsp{0%{transform:scale(1.08,.88)}30%{transform:translateY(-32px) scale(.95,1.08)}65%{transform:translateY(-24px) rotate(360deg)}85%{transform:translateY(0) rotate(360deg) scale(1.1,.88)}100%{transform:none}}
+.hl-pc{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.hl-pc .hl-bar{flex:none;width:100%;height:24px}
 .hl-bar{flex:1;height:24px;border-radius:12px;background:color-mix(in srgb,var(--ac2) 35%,var(--sf));border:1.5px solid var(--bd);overflow:hidden;position:relative}
 .hl-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
 .hl-bar span{position:absolute;inset:0;text-align:center;font-size:.8rem;line-height:22px;font-weight:600}
-#hpk{display:flex;align-items:center;gap:6px;padding:6px 12px;font-weight:700}
+#hpk{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;font-weight:700}
 #hpk img{width:28px;height:28px;object-fit:contain}
 #hpk.on{animation:hlpulse 1s infinite}
 @keyframes hlpulse{50%{transform:scale(1.06)}}
-@media (prefers-reduced-motion:reduce){#hpk.on{animation:none}.hl-p{transition:none}}
+@media (prefers-reduced-motion:reduce){#hpk.on{animation:none}.hl-p{transition:none}.hl-ker.jump>*,.hl-ker.spin>*{animation:none}}
 </style></head><body>
 <div id="app"></div><div id="fr"></div><div id="md"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -794,7 +802,7 @@ function award(k,p){ // los puntos se acumulan; se cambian por KermanCoins en la
  return 0}
 /* dificultad: más difícil = más puntos */
 const GLV={mem:1,hang:1,snake:1,bub:1,hilos:1},LVN=['Fácil','Medio','Difícil'],LVM=[1,1.5,2];
-const LVD={mem:['12 cartas (6 parejas)','16 cartas (8 parejas)','32 cartas (16 parejas)'],hang:['Palabras cortas, con pista','Palabras medianas, con pista','Palabras largas y sin pista'],hilos:['Sube una fila nueva cada 4 movimientos','Sube una fila nueva cada 3 movimientos','Sube una fila nueva cada 2 movimientos'],snake:['Velocidad tranquila','Velocidad normal','Velocidad rápida'],bub:['4 colores · las burbujas bajan despacio','5 colores · bajan a ritmo normal','6 colores · bajan rápido']};
+const LVD={mem:['12 cartas (6 parejas)','16 cartas (8 parejas)','32 cartas (16 parejas)'],hang:['Palabras cortas, con pista','Palabras medianas, con pista','Palabras largas y sin pista'],hilos:['Sube una fila nueva en cada movimiento','Sube una fila nueva en cada movimiento','Sube una fila nueva en cada movimiento'],snake:['Velocidad tranquila','Velocidad normal','Velocidad rápida'],bub:['4 colores · las burbujas bajan despacio','5 colores · bajan a ritmo normal','6 colores · bajan rápido']};
 const lvp=p=>Math.round(p*(gm&&gm.lv!=null?LVM[gm.lv]:1));
 const loadLv=g=>{try{const v=+(JSON.parse(localStorage.getItem('nos-lv')||'{}')[g]);return v>=0&&v<=2?v:1}catch(e){return 1}};
 const saveLv=(g,v)=>{try{const o=JSON.parse(localStorage.getItem('nos-lv')||'{}');o[g]=v;localStorage.setItem('nos-lv',JSON.stringify(o))}catch(e){}};
@@ -907,17 +915,17 @@ const KM_FRASES=[
  "Hoy te mando un abrazo de rana, de los que saltan directo al corazón 💚",
  "Dicen que las ranas traen suerte, pero tú me traes cosas mejores 🍀",
  "{n}, hoy es un buen día para sonreír. Yo ya empecé 🐸",
- "Si hoy pesa el día, apóyate en mí. Soy chiquita pero firme 💪",
+ "Si hoy pesa el día, apóyate en mí. Soy chiquito pero firme 💪",
  "Eres mi persona favorita de todo el estanque 🪷",
- "Cada vez que sonríes, a mí se me achinan los ojos de felicidad 😊",
+ "Cuando sonríes, yo también sonrío. Aunque no se note mucho, soy una rana 😊",
  "Aunque llueva, contigo siempre sale el sol ☀️",
- "Te lo dice una rana con corona: mereces todo lo bonito 👑",
+ "Mereces todo lo bonito que te pase hoy 👑",
  "Hoy brincaría diez veces solo para que te rías 🐸",
  "Recuerda tomar agüita y quererte un poquito más 💧",
  "Mi parte favorita del día es cuando vienes a verme 💗",
  "No olvides que eres más capaz de lo que crees ✨",
  "Una flor para ti, porque sí 🌼",
- "{n}, estoy muy orgullosa de ti. Siempre.",
+ "{n}, estoy muy orgulloso de ti. Siempre.",
  "Hoy el mundo es un poquito más lindo porque existes 🌎",
  "Si te cansaste, respira hondo: yo cuido el estanque mientras descansas 🌙",
  "Los abrazos largos curan casi todo. Te debo uno 🤗",
@@ -930,16 +938,16 @@ const KM_FRASES=[
  "Tu risa es mi canción favorita 🎶",
  "Te guardé un rinconcito calentito en mi nenúfar 🪷",
  "Siempre hay una galleta esperándote al final del día 🍪",
- "Hoy será un buen día, lo decidió esta rana 👑",
- "Si algo sale mal, igual eres increíble. Lo certifica esta rana con corona 👑",
+ "Hoy será un buen día, lo decidí yo y punto 👑",
+ "Si algo sale mal, igual eres increíble. Lo firma Kerman, con corona y todo 👑",
  "Cuando estés lejos, acuérdate de lo cerquita que está mi cariño 💞",
  "Los momentos chiquitos contigo son mis favoritos 🌸",
  "{n}, hoy toca descansar un poquito la cabeza y llenar el corazón 💗",
  "Qué suerte la mía: me tocó la mejor compañía del mundo 🍀",
  "Cada día contigo es un salto hacia algo bonito 🐸",
  "Prometo mirar siempre tu lado bueno, y tienes muchísimos 💚",
- "Hoy te mando energía de charco: salpicante y feliz 💦",
- "Eres hogar. Y yo sé de hogares, vivo en uno muy bonito 🏡",
+ "Hoy te mando una salpicadita de buena energía 💦",
+ "Eres mi hogar favorito, y mira que vivo en un estanque muy bonito 🏡",
  "Si te falta una sonrisa, toma una de las mías 😊",
  "A veces un te quiero dicho bajito vale más que mil saltos 💗",
  "Hoy me acordé de ti y se me infló el corazón 🎈",
@@ -949,9 +957,9 @@ const KM_FRASES=[
  "Hoy brilla algo en ti, y no es solo mi corona ✨",
  "Abrázate fuerte de mi parte 🤗",
  "Tengo un secreto: me encanta cuando me visitas 🤫💚",
- "Que tus problemas de hoy pesen como una hojita de nenúfar 🍃",
+ "Ojalá tus problemas de hoy pesen tan poco como una hoja de nenúfar 🍃",
  "Mi superpoder es quererte, y se me da genial 💥",
- "Cuando todo se ponga difícil, acuérdate: sé saltar muy alto y te llevo conmigo 🚀",
+ "Cuando todo se ponga difícil, acuérdate de que estoy aquí para saltar contigo 🚀",
  "Gracias por estar. Así de simple, así de grande 💚",
  "Hoy te toca un día suave, de esos que abrazan 🧸",
  "Contigo mi corona brilla más ✨👑",
@@ -960,7 +968,7 @@ const KM_FRASES=[
  "Te quiero más que a todas las moscas del mundo. Y mira que me gustan 🪰💗",
  "Si el día fue largo, aquí hay un rinconcito para ti 🌙",
  "{n}, eres de las mejores cosas que me han pasado 💚",
- "Me encanta cómo me miras cuando me das de comer 🥹",
+ "Me encanta cuando me traes comidita 🥹",
  "Cuida tus ganas de ser feliz, son un tesoro 🌈",
  "Hoy me levanté con ganas de abrazos. ¿Me das uno? 🫂",
  "Después de la tormenta, siempre vienen las ranas cantando 🌧️🐸"];
@@ -1009,7 +1017,25 @@ const KM_SAD="data:image/webp;base64,UklGRgy/AABXRUJQVlA4WAoAAAAQAAAAjAEAewEAQUx
 const KMI=()=>window.KERMAN||null,kmOn=()=>{try{return localStorage.getItem('nos-kmn-off')!='1'}catch(e){return true}};
 const kmDay=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
 const kmStep=()=>{const n=KM_FRASES.length,g=(a,b)=>b?g(b,a%b):a;let s=7;while(g(s,n)!=1)s++;return s};
-const kmFraseDe=d=>KM_FRASES[(d*kmStep())%KM_FRASES.length].replace(/\{n\}/g,me?pname(me):'tú');
+const KM_ZH=["今天送你一个青蛙的拥抱，蹦蹦跳跳直接跳进你心里 💚", "听说青蛙会带来好运，可你给我的比好运还要美好 🍀", "{n}，今天是微笑的好日子，我已经先笑啦 🐸", "如果今天很沉重，就靠着我吧。我个子小，但很结实 💪", "你是整个池塘里我最喜欢的人 🪷", "你笑的时候，我也跟着笑。虽然不太看得出来，毕竟我是只青蛙 😊", "就算下雨，有你在，太阳也会出来 ☀️", "今天所有美好的事情，你都值得拥有 👑", "为了逗你笑，我今天愿意跳十下 🐸", "记得多喝水，也要多爱自己一点 💧", "一天里我最喜欢的时刻，就是你来看我的时候 💗", "别忘了，你比自己想的更有能力 ✨", "送你一朵花，不为什么，就是想送 🌼", "{n}，我为你感到特别骄傲。一直都是。", "因为有你，今天的世界变得更可爱了一点 🌎", "累了就深呼吸，我来守着池塘，你好好休息 🌙", "长长的拥抱几乎能治好所有的事。我还欠你一个 🤗", "你是我故事里最精彩的一章 📖", "今天我还是选你，像每一天一样 💚", "谢谢你照顾我。我也会守护你的心 🫶", "呱呱。这是青蛙语里“我喜欢你”的意思 🐸", "一天一天来，一小步一小跳 🌿", "愿今天有一件小小的美好事情发生在你身上 ✨", "你的笑声是我最爱的歌 🎶", "我在睡莲上给你留了一个暖暖的小角落 🪷", "一天结束的时候，总有一块饼干在等你 🍪", "今天一定是美好的一天，我说了算 👑", "就算有什么事情出错了，你也依然很棒。Kerman戴着皇冠为你作证 👑", "就算你在远方，也请记得我的牵挂离你很近 💞", "和你在一起的小小时刻，是我最喜欢的 🌸", "{n}，今天让脑袋歇一歇，把心装满吧 💗", "我真幸运，遇到了世界上最好的陪伴 🍀", "和你在一起的每一天，都是朝着美好跳出的一步 🐸", "我保证永远看你好的一面，而你有很多很多 💚", "今天送你一小朵好能量的水花 💦", "你是我最喜欢的家，而且我还住在一个很漂亮的池塘里呢 🏡", "如果你缺一个笑容，就拿一个我的吧 😊", "有时候一句轻轻的“我喜欢你”，胜过一千次跳跃 💗", "今天想起你，我的心都鼓起来了 🎈", "你是我跳起来开心的最好理由 🐸", "把池塘里所有的喜欢都送给你 🪷💚", "你现在这个样子，我就很喜欢 💞", "今天你身上有光，不只是我的皇冠在闪 ✨", "替我用力抱抱自己吧 🤗", "告诉你一个秘密：我特别喜欢你来看我 🤫💚", "愿你今天的烦恼，轻得像一片睡莲叶子 🍃", "我的超能力就是喜欢你，而且我很擅长 💥", "要是一切变得艰难，别忘了我就在这里，陪你一起跳 🚀", "谢谢你一直在。就这么简单，也这么珍贵 💚", "今天是温柔的一天，是那种会拥抱你的日子 🧸", "有你在，我的皇冠更闪亮 ✨👑", "一块饼干，一个拥抱，再加上你：完美的计划 🍪🤗", "我捧着的每一朵花，都让我想起你 🌼", "我喜欢你，比全世界所有的苍蝇都多。要知道我可是很爱吃它们的 🪰💗", "如果今天过得很漫长，这里有一个属于你的小角落 🌙", "{n}，你是发生在我身上最美好的事情之一 💚", "我最喜欢你给我带好吃的了 🥹", "好好守护你想要快乐的心，那是一份宝藏 🌈", "今天我起床就想要抱抱。你能抱我一下吗？ 🫂", "暴风雨过后，总会有青蛙在歌唱 🌧️🐸"];
+const KM_TR={'Agárrame y llévame por mi casita 🏡':'抱着我，带我逛逛我的小家吧 🏡','Listo, ya estoy cómodo 💚':'好啦，我现在很舒服 💚','¡Wiii! 😲':'哇——！😲',"Zzz… Kerman duerme y recarga energía 🌙 Despierta a las {h}:00": "Zzz… Kerman在睡觉，正在充电 🌙 早上{h}:00醒来", "¡Amanecí todo sucio! 🥺 ¿Me bañas con jabón? 🧼": "我一早醒来浑身脏兮兮！🥺 你能用肥皂帮我洗澡吗？🧼", "¡Estoy todo sucio! 🥺 ¿Me bañas con jabón? 🧼": "我浑身脏兮兮！🥺 你能用肥皂帮我洗澡吗？🧼", "Kerman duerme 😴 recargando energía": "Kerman在睡觉 😴 正在充电", "Kerman tiene hambre 🥺": "Kerman饿了 🥺", "Kerman quiere mimos 🥺": "Kerman想要抱抱 🥺", "Kerman tiene sueño 🥱 (se duerme a las 10)": "Kerman困了 🥱（晚上10点睡觉）", "Kerman está sucio, ¡necesita un baño! 🫧": "Kerman脏了，需要洗澡！🫧", "Kerman está feliz 💚": "Kerman很开心 💚", "Kerman está tranquilo 🌿": "Kerman很平静 🌿", "Kerman te extraña 🥺": "Kerman想你了 🥺", "¡Estoy lleno! 😋 Más tarde me das algo rico": "我吃饱啦！😋 晚点再给我好吃的吧", "¡Ñam ñam! 🍪 Qué rica galleta": "吧唧吧唧！🍪 这饼干真好吃", "¡Ñam! {e} ¡Qué rico!": "吧唧！{e} 真好吃！", "¡Ya estoy lleno de cariño! 💚 Pero uno más no hace daño": "我已经被宠得满满的了！💚 不过再来一个也无妨", "Qué rico abrazo… 🥹💗": "这个拥抱好舒服…🥹💗", "¡Wiii! ¡Me mareo de tanta alegría! 💫": "哇——！我开心得头都晕啦！💫", "¡Hihi! Me das cosquillas 🐸": "嘻嘻！好痒呀 🐸", "¡Boing! 💚": "嘣！💚", "Qué rico mimo… 💗": "好舒服的抚摸…💗", "¿Me das un mimo más? 🥹": "再摸摸我好吗？🥹", "¡Croac! ✨": "呱！✨", "¡Uy! Qué sorpresa 😲": "哎呀！吓我一跳 😲", "¡Otra vez, otra vez! 🎈": "再来一次，再来一次！🎈", "Me encanta que me mimes así 💞": "我好喜欢你这样宠我 💞", "¡Soy muy cosquilloso! 🤭": "我特别怕痒！🤭", "¡Ay! Me despertaste 🥱 …pero juguemos un ratito 💚": "哎呀！你把我吵醒了 🥱 …不过我们玩一会儿吧 💚", "Estoy sucio 🥺 ¡Pásame el jabón! 🧼": "我脏了 🥺 快把肥皂给我！🧼", "¡Hora del baño! Pásame el jabón 🧼": "洗澡时间到！把肥皂给我 🧼", "¡Qué rico! Sigue frotando 🧼": "好舒服！继续搓 🧼", "¡Ya casi sale el barro! ✨": "泥巴快搓掉啦！✨", "¡Cuánta espuma! 🫧": "好多泡泡！🫧", "Bueno… me enjuago así 🚿": "好吧…我就这样冲一冲 🚿", "¡Ahora a enjuagar! 🚿": "现在来冲水！🚿", "¡Quedé limpiecito! ✨🫧 Gracias": "我干干净净啦！✨🫧 谢谢你", "Me quedó barro 🥺 ¡Frota más!": "我身上还有泥 🥺 再多搓一搓！", "Quedé mejor 🫧 (todavía queda un poco de barro)": "好多了 🫧（还剩一点泥）", "¡Qué rica espuma! 🫧": "泡泡真舒服！🫧", "¡Ya estoy limpiecito! ✨ Pero un chapuzón siempre se disfruta 🫧": "我已经很干净啦！✨ 不过泡个澡总是很享受 🫧", "¡Splash! Qué rica agüita 🫧": "哗啦！水真舒服 🫧", "¡Hora de dormir! 🌙 Zzz…": "该睡觉啦！🌙 Zzz…", "¡Buenos días! ☀️ …pero amanecí todo sucio 🫧 ¡Báñame con jabón! 🧼": "早上好！☀️ …可是我一早醒来浑身脏兮兮 🫧 快用肥皂给我洗澡！🧼", "¡Buenos días! ☀️ Dormí rico y recargué energía 💚": "早上好！☀️ 我睡得很香，电充满啦 💚"};
+const kmLang=()=>{try{return localStorage.getItem('nos-kmn-lang')=='zh'?'zh':'es'}catch(e){return'es'}};
+const kmT=t=>kmLang()=='zh'&&KM_TR[t]?KM_TR[t]:t;
+/* voz: el celular lee la frase en chino (speechSynthesis); se puede apagar en Configuración */
+const kmVozOn=()=>{try{return localStorage.getItem('nos-kmn-voz')!='0'}catch(e){return true}};
+let kmVozAv=0;
+function kmSpeak(t,force){
+ if(!force&&(kmLang()!='zh'||!kmVozOn()))return;
+ const ss=window.speechSynthesis;if(!ss||typeof SpeechSynthesisUtterance=='undefined'){if(!kmVozAv){kmVozAv=1;toast('Este navegador no puede leer en voz alta')}return}
+ const clean=String(t||'').replace(/[\u{1F000}-\u{1FFFF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,'').replace(/Zzz…?/gi,'').replace(/\s+/g,' ').trim();
+ if(!clean)return;
+ try{
+  const vs=ss.getVoices?ss.getVoices():[],v=vs.find(x=>/^zh[-_]?(CN|Hans)/i.test(x.lang))||vs.find(x=>/^zh/i.test(x.lang)),u=new SpeechSynthesisUtterance(clean);
+  u.lang=v?v.lang:'zh-CN';if(v)u.voice=v;u.rate=.88;u.pitch=1.15;
+  if(!v&&!kmVozAv&&vs.length){kmVozAv=1;toast('Tu celular no tiene voz en chino instalada; búscala en los ajustes de voz del sistema')}
+  ss.cancel();ss.speak(u)
+ }catch(e){}}
+const kmFraseDe=d=>(kmLang()=='zh'?KM_ZH:KM_FRASES)[(d*kmStep())%KM_FRASES.length].replace(/\{n\}/g,me?pname(me):(kmLang()=='zh'?'你':'tú'));
 const kmFrase=()=>kmFraseDe(kmDay());
 const kmRaw=()=>{let s=null;try{s=(me&&prof(me).kerman)||JSON.parse(localStorage.getItem('nos-kerman-'+(me||'x'))||'null')}catch(e){}return s&&typeof s=='object'?s:null};
 const kmNew=()=>{const s=kmRaw();return !s||s.p!=today()};
@@ -1020,13 +1046,13 @@ function kmSaveNow(){if(!KS||!kmSv)return;kmSv=0;clearTimeout(kmSvT);kmAdvance(K
  if(me){if(D){try{D.doc('profiles/'+me).set({kerman:o},{merge:true}).catch(()=>{})}catch(e){}}else locP(me,{kerman:o})}}
 const kmSoon=()=>{kmSv=1;clearTimeout(kmSvT);kmSvT=setTimeout(kmSaveNow,1200)};
 const kmAni=()=>(KS.h+KS.c+KS.s+KS.d)/4;
-const kmMood=()=>{if(kmSleeping())return'Kerman duerme 😴 recargando energía';const a=kmAni();return KS.h<25?'Kerman tiene hambre 🥺':KS.c<25?'Kerman quiere mimos 🥺':KS.s<25?'Kerman tiene sueño 🥱 (se duerme a las 10)':KS.d<25?'Kerman está sucia, ¡un baño! 🫧':a>=80?'Kerman está feliz 💚':a>=50?'Kerman está tranquila 🌿':'Kerman te extraña 🥺'};
+const kmMood=()=>kmT(kmMood0());const kmMood0=()=>{if(kmSleeping())return'Kerman duerme 😴 recargando energía';const a=kmAni();return KS.h<25?'Kerman tiene hambre 🥺':KS.c<25?'Kerman quiere mimos 🥺':KS.s<25?'Kerman tiene sueño 🥱 (se duerme a las 10)':KS.d<25?'Kerman está sucio, ¡necesita un baño! 🫧':a>=80?'Kerman está feliz 💚':a>=50?'Kerman está tranquilo 🌿':'Kerman te extraña 🥺'};
 function kmUpd(){if(!KS)return;const w=(id,v)=>{const e=document.getElementById(id);if(!e)return;e.style.width=Math.round(v)+'%';if(e.parentNode)e.parentNode.classList.toggle('low',v<25);const p=document.getElementById(id+'v');if(p)p.textContent=Math.round(v)+'%'};w('kmH',KS.h);w('kmC',KS.c);w('kmS',KS.s);w('kmD',KS.d);w('kmA',kmAni());const m=document.getElementById('kmM');if(m)m.textContent=kmMood()}
 function kmAdd(k,n){if(!KS)return;KS[k]=Math.max(0,Math.min(100,KS[k]+n));kmUpd();kmSoon()}
 function kmImg(k){const K=KMI(),e=document.getElementById('kmImg');if(!e||!K||e.tagName!='IMG')return;e.src=k=='idle'?K.f[0]:k=='happy'?K.happy:k=='sad'?(KM_SAD||K.sad):k=='sleep'?(K.sleep||K.f[0]):k=='dirty'?(K.dirty||K.f[0]):K.f[k]}
 const kmRestNow=()=>kmImg(kmRestKey()),kmSleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function kmSeq(seq,tok){for(const[k,ms]of seq){if(tok!=kmTok)return false;kmImg(k);await kmSleep(ms)}return tok==kmTok}
-function kmSay(t,ms=3200){const b=document.getElementById('kmBubT');if(!b)return;b.textContent=t;clearTimeout(kmSayT);if(ms)kmSayT=setTimeout(()=>{const x=document.getElementById('kmBubT');if(x)x.textContent=kmTxt()},ms)}
+function kmSay(t,ms=3200){const b=document.getElementById('kmBubT');if(!b)return;t=kmT(t);b.textContent=t;kmSpeak(t);clearTimeout(kmSayT);if(ms)kmSayT=setTimeout(()=>{const x=document.getElementById('kmBubT');if(x)x.textContent=kmTxt()},ms)}
 function kmHeart(x,y,e){const f=document.getElementById('kmFx');if(!f)return;const o=document.createElement('span');o.className='kmh';o.textContent=e||['💚','💗','💖'][Math.floor(Math.random()*3)];o.style.left=x+'px';o.style.top=y+'px';o.style.setProperty('--dx',(Math.random()*60-30)+'px');f.appendChild(o);setTimeout(()=>o.remove(),1300)}
 function kmHearts(n){const st=document.getElementById('kmStage'),im=document.getElementById('kmImg');if(!st||!im)return;const a=st.getBoundingClientRect(),b=im.getBoundingClientRect();for(let i=0;i<n;i++)setTimeout(()=>kmHeart(b.left-a.left+b.width*(.2+Math.random()*.6),b.top-a.top+b.height*(.1+Math.random()*.3)),i*140)}
 function kmFx(c){const f=document.getElementById('kmFrog');if(!f)return;f.classList.remove(c);void f.offsetWidth;f.classList.add(c);setTimeout(()=>f.classList.remove(c),700)}
@@ -1035,7 +1061,7 @@ function kmFly(e,id){const st=document.getElementById('kmStage'),im=document.get
  const sx=a.width/2-19,sy=a.height-30,ex=b.left-a.left+b.width/2-19,ey=b.top-a.top+b.height*.4;st.querySelector('#kmFx').appendChild(o);
  o.animate([{transform:`translate(${sx}px,${sy}px) scale(1.3)`,opacity:1},{transform:`translate(${ex}px,${ey}px) scale(.55)`,opacity:.95,offset:.85},{transform:`translate(${ex}px,${ey}px) scale(.2)`,opacity:0}],{duration:650,easing:'ease-in'}).onfinish=()=>o.remove();setTimeout(()=>o.remove(),900)}
 async function kmFeed(id){const f=KFOOD[id];if(!f||!KS||kmBusy||kmZzz())return;kmTray=0;kmTrayUpd();
- if(KS.h>=96){kmShake();kmSay('¡Estoy llena! 😋 Más tarde me das algo rico',3500);return}
+ if(KS.h>=96){kmShake();kmSay('¡Estoy lleno! 😋 Más tarde me das algo rico',3500);return}
  kmBusy=1;const tok=++kmTok;
  if(id=='galleta'&&KMI()){
   if(!await kmSeq([[1,350],[2,350],[3,350],[3,350]],tok)){kmBusy=0;return}
@@ -1044,15 +1070,15 @@ async function kmFeed(id){const f=KFOOD[id];if(!f||!KS||kmBusy||kmZzz())return;k
  }else{
   kmFly(f.e,id);await kmSleep(650);if(tok!=kmTok){kmBusy=0;return}
   kmImg('happy');const im=document.getElementById('kmImg');if(im)im.classList.add('chew');
-  kmAdd('h',f.g);kmAdd('c',f.c);kmAdd('d',-(f.m||3));kmSay('¡Ñam! '+f.e+' ¡Qué rico!',4000);kmHearts(2);
+  kmAdd('h',f.g);kmAdd('c',f.c);kmAdd('d',-(f.m||3));kmSay(kmT('¡Ñam! {e} ¡Qué rico!').replace('{e}',f.e),4000);kmHearts(2);
   await kmSleep(1300);if(im)im.classList.remove('chew');
   await kmSeq([[6,350],[7,350],[8,350]],tok)}
  if(tok==kmTok)kmRestNow();kmBusy=0}
 async function kmHug(){if(!KS||kmBusy||kmZzz())return;kmBusy=1;const tok=++kmTok;
- if(KS.c>=98)kmSay('¡Ya estoy llenita de cariño! 💚 Pero uno más no hace daño',4000);else{kmAdd('c',10);kmSay('Qué rico abrazo… 🥹💗',3500)}
+ if(KS.c>=98)kmSay('¡Ya estoy lleno de cariño! 💚 Pero uno más no hace daño',4000);else{kmAdd('c',10);kmSay('Qué rico abrazo… 🥹💗',3500)}
  if(await kmSeq([['happy',260],[6,300]],tok)){kmHearts(5);await kmSeq([[7,380],[8,520],[7,320],[8,520]],tok)}
  if(tok==kmTok)kmRestNow();kmBusy=0}
-const kmTapMsg=()=>['¡Hihi! Me das cosquillas 🐸','¡Boing! 💚','Qué rico… 💗','¿Me das un mimo más? 🥹','¡Croac! ✨','¡Uy! Qué sorpresa 😲','¡Otra vez, otra vez! 🎈','Me encanta que me toques así 💞','¡Soy toda cosquillas! 🤭'][Math.floor(Math.random()*9)];
+const kmTapMsg=()=>['¡Hihi! Me das cosquillas 🐸','¡Boing! 💚','Qué rico mimo… 💗','¿Me das un mimo más? 🥹','¡Croac! ✨','¡Uy! Qué sorpresa 😲','¡Otra vez, otra vez! 🎈','Me encanta que me mimes así 💞','¡Soy muy cosquilloso! 🤭'][Math.floor(Math.random()*9)];
 function kmTrayUpd(){const e=document.getElementById('kmFood');if(e)e.classList.toggle('on',!!kmTray);const b=document.querySelector('[data-a="zkeat:"]');if(b)b.classList.toggle('on',!!kmTray)}
 function kmRip(x,y){const f=document.getElementById('kmFx');if(!f)return;const o=document.createElement('span');o.className='kmrip';o.style.left=x+'px';o.style.top=y+'px';f.appendChild(o);setTimeout(()=>o.remove(),700)}
 function kmSparks(n){const st=document.getElementById('kmStage'),im=document.getElementById('kmImg'),f=document.getElementById('kmFx');if(!st||!im||!f)return;const a=st.getBoundingClientRect(),b=im.getBoundingClientRect(),cx=b.left-a.left+b.width/2,cy=b.top-a.top+b.height*.45;
@@ -1063,7 +1089,7 @@ function kmBoing(){const fg=document.getElementById('kmFrog');if(!fg)return;cons
  if(kmTaps.length>=4){kmTaps=[];kmFx2('spin',950);kmAdd('c',4);kmHearts(6);kmSparks(8);kmSay('¡Wiii! ¡Me mareo de tanta alegría! 💫',3200)}
  else{kmFx2('boing',800);kmAdd('c',2);kmHearts(2);kmSparks(4);kmSay(kmTapMsg(),2800)}}
 function kmFx2(c,ms){const f=document.getElementById('kmFrog');if(!f)return;f.classList.remove('boing','spin','land');void f.offsetWidth;f.classList.add(c);setTimeout(()=>f.classList.remove(c),ms)}
-function kmGrabT(){if(kmZzz())return;kmGrab=kmGrab?0:1;const f=document.getElementById('kmFrog'),b=document.getElementById('kmGrBtn');if(f)f.classList.toggle('grab',!!kmGrab);if(b)b.classList.toggle('on',!!kmGrab);kmSay(kmGrab?'Agárrame y llévame por mi casita 🏡':'Listo, ya estoy cómoda 💚',2800)}
+function kmGrabT(){if(kmZzz())return;kmGrab=kmGrab?0:1;const f=document.getElementById('kmFrog'),b=document.getElementById('kmGrBtn');if(f)f.classList.toggle('grab',!!kmGrab);if(b)b.classList.toggle('on',!!kmGrab);kmSay(kmGrab?'Agárrame y llévame por mi casita 🏡':'Listo, ya estoy cómodo 💚',2800)}
 function kmBind(){const st=document.getElementById('kmStage');if(!st||st.dataset.b)return;st.dataset.b=1;
  const fg=document.getElementById('kmFrog');let down=0,lx=0,ly=0,dist=0,t0=0,last=0,gb=0,sx=0,sy=0,cx0=0,b0=0,fw=0,fh=0,W=0,H=0,first=1;
  const rel=e=>{const a=st.getBoundingClientRect();return[e.clientX-a.left,e.clientY-a.top]};
@@ -1092,10 +1118,10 @@ function kermanV(){
  const bar=(ic,l,id,v)=>`<div class="kmrow"><i class="kmi">${KI[ic]}</i><div><div class="kmbt"><span>${l}</span><b id="${id}v">${Math.round(v)}%</b></div><div class="kmb${v<25?' low':''}"><i id="${id}" style="width:${Math.round(v)}%"></i></div></div></div>`,
  btn=(a,ic,t,c,x)=>`<button data-a="${a}" ${x||''} class="${c||''}${z?' dz':''}" aria-label="${t}" title="${t}"><i class="kmi">${KI[ic]}</i></button>`;
  return hd('Kerman',1)+`<div class="kmbox"><div class="kmbars">${bar('comida','Comida','kmH',KS.h)}${bar('cari','Cariño','kmC',KS.c)}${bar('moon','Energía','kmS',KS.s)}${bar('bano','Limpieza','kmD',KS.d)}${bar('animo','Ánimo','kmA',kmAni())}</div>`
- +`<div class="kms${z?' sleeping':''}" id="kmStage" style="--fx:${kmX!=null?kmX+'%':'50%'}"><div class="kmbub"><span id="kmBubT">${esc(kmTxt())}</span></div><div id="kmFx"></div><div class="kmfloor"></div><div id="kmFrog" class="kmfrog${kmGrab?' grab':''}${z?' zz':''}">${K?`<img id="kmImg" alt="Kerman" draggable="false" src="${kmRestSrc(K)}">`:'<div id="kmImg" class="kmemo">🐸</div>'}${z?(K&&K.flower?`<img class="kmflw" alt="" draggable="false" src="${K.flower}">`:'')+'<i class="kmdrl"></i><div class="kmzz"><b>z</b><b>z</b><b>Z</b></div>':''}</div></div>`
+ +`<div class="kms${z?' sleeping':''}" id="kmStage" style="--fx:${kmX!=null?kmX+'%':'50%'}"><div class="kmbub"${kmLang()=='zh'?' data-a="zkmv:" style="cursor:pointer"':''}><span id="kmBubT">${esc(kmTxt())}</span>${kmLang()=='zh'&&kmVozOn()?'<b class="kmsp" aria-hidden="true">🔊</b>':''}</div><div id="kmFx"></div><div class="kmfloor"></div><div id="kmFrog" class="kmfrog${kmGrab?' grab':''}${z?' zz':''}">${K?`<img id="kmImg" alt="Kerman" draggable="false" src="${kmRestSrc(K)}">`:'<div id="kmImg" class="kmemo">🐸</div>'}${z?(K&&K.flower?`<img class="kmflw" alt="" draggable="false" src="${K.flower}">`:'')+'<i class="kmdrl"></i><div class="kmzz"><b>z</b><b>z</b><b>Z</b></div>':''}</div></div>`
  +`<div class="kmact">${btn('zkeat:','eat','Comer',kmTray?'on':'')}${btn('zkhug:','hug','Mimos')}${btn('zkba:','bano','Bañar')}${kmNightAwake()?btn('zksl:','moon','A dormir'):btn('zksay:','chat','Frase')}${btn('zkgr:','move','Mover',kmGrab?'on':'','id="kmGrBtn"')}</div>`
  +`<div id="kmFood" class="kmfood${kmTray?' on':''}">${Object.entries(KFOOD).map(([k,f])=>`<button data-a="zkf:${k}" aria-label="${f.n}" title="${f.n} +${f.g}"><i class="kmi">${KI[k]}</i></button>`).join('')}</div></div>`}
-const kmCfg=()=>`<div class="sec">Kerman</div><p class="sub">Tu ranita. Aparece flotando abajo a la izquierda: tócala para jugar con ella y arrástrala para moverla donde quieras. Se duerme a las 10 de la noche para recargar energía y despierta a las 7 (si la despiertas, juega un ratito contigo).</p><div class="kmsw-row"><div><b>Mostrar a Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmOn()?'Aparece flotando en el inicio y en las demás pantallas':'Desactivada: no aparece en el inicio ni en ninguna pantalla'}</div></div><button type="button" class="kmsw${kmOn()?' on':''}" role="switch" aria-checked="${kmOn()}" aria-label="Mostrar a Kerman" data-a="zkmt:"><i></i></button></div><div class="row" style="margin-top:10px"><button class="chip" data-a="zkmo:">Visitar a Kerman</button></div>`;
+const kmCfg=()=>`<div class="sec">Kerman</div><p class="sub">Tu ranito. Aparece flotando abajo a la izquierda: tócalo para jugar con él y arrástralo para moverlo donde quieras. Se duerme a las 10 de la noche para recargar energía y despierta a las 7 (si la despiertas, juega un ratito contigo).</p><div class="kmsw-row"><div><b>Mostrar a Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmOn()?'Aparece flotando en el inicio y en las demás pantallas':'Desactivado: no aparece en el inicio ni en ninguna pantalla'}</div></div><button type="button" class="kmsw${kmOn()?' on':''}" role="switch" aria-checked="${kmOn()}" aria-label="Mostrar a Kerman" data-a="zkmt:"><i></i></button></div><div class="kmsw-row"><div><b>Idioma de Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmLang()=='zh'?'Kerman habla en chino (中文)':'Kerman habla en español'}</div></div><div class="row" style="gap:6px;flex:none"><button type="button" class="chip${kmLang()=='es'?' on':''}" data-a="zkml:es">Español</button><button type="button" class="chip${kmLang()=='zh'?' on':''}" data-a="zkml:zh">中文</button></div></div><div class="kmsw-row"><div><b>Voz de Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmVozOn()?'Dice las frases en voz alta cuando habla en chino (toca el globo para repetirla)':'Silenciado: solo escribe las frases'}</div></div><button type="button" class="kmsw${kmVozOn()?' on':''}" role="switch" aria-checked="${kmVozOn()}" aria-label="Voz de Kerman" data-a="zkmvt:"><i></i></button></div><div class="row" style="margin-top:10px"><button class="chip" data-a="zkmo:">Visitar a Kerman</button></div>`;
 function kmLeave(){clearTimeout(kmPetT);clearTimeout(kmSayT);kmTok++;kmBusy=0;kmBathOn=0;kmBT=null;kmTray=0;kmGrab=0;if(KS&&kmSv)kmSaveNow();KS=null}
 /* ---- sueño, suciedad y hora de dormir ---- */
 const KM_Z1=22,KM_Z2=7; // se duerme a las 22:00 y despierta a las 07:00
@@ -1113,7 +1139,7 @@ function kmAdvance(s,t0,t1){let t=Math.max(t0,t1-72*36e5);const cl=v=>Math.max(0
   t+=dt}}
 const kmRestKey=()=>kmSleeping()?'sleep':KS&&KS.h<25?'sad':KS&&KS.d<30?'dirty':KS&&(KS.c<25||kmAni()<35)?'sad':'idle';
 const kmRestSrc=K=>({sleep:K.sleep,sad:KM_SAD||K.sad,dirty:K.dirty,idle:K.f[0]})[kmRestKey()]||K.f[0];
-const kmTxt=()=>kmSleeping()?'Zzz… Kerman duerme y recarga energía 🌙 Despierta a las '+KM_Z2+':00':(KS&&KS.d<30?(new Date().getHours()<12?'¡Amanecí toda sucia! 🥺 ¿Me bañas con jabón? 🧼':'¡Estoy toda sucia! 🥺 ¿Me bañas con jabón? 🧼'):kmFrase());
+const kmTxt=()=>kmSleeping()?kmT('Zzz… Kerman duerme y recarga energía 🌙 Despierta a las {h}:00').replace('{h}',KM_Z2):(KS&&KS.d<30?kmT(new Date().getHours()<12?'¡Amanecí todo sucio! 🥺 ¿Me bañas con jabón? 🧼':'¡Estoy todo sucio! 🥺 ¿Me bañas con jabón? 🧼'):kmFrase());
 const kmZzz=()=>{if(!kmSleeping())return 0;kmWakeUp();return 1};
 function kmWakeUp(){if(!KS)return;KS.w=Date.now()+20*6e4;kmWake=KS.w;KS.s=Math.max(0,KS.s-8);kmGrab=0;kmTray=0;kmSv=1;kmSaveNow();render(1);
  setTimeout(()=>{kmSay('¡Ay! Me despertaste 🥱 …pero juguemos un ratito 💚',4500);kmFx('shake')},60)}
@@ -1150,7 +1176,7 @@ async function kmBath(){
  const ui=document.createElement('div');ui.id='kmBathUi';ui.className='kmbathui';ui.innerHTML='<div class="kmbp"><i id="kmBpi"></i></div><button type="button" data-a="zkba:">Terminar</button>';st.appendChild(ui);
  const bb=document.querySelector('[data-a="zkba:"]');if(bb)bb.classList.add('on');
  const B=kmBT={tok,M,fg,st,im,mc,fc,mx,fx,soap,ui,dirty,d0:KS.d,p:0,foam:0,cells:new Set(),prev:null,lastCk:0,lastBub:0,said:0,ending:0};
- kmSay(dirty?'Estoy sucia 🥺 ¡Pásame el jabón! 🧼':'¡Hora del baño! Pásame el jabón 🧼',0);
+ kmSay(dirty?'Estoy sucio 🥺 ¡Pásame el jabón! 🧼':'¡Hora del baño! Pásame el jabón 🧼',0);
  let drag=0;
  const stPos=e=>{const a=st.getBoundingClientRect();return[e.clientX-a.left,e.clientY-a.top,a]};
  soap.addEventListener('pointerdown',e=>{if(B.ending)return;e.preventDefault();drag=1;B.prev=null;soap.classList.remove('hint');soap.classList.add('on');try{soap.setPointerCapture(e.pointerId)}catch(x){}});
@@ -1198,15 +1224,15 @@ async function kmBathEnd(manual){
  [B.mc,B.fc,B.soap].forEach(e=>e&&e.remove());const fg=document.getElementById('kmFrog');if(fg)fg.classList.remove('bath');if(st)st.classList.remove('bathing');
  kmBathOn=0;kmBT=null;const bb=document.querySelector('[data-a="zkba:"]');if(bb)bb.classList.remove('on');
  kmAdd('d',d1-KS.d);kmAdd('c',p>=.3?4:1);kmImg(KS.d>=30?'happy':'dirty');
- if(KS.d>=96)kmSay('¡Quedé limpiecita! ✨🫧 Gracias',4000);
+ if(KS.d>=96)kmSay('¡Quedé limpiecito! ✨🫧 Gracias',4000);
  else if(B.dirty&&KS.d<30)kmSay('Me quedó barro 🥺 ¡Frota más!',4500);
- else if(B.dirty)kmSay('Quedé mejor 🫧 (queda un poco)',4500);
+ else if(B.dirty)kmSay('Quedé mejor 🫧 (todavía queda un poco de barro)',4500);
  else kmSay('¡Qué rica espuma! 🫧',3500);
  if(KS.d>=30){kmJump();kmSparks(8);kmHearts(3)}
  await kmSleep(1100);if(tok==kmTok)kmRestNow();kmBusy=0;
 }
 async function kmBathQuick(){if(!KS||kmBusy||kmZzz())return;kmBusy=1;const tok=++kmTok;kmTray=0;kmTrayUpd();
- kmSay(KS.d>=96?'¡Ya estoy limpiecita! ✨ Pero un chapuzón siempre se disfruta 🫧':'¡Splash! Qué rica agüita 🫧',3500);
+ kmSay(KS.d>=96?'¡Ya estoy limpiecito! ✨ Pero un chapuzón siempre se disfruta 🫧':'¡Splash! Qué rica agüita 🫧',3500);
  kmImg(KS.d<30?'dirty':'happy');
  const st=document.getElementById('kmStage'),im=document.getElementById('kmImg'),f=document.getElementById('kmFx');
  if(st&&im&&f){const a=st.getBoundingClientRect(),b=im.getBoundingClientRect();
@@ -1218,7 +1244,7 @@ async function kmBathQuick(){if(!KS||kmBusy||kmZzz())return;kmBusy=1;const tok=+
  if(tok==kmTok)kmRestNow();kmBusy=0}
 function kmTick(){if(!KS||V!='kerman')return;kmAdvance(KS,KS.t,Date.now());KS.t=Date.now();kmSoon();
  const z=kmSleeping();
- if(z!=!!kmZ){kmGrab=0;kmTray=0;render(1);setTimeout(()=>kmSay(z?'¡Hora de dormir! 🌙 Zzz…':(KS.d<30?'¡Buenos días! ☀️ …pero amanecí toda sucia 🫧 ¡Báñame con jabón! 🧼':'¡Buenos días! ☀️ Dormí rico y recargué energía 💚'),5000),50)}
+ if(z!=!!kmZ){kmGrab=0;kmTray=0;render(1);setTimeout(()=>kmSay(z?'¡Hora de dormir! 🌙 Zzz…':(KS.d<30?'¡Buenos días! ☀️ …pero amanecí todo sucio 🫧 ¡Báñame con jabón! 🧼':'¡Buenos días! ☀️ Dormí rico y recargué energía 💚'),5000),50)}
  else if(!kmBusy){kmUpd();kmRestNow()}else kmUpd()}
 setInterval(()=>{kmSync();kmTick()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){kmSync();kmTick()}});
@@ -1730,6 +1756,9 @@ document.addEventListener('click',e=>{
  else if(a=='zkgr')kmGrabT()
  else if(a=='zksay'){if(kmZzz())return;kmSay(kmFrase(),0);kmJump();kmHearts(2)}
  else if(a=='zkmt'){try{localStorage.setItem('nos-kmn-off',kmOn()?'1':'0')}catch(x){}render(1)}
+ else if(a=='zkmv'){const x=document.getElementById('kmBubT');if(x)kmSpeak(x.textContent)}
+ else if(a=='zkmvt'){const on=!kmVozOn();try{localStorage.setItem('nos-kmn-voz',on?'1':'0')}catch(x){}if(!on&&window.speechSynthesis)speechSynthesis.cancel();render(1);if(on)kmSpeak('你好！我是Kerman，很高兴见到你。',1)}
+ else if(a=='zkml'){try{localStorage.setItem('nos-kmn-lang',v=='zh'?'zh':'es')}catch(x){}render(1)}
  else if(a=='zkmo'){kmFrom='cfg';V='kerman';render(1)}
  else if(a=='zavd')avSave(avList().filter(x=>x.id!=v))
  else if(a=='zavx')avSave([])
@@ -1785,25 +1814,31 @@ addEventListener('hashchange',()=>{if(hsk){hsk=0;return}if(V=='game'&&gm&&hv(loc
 /* ---- Hilos: desliza carretes, completa filas ----
    Puntos (para no inflar la economía): 1 fila = 1.5 pts base, tope 30 por partida
    (igual que Culebrita y Burbujas), luego × dificultad. El Poder de Kerman no da puntos. */
-const HW=9,HH=10,HCOL=['#3b8fd9','#d6402f','#3a9d3f','#f1f1ee','#f2c230'],HRISE=[4,3,2];
+const HW=9,HH=10,HCOL=['#3b8fd9','#d6402f','#3a9d3f','#f1f1ee','#f2c230'],HRISE=[1,1,1];
 const hR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function hFill(r,a,b){let c=a;while(c<b){const l=Math.min(hR(1,4),b-c);gm.P.push({id:++gm.uid,r,c,len:l,col:hR(0,4)});c+=l}}
 function hRow(r){const g=hR(1,3),s=hR(0,HW-g);hFill(r,0,s);hFill(r,s+g,HW)}
-function iHilos(){gm.P=[];gm.uid=0;gm.sc=0;gm.mv=0;gm.en=0;gm.busy=0;gm.run=1;for(let r=HH-4;r<HH;r++)hRow(r)}
+function iHilos(){gm.P=[];gm.uid=0;gm.sc=0;gm.mv=0;gm.cd=0;gm.en=0;gm.busy=0;gm.run=1;for(let r=HH-4;r<HH;r++)hRow(r)}
 const hSt=p=>`left:${p.c*100/HW}%;top:${p.r*100/HH}%;width:${p.len*100/HW}%;height:${100/HH}%`;
 const hPc=p=>`<div class="hl-p" data-id="${p.id}" style="${hSt(p)}"><i style="--c:${HCOL[p.col]}"></i></div>`;
-const hKer=()=>{const K=KMI();return K&&typeof K.happy=='string'&&K.happy?`<img src="${K.happy}" alt="">`:'🐸'};
-function gHilos(){return stt(`🧶 Filas: <b id="hsc">${gm.sc}</b> · ${LVN[gm.lv??1]}`)+`<div class="hl"><div id="hb" class="hl-b">${gm.P.map(hPc).join('')}</div><div class="hl-pw"><div class="hl-bar"><i id="hpf" style="width:${gm.en/10}%"></i><span id="hpt">${gm.en}/1000</span></div><button id="hpk" data-a="zk:"${gm.en>=1000&&!gm.busy?' class="on"':' disabled'}>${hKer()} Poder de Kerman</button></div></div><p class="g-st" style="font-size:.92rem;color:var(--mu)">Desliza los carretes hacia los lados; si no tienen nada debajo, caen. Cada ${HRISE[gm.lv??1]} movimientos sube una fila nueva.</p>`}
+const hKImg=()=>{const K=KMI(),u=K&&K.f&&K.f[0];return u?`<img src="${u}" alt="">`:'<span>🐸</span>'};
+function hJump(c){const e=$('#hkm');if(!e)return;const K=KMI();
+ if(K&&K.f&&K.f[0]&&!e.querySelector('img'))e.innerHTML=hKImg();
+ e.classList.remove('jump','spin');void e.offsetWidth;e.classList.add(c);
+ const im=e.querySelector('img');if(im&&K&&typeof K.happy=='string'&&K.happy)im.src=K.happy;
+ clearTimeout(e._t);e._t=setTimeout(()=>{e.classList.remove('jump','spin');const i=e.querySelector('img');if(i&&K&&K.f&&K.f[0])i.src=K.f[0]},c=='spin'?900:680)}
+function gHilos(){return stt(`🧶 Filas: <b id="hsc">${gm.sc}</b> · ${LVN[gm.lv??1]}`)+`<div class="hl"><div class="hl-pw">${kmOn()?`<div id="hkm" class="hl-ker">${hKImg()}</div>`:''}<div class="hl-pc"><div class="hl-bar"><i id="hpf" style="width:${gm.en/10}%"></i><span id="hpt">${gm.en}/1000</span></div><button id="hpk" data-a="zk:"${gm.en>=1000&&!gm.busy?' class="on"':' disabled'}>Poder de Kerman</button></div></div><div id="hb" class="hl-b">${gm.P.map(hPc).join('')}</div></div><p class="g-st" style="font-size:.92rem;color:var(--mu)">Desliza los carretes hacia los lados; si no tienen nada debajo, caen. Cada movimiento que hagas sube una fila nueva. Si dejas el tablero vacío, ¡ganas con bonus!</p>`}
 const hGrid=()=>{const g=Array.from({length:HH},()=>Array(HW).fill(0));gm.P.forEach(p=>{for(let k=0;k<p.len;k++)g[p.r][p.c+k]=p.id});return g};
 const hSl=ms=>new Promise(r=>setTimeout(r,ms));
 function hSync(){
  const B=$('#hb');if(!B||!gm||gm.g!='hilos')return;const seen=new Set();
  gm.P.forEach(p=>{seen.add(p.id);const e=B.querySelector(`[data-id="${p.id}"]`);if(!e)B.insertAdjacentHTML('beforeend',hPc(p));else e.style.cssText=hSt(p)});
  [...B.children].forEach(e=>{if(!seen.has(+e.dataset.id)&&!e.classList.contains('out')){e.classList.add('out');setTimeout(()=>e.remove(),350)}});
- const t=(id,v)=>{const x=$(id);if(x)x.textContent=v};t('#hsc',gm.sc);t('#hpt',gm.en+'/1000');
+ const t=(id,v)=>{const x=$(id);if(x)x.textContent=v};t('#hsc',gm.sc);t('#hnx',Math.max(1,HRISE[gm.lv??1]-(gm.cd||0)));t('#hpt',gm.en+'/1000');
  const f=$('#hpf');if(f)f.style.width=gm.en/10+'%';
  const b=$('#hpk'),ok=gm.en>=1000&&!gm.busy&&!gm.res;if(b){b.disabled=!ok;b.classList.toggle('on',ok)}}
 async function hSettle(G){
+ let tot=0;
  for(;;){
   let mv=0;
   for(const p of [...G.P].sort((a,b)=>b.r-a.r)){
@@ -1813,20 +1848,33 @@ async function hSettle(G){
   if(gm!==G)return;
   if(mv){hSync();await hSl(110);if(gm!==G)return;continue}
   const full=[];hGrid().forEach((row,r)=>{if(row.every(Boolean))full.push(r)});
-  if(!full.length)return;
+  if(!full.length)return tot;
+  tot+=full.length;
   G.P=G.P.filter(p=>!full.includes(p.r));G.sc+=full.length;G.en=Math.min(1000,G.en+full.length*150);
   hSync();await hSl(380);if(gm!==G)return}}
 function hEnd(G){G.run=0;G.busy=0;finish('Filas completas: '+G.sc,[{k:me,p:lvp(Math.min(30,Math.floor(G.sc*1.5)))}],'🧶')}
+function hWin(G){G.run=0;G.busy=0;finish('¡Tablero limpio! Filas completas: '+G.sc,[{k:me,p:lvp(Math.min(30,Math.floor((G.sc+5)*1.5)))}],'🧶')}
+async function hRise(G){ // true = la partida terminó o se cambió de pantalla
+ if(G.P.some(p=>p.r===0)){hEnd(G);return true}
+ G.P.forEach(p=>p.r--);hRow(HH-1);hSync();await hSl(150);if(gm!==G)return true;
+ await hSettle(G);return gm!==G}
+const hMoves=G=>{const g=hGrid();return G.P.some(p=>(p.c>0&&!g[p.r][p.c-1])||(p.c+p.len<HW&&!g[p.r][p.c+p.len]))};
 async function hAfter(G){
- G.busy=1;hSync();await hSettle(G);if(gm!==G)return;G.mv++;
- if(G.mv%HRISE[G.lv??1]==0){
-  if(G.P.some(p=>p.r===0))return hEnd(G);
-  G.P.forEach(p=>p.r--);hRow(HH-1);hSync();await hSl(150);if(gm!==G)return;await hSettle(G);if(gm!==G)return}
+ G.busy=1;hSync();hJump('jump');const n=await hSettle(G);if(gm!==G)return;
+ if(n)hJump('spin');
+ G.mv++;G.cd=(G.cd||0)+1;
+ if(!G.P.length)return hWin(G);
+ if(G.cd>=HRISE[G.lv??1]){G.cd=0;if(await hRise(G))return;if(!G.P.length)return hWin(G)}
+ for(let k=0;k<3&&G.P.length&&!hMoves(G);k++){ // atascado: sin movimientos posibles, sube una fila
+  if(await hRise(G))return;if(!G.P.length)return hWin(G)}
  G.busy=0;hSync()}
 async function hPower(){
  const G=gm;if(!G||G.g!='hilos'||G.en<1000||G.busy||G.res||G.paused)return;
- G.busy=1;G.en=0;G.P=G.P.filter(p=>p.r<HH-2);hSync();await hSl(400);if(gm!==G)return;
- await hSettle(G);if(gm!==G)return;G.busy=0;hSync()}
+ G.busy=1;G.en=0;G.P=G.P.filter(p=>p.r<HH-2);hSync();hJump('spin');await hSl(400);if(gm!==G)return;
+ await hSettle(G);if(gm!==G)return;
+ if(!G.P.length)return hWin(G);
+ for(let k=0;k<3&&!hMoves(G);k++){if(await hRise(G))return;if(!G.P.length)return hWin(G)}
+ G.busy=0;hSync()}
 let hSel=null;
 document.addEventListener('pointerdown',e=>{
  const el=e.target.closest&&e.target.closest('.hl-p');if(!el||!gm||gm.g!='hilos'||gm.busy||gm.paused||gm.res)return;
