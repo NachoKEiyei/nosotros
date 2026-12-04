@@ -1944,7 +1944,7 @@ let rpPv=null,rpVi=null,rpDir=0,rpX0=null;
    cuerpo del maniquí (sin flor) + cabeza del cuadro (la cara va cambiando) + prenda encima.
    Así la ropa no se corre, se mueve exacto con las animaciones y no se ve la flor del cuerpo.
    Las posiciones de ROPA (x,y,w) siguen siendo las del maniquí; aquí se convierten al cuadro de Kerman. */
-const RP_FB={x0:7,y0:7,x1:355,y1:373,w:397,h:380},RP_CUT=[138,146],RP_CUT2=[172,182],RP_MID=[96,300]; // cuerpo de Kerman dentro del cuadro / línea donde termina la cara
+const RP_FB={x0:7,y0:7,x1:355,y1:373,w:397,h:380},RP_CUT=[140,150],RP_CUERPO='ropa/cuerpo.png'; // cuerpo limpio con la misma silueta que los cuadros de Kerman // cuerpo de Kerman dentro del cuadro / línea donde termina la cara
 const RP_KEYS=['idle','happy','sad','sleep','dirty',1,2,3,4,5,6,7,8];
 let rpPrepP=null,rpFail=0,rpWhy='';const rpCache={},rpRun={},rpAgain={};
 const rpLoad=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
@@ -1966,9 +1966,9 @@ async function rpBake0(id,k){
  const W=RP_FB.w,H=RP_FB.h,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  if(k=='dirty')x.drawImage(fr,0,0);
  else{
-  x.drawImage(P.m,P.ox,P.oy,P.w*P.sx,P.h*P.sy);
+  const bd=await rpLoad(RP_CUERPO);if(bd&&bd.naturalWidth)x.drawImage(bd,0,0,W,H);else x.drawImage(P.m,P.ox,P.oy,P.w*P.sx,P.h*P.sy);
   const hc=document.createElement('canvas');hc.width=W;hc.height=H;const y=hc.getContext('2d');y.drawImage(fr,0,0);
-  const mk=document.createElement('canvas');mk.width=W;mk.height=H;const m=mk.getContext('2d');let g=m.createLinearGradient(0,RP_CUT[0],0,RP_CUT[1]);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');m.fillStyle=g;m.fillRect(0,0,W,H);const nc=document.createElement('canvas');nc.width=W;nc.height=H;const n=nc.getContext('2d');g=n.createLinearGradient(0,RP_CUT2[0],0,RP_CUT2[1]);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');n.fillStyle=g;n.fillRect(0,0,W,H);n.globalCompositeOperation='destination-in';g=n.createLinearGradient(RP_MID[0],0,RP_MID[1],0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.2,'#000');g.addColorStop(.8,'#000');g.addColorStop(1,'rgba(0,0,0,0)');n.fillStyle=g;n.fillRect(0,0,W,H);m.drawImage(nc,0,0);y.globalCompositeOperation='destination-in';y.drawImage(mk,0,0);
+  y.globalCompositeOperation='destination-in';const g=y.createLinearGradient(0,RP_CUT[0],0,RP_CUT[1]);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');y.fillStyle=g;y.fillRect(0,0,W,H);
   x.drawImage(hc,0,0)}
  const p=rpPos(r),w=p.w/100*P.w,hh=w*of.naturalHeight/of.naturalWidth;
  x.drawImage(of,P.ox+p.x/100*P.w*P.sx,P.oy+p.y/100*P.h*P.sy,w*P.sx,hh*P.sy);
