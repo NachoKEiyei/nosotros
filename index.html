@@ -370,6 +370,34 @@ html,body{overscroll-behavior-y:contain}
 #hpk.on{animation:hlpulse 1s infinite}
 @keyframes hlpulse{50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){#hpk.on{animation:none}.hl-p{transition:none}.hl-ker.jump>*,.hl-ker.spin>*{animation:none}}
+
+/* === Ropa de Kerman === */
+.kmfrog img.kmcl{position:absolute;display:block;height:auto;max-width:none;z-index:1}
+.rpv{position:relative;width:min(72%,250px);margin:6px auto 6px}
+.rpv .rpf{width:100%;height:auto;display:block}
+.rpv .kmcl{position:absolute;height:auto;pointer-events:none}
+.ic .rps{width:60px;height:56px;object-fit:contain}
+.rps.lock{filter:brightness(0) opacity(.78)}
+.rpsw{display:flex;align-items:center;gap:6px;touch-action:pan-y}
+.rpst{flex:1;min-height:210px;display:grid;place-items:center}
+.rpst.rpR{animation:rpfr .28s ease-out}.rpst.rpL{animation:rpfl .28s ease-out}
+@keyframes rpfr{from{transform:translateX(40px);opacity:0}}
+@keyframes rpfl{from{transform:translateX(-40px);opacity:0}}
+.rpar{width:40px;height:40px;border-radius:50%;padding:0;flex:none}
+.rpdots{display:flex;gap:6px;justify-content:center;margin:6px 0}.rpdots i{width:8px;height:8px;border-radius:50%;background:var(--bd)}.rpdots i.on{background:var(--ac)}
+.rpadj{margin-top:12px;font-size:.9rem}.rpadj label{display:block;margin-top:6px}.rpadj input{width:100%;accent-color:var(--ac)}
+@media (prefers-reduced-motion:reduce){.rpst.rpR,.rpst.rpL{animation:none}}
+
+/* tarjetas de ropa: Kerman con el traje puesto */
+.rpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-top:10px}
+.rpc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px 12px;border-radius:18px;border:2px solid color-mix(in srgb,var(--ac) 55%,#e3a72b);background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 14%,var(--sf)),color-mix(in srgb,var(--ac2) 18%,var(--sf)));box-shadow:0 4px 14px color-mix(in srgb,var(--ac) 22%,transparent);transition:transform .2s,box-shadow .2s;text-align:center}
+.rpc:hover,.rpc:focus-visible{transform:translateY(-4px) rotate(-1deg);box-shadow:0 10px 24px color-mix(in srgb,var(--ac) 38%,transparent)}
+.rpc b{font-size:.95rem;line-height:1.2}.rpc .rpcp{font-size:.8rem;color:var(--mu)}
+.rpcv{display:block;width:100%;padding:14px 4px 4px}
+.rpc .rpv{width:88%;margin:0 auto}
+.rpbig{width:min(86%,300px);margin:6px auto;transition:transform .25s ease-out;transform-style:preserve-3d;touch-action:pan-y;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.rpbig .rpv{width:100%;margin:0}
+@media (prefers-reduced-motion:reduce){.rpc,.rpbig{transition:none}}
 </style></head><body>
 <div id="app"></div><div id="fr"></div><div id="md"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -618,7 +646,7 @@ document.addEventListener('click',e=>{
  const go=x=>{if(gmGuard())return;V=x;mkOpen=0;cat=null;pf=null;ed=null;ev=null;col=false;cpick=0;render(1)};
  if(a=='go'){if(v=='search'){q=val('q')}go(v)}
  else if(a=='cat'){V='lists';cat=v;cpick=0;render(1)}
- else if(a=='up'){if(V=='kerman'){V=kmFrom&&kmFrom!='kerman'?kmFrom:'home';render(1)}else if(V=='game'){if(!gmGuard()){gm=null;V='games';render(1)}}else if(V=='shop'||V=='calc'){V='games';render(1)}else if(V=='lists'&&col){col=false;render(1)}else if(V=='roulette'&&rl&&rl.src=='custom'){V='games';rl=null;render(1)}else if(V=='secret'||V=='vault'){V='search';vt=null;render(1)}else if(V=='roulette'){V=rl&&rl.src!='spots'?'lists':'places';rl=null;render(1)}else if(V=='spot'){V=rtn||'places';rtn=null;sd=null;sid=null;render(1)}else if(V=='lists'&&cat){cat=(data.cats.find(c=>c.id==cat)||{}).parent||null;render(1)}else if(V=='lists'&&pf){pf=null;render(1)}else go('home')}
+ else if(a=='up'){rpPv=rpVi=null;if(V=='kerman'){V=kmFrom&&kmFrom!='kerman'?kmFrom:'home';render(1)}else if(V=='game'){if(!gmGuard()){gm=null;V='games';render(1)}}else if(V=='shop'||V=='calc'){V='games';render(1)}else if(V=='lists'&&col){col=false;render(1)}else if(V=='roulette'&&rl&&rl.src=='custom'){V='games';rl=null;render(1)}else if(V=='secret'||V=='vault'){V='search';vt=null;render(1)}else if(V=='roulette'){V=rl&&rl.src!='spots'?'lists':'places';rl=null;render(1)}else if(V=='spot'){V=rtn||'places';rtn=null;sd=null;sid=null;render(1)}else if(V=='lists'&&cat){cat=(data.cats.find(c=>c.id==cat)||{}).parent||null;render(1)}else if(V=='lists'&&pf){pf=null;render(1)}else go('home')}
  else if(a=='theme'||a=='bg'||a=='size'){pref[a]=v;applyPref();render(1)}
  else if(a=='lk'){toast('Se abre el 1 de diciembre 🎄')}
  else if(a=='open'){fext='';frame=okUrl(v)||null;render(1)}
@@ -888,7 +916,7 @@ function shopV(){
  const bal=me?`<div class="stat"><span>${KC} ${COINS(me)} ${KCN(COINS(me))}</span><span>⭐ ${PTS(me)} puntos</span></div><p class="sub" style="text-align:center">KermanCoins de ${esc(pname(me))}</p>`:'<p class="mu" style="text-align:center">Elige quién eres en Configuración para ver tus KermanCoins.</p>';
  const mx=me?Math.floor(PTS(me)/COIN):0,
  conv=me?`<div class="card xconv"><b>Cambiar puntos por ${KC} KermanCoins</b><p class="sub" style="margin:4px 0 6px">Cada ${COIN} puntos = 1 ${KC}. Mueve la barra para elegir cuántos cambiar.</p>${mx?`<input id="cv_r" type="range" min="1" max="${mx}" value="${mx}" step="1" aria-label="KermanCoins a obtener"><div class="xconv-r"><span><b id="cv_p">${mx*COIN}</b> puntos</span><span>→</span><span>${KC} <b id="cv_n">${mx}</b></span></div><button class="bigb" data-a="zconv:">Cambiar</button>`:`<p class="mu" style="text-align:center;margin:8px 0 0">Necesitas al menos ${COIN} puntos para cambiar. Tienes ${PTS(me)}.</p>`}</div>`:'';
- return hd('Tienda',1)+bal+conv+`<p class="sub" style="text-align:center;margin-top:12px">Lo que canjees aparecerá en tu perfil y le avisamos a la otra persona.</p><div class="grid">${SHOP.map(s=>s.soon?`<div class="tile card" style="border-style:dashed"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>Próximamente</span></div>`:`<button class="tile card" data-a="zbuy:${s.id}"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>${KC} ${s.price}</span></button>`).join('')}</div>`}
+ return hd('Tienda',1)+bal+conv+`<p class="sub" style="text-align:center;margin-top:12px">Lo que canjees aparecerá en tu perfil y le avisamos a la otra persona.</p><div class="grid">${SHOP.map(s=>s.soon?`<div class="tile card" style="border-style:dashed"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>Próximamente</span></div>`:`<button class="tile card" data-a="zbuy:${s.id}"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>${KC} ${s.price}</span></button>`).join('')}</div>`+rpShop()+(rpPv?rpShopMd():'')}
 function convPts(n){
  n=Math.floor(+n);if(!me||!(n>0)||n*COIN>PTS(me)){toast('No te alcanzan los puntos');return}
  if(D){try{const F=firebase.firestore.FieldValue;D.doc('profiles/'+me).set({pts:F.increment(-n*COIN),coins:F.increment(n)},{merge:true}).catch(er)}catch(e){er(e)}}
@@ -1118,9 +1146,9 @@ function kermanV(){
  const bar=(ic,l,id,v)=>`<div class="kmrow"><i class="kmi">${KI[ic]}</i><div><div class="kmbt"><span>${l}</span><b id="${id}v">${Math.round(v)}%</b></div><div class="kmb${v<25?' low':''}"><i id="${id}" style="width:${Math.round(v)}%"></i></div></div></div>`,
  btn=(a,ic,t,c,x)=>`<button data-a="${a}" ${x||''} class="${c||''}${z?' dz':''}" aria-label="${t}" title="${t}"><i class="kmi">${KI[ic]}</i></button>`;
  return hd('Kerman',1)+`<div class="kmbox"><div class="kmbars">${bar('comida','Comida','kmH',KS.h)}${bar('cari','Cariño','kmC',KS.c)}${bar('moon','Energía','kmS',KS.s)}${bar('bano','Limpieza','kmD',KS.d)}${bar('animo','Ánimo','kmA',kmAni())}</div>`
- +`<div class="kms${z?' sleeping':''}" id="kmStage" style="--fx:${kmX!=null?kmX+'%':'50%'}"><div class="kmbub"${kmLang()=='zh'?' data-a="zkmv:" style="cursor:pointer"':''}><span id="kmBubT">${esc(kmTxt())}</span>${kmLang()=='zh'&&kmVozOn()?'<b class="kmsp" aria-hidden="true">🔊</b>':''}</div><div id="kmFx"></div><div class="kmfloor"></div><div id="kmFrog" class="kmfrog${kmGrab?' grab':''}${z?' zz':''}">${K?`<img id="kmImg" alt="Kerman" draggable="false" src="${kmRestSrc(K)}">`:'<div id="kmImg" class="kmemo">🐸</div>'}${z?(K&&K.flower?`<img class="kmflw" alt="" draggable="false" src="${K.flower}">`:'')+'<i class="kmdrl"></i><div class="kmzz"><b>z</b><b>z</b><b>Z</b></div>':''}</div></div>`
- +`<div class="kmact">${btn('zkeat:','eat','Comer',kmTray?'on':'')}${btn('zkhug:','hug','Mimos')}${btn('zkba:','bano','Bañar')}${kmNightAwake()?btn('zksl:','moon','A dormir'):btn('zksay:','chat','Frase')}${btn('zkgr:','move','Mover',kmGrab?'on':'','id="kmGrBtn"')}</div>`
- +`<div id="kmFood" class="kmfood${kmTray?' on':''}">${Object.entries(KFOOD).map(([k,f])=>`<button data-a="zkf:${k}" aria-label="${f.n}" title="${f.n} +${f.g}"><i class="kmi">${KI[k]}</i></button>`).join('')}</div></div>`}
+ +`<div class="kms${z?' sleeping':''}" id="kmStage" style="--fx:${kmX!=null?kmX+'%':'50%'}"><div class="kmbub"${kmLang()=='zh'?' data-a="zkmv:" style="cursor:pointer"':''}><span id="kmBubT">${esc(kmTxt())}</span>${kmLang()=='zh'&&kmVozOn()?'<b class="kmsp" aria-hidden="true">🔊</b>':''}</div><div id="kmFx"></div><div class="kmfloor"></div><div id="kmFrog" class="kmfrog${kmGrab?' grab':''}${z?' zz':''}">${K?`<img id="kmImg" alt="Kerman" draggable="false" src="${kmRestSrc(K)}">`:'<div id="kmImg" class="kmemo">🐸</div>'}${rpOn()?rpOv(rpOn()):''}${z?(K&&K.flower?`<img class="kmflw" alt="" draggable="false" src="${K.flower}">`:'')+'<i class="kmdrl"></i><div class="kmzz"><b>z</b><b>z</b><b>Z</b></div>':''}</div></div>`
+ +`<div class="kmact">${btn('zkeat:','eat','Comer',kmTray?'on':'')}${btn('zkhug:','hug','Mimos')}${btn('zkba:','bano','Bañar')}${kmNightAwake()?btn('zksl:','moon','A dormir'):btn('zksay:','chat','Frase')}${btn('zkgr:','move','Mover',kmGrab?'on':'','id="kmGrBtn"')}<button data-a="zrpv:" class="${z?'dz':''}" aria-label="Vestuario" title="Vestuario"><i class="kmi" style="font-size:1.3rem;line-height:1;display:grid;place-items:center">👕</i></button></div>`
+ +`<div id="kmFood" class="kmfood${kmTray?' on':''}">${Object.entries(KFOOD).map(([k,f])=>`<button data-a="zkf:${k}" aria-label="${f.n}" title="${f.n} +${f.g}"><i class="kmi">${KI[k]}</i></button>`).join('')}</div></div>`+(rpVi!=null?rpVMd():'')}
 const kmCfg=()=>`<div class="sec">Kerman</div><p class="sub">Tu ranito. Aparece flotando abajo a la izquierda: tócalo para jugar con él y arrástralo para moverlo donde quieras. Se duerme a las 10 de la noche para recargar energía y despierta a las 7 (si la despiertas, juega un ratito contigo).</p><div class="kmsw-row"><div><b>Mostrar a Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmOn()?'Aparece flotando en el inicio y en las demás pantallas':'Desactivado: no aparece en el inicio ni en ninguna pantalla'}</div></div><button type="button" class="kmsw${kmOn()?' on':''}" role="switch" aria-checked="${kmOn()}" aria-label="Mostrar a Kerman" data-a="zkmt:"><i></i></button></div><div class="kmsw-row"><div><b>Idioma de Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmLang()=='zh'?'Kerman habla en chino (中文)':'Kerman habla en español'}</div></div><div class="row" style="gap:6px;flex:none"><button type="button" class="chip${kmLang()=='es'?' on':''}" data-a="zkml:es">Español</button><button type="button" class="chip${kmLang()=='zh'?' on':''}" data-a="zkml:zh">中文</button></div></div><div class="kmsw-row"><div><b>Voz de Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmVozOn()?'Dice las frases en voz alta cuando habla en chino (toca el globo para repetirla)':'Silenciado: solo escribe las frases'}</div></div><button type="button" class="kmsw${kmVozOn()?' on':''}" role="switch" aria-checked="${kmVozOn()}" aria-label="Voz de Kerman" data-a="zkmvt:"><i></i></button></div><div class="row" style="margin-top:10px"><button class="chip" data-a="zkmo:">Visitar a Kerman</button></div>`;
 function kmLeave(){clearTimeout(kmPetT);clearTimeout(kmSayT);kmTok++;kmBusy=0;kmBathOn=0;kmBT=null;kmTray=0;kmGrab=0;if(KS&&kmSv)kmSaveNow();KS=null}
 /* ---- sueño, suciedad y hora de dormir ---- */
@@ -1772,6 +1800,12 @@ document.addEventListener('click',e=>{
  else if(a=='zset')hangSet()
  else if(a=='zd')snDir(...({u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[v]||[0,0]))
  else if(a=='zk')hPower()
+ else if(a=='zrps'){rpPv=v;render(1)}
+ else if(a=='zrpx'){rpPv=null;rpVi=null;render(1)}
+ else if(a=='zrpb')rpBuy(v)
+ else if(a=='zrpv')rpOpenV()
+ else if(a=='zrpn')rpNav(+v)
+ else if(a=='zrpe')rpEquip(v)
  else if(a=='zagain'){if(gm)startMode(gm.mode)}
  else if(a=='zback'){try{localStorage.removeItem('nos-gm')}catch(x){}gm=null;V='games';render(1)}
  else if(a=='zcalc'){clcS.t='chem';V='calc';render(1)}
@@ -1887,6 +1921,56 @@ document.addEventListener('pointermove',e=>{
  hSync()});
 const hEndDrag=()=>{if(!hSel)return;hSel.el.classList.remove('drag');const s=hSel;hSel=null;if(gm===s.G&&s.p.c!==s.c0)hAfter(gm)};
 document.addEventListener('pointerup',hEndDrag);document.addEventListener('pointercancel',hEndDrag);
+
+/* ---- Ropa de Kerman · imágenes en la carpeta ropa/ (rp-1.png, rp-2.png…) ----
+   Para agregar otra prenda: sube ropa/rp-2.png y agrega una línea en ROPA. */
+const ROPA=[{id:'rp-1',n:'Conjunto murciélago',price:50,pos:{x:4.9,y:33.3,w:90.2}},
+ {id:'rp-2',n:'Bata con bufanda',price:50,pos:{x:5.3,y:35.2,w:89.5}},
+ {id:'rp-3',n:'Conjunto de mago',price:50,pos:{x:-1.2,y:1.6,w:102.2}},
+ {id:'rp-4',n:'Capa de medusas',price:50,pos:{x:1.8,y:35.1,w:97.8}}]; // pos = % sobre la imagen de Kerman
+const rpSrc=r=>'ropa/'+r.id+'.png',rpGet=id=>ROPA.find(r=>r.id==id);
+const rpOwn=()=>(me&&prof(me).ropa)||[],rpOn=()=>{const o=me&&prof(me).ropaOn;return o&&rpOwn().includes(o)?o:''};
+const rpAdjAll=()=>{try{return JSON.parse(localStorage.getItem('nos-rpf')||'{}')}catch(e){return{}}};
+const rpPos=r=>({...r.pos,...(rpAdjAll()[r.id]||{})});
+const rpOv=id=>{const r=rpGet(id);if(!r)return'';const p=rpPos(r);return `<img class="kmcl" alt="" draggable="false" src="${rpSrc(r)}" style="left:${p.x}%;top:${p.y}%;width:${p.w}%">`};
+const RP_MODELO='ropa/modelo.png'; // maniquí: la rana sin ropa, para el preview de la tienda y el vestuario
+const rpPrev=id=>`<div class="rpv"><img class="rpf" alt="Kerman" draggable="false" src="${RP_MODELO}">${id?rpOv(id):''}</div>`;
+let rpPv=null,rpVi=null,rpDir=0,rpX0=null;
+const rpList=()=>['',...ROPA.filter(r=>rpOwn().includes(r.id)).map(r=>r.id)];
+const rpShop=()=>`<div class="sec">Ropa de Kerman</div><div class="rpg">${ROPA.map(r=>{const own=rpOwn().includes(r.id);return `<button class="rpc${own?' own':''}" data-a="zrps:${r.id}" aria-label="Ver ${esc(r.n)}"><span class="rpcv">${rpPrev(r.id)}</span><b>${esc(r.n)}</b><span class="rpcp">${own?'Tuya ✓':KC+' '+r.price}</span></button>`}).join('')}</div>`;
+function rpShopMd(){const r=rpGet(rpPv);if(!r)return'';const own=rpOwn().includes(r.id);
+ return `<div class="md" data-a="zrpx:"><div class="mkc" data-a="znop:"><div class="mkh"><b>Ropa de Kerman</b><button class="x" data-a="zrpx:" aria-label="Cerrar">✕</button></div><div class="rpbig">${rpPrev(r.id)}</div><p class="sub" style="text-align:center;margin:8px 0">${esc(r.n)}</p><p class="mu" style="text-align:center;margin:0 0 8px;font-size:.8rem">Muévelo para verlo desde otro ángulo</p>${own?'<div class="mu" style="text-align:center">Ya es tuya ✓ Póntela desde el Vestuario de Kerman</div>':`<button class="bigb" data-a="zrpb:${r.id}">Comprar · ${KC} ${r.price}</button>`}</div></div>`}
+function rpVMd(){const L=rpList(),i=Math.max(0,Math.min(L.length-1,rpVi)),id=L[i],r=rpGet(id),on=rpOn()==id;
+ const dots=L.map((x,j)=>`<i class="${j==i?'on':''}"></i>`).join('');
+ const adj=r?(p=>`<details class="rpadj"><summary>Ajustar cómo le queda</summary><label>Izquierda / derecha<input type="range" id="rp_x" min="-30" max="60" value="${p.x}"></label><label>Arriba / abajo<input type="range" id="rp_y" min="-10" max="100" value="${p.y}"></label><label>Tamaño<input type="range" id="rp_w" min="30" max="130" value="${p.w}"></label></details>`)(rpPos(r)):'';
+ const lb=id?(on?'Puesta ✓':'Ponérsela'):(on?'Sin ropa ✓':'Quitarle la ropa');
+ return `<div class="md" data-a="zrpx:"><div class="mkc" data-a="znop:"><div class="mkh"><b>Vestuario</b><button class="x" data-a="zrpx:" aria-label="Cerrar">✕</button></div><div class="rpsw"><button class="rpar" data-a="zrpn:-1" aria-label="Anterior">◀</button><div class="rpst ${rpDir>0?'rpR':rpDir<0?'rpL':''}">${rpPrev(id)}</div><button class="rpar" data-a="zrpn:1" aria-label="Siguiente">▶</button></div><div class="rpdots">${dots}</div><p class="sub" style="text-align:center;margin:4px 0 10px">${r?esc(r.n):'Sin ropa'}</p>${L.length==1?'<p class="mu" style="text-align:center">Aún no tienes ropa. Cómprala en la Tienda 🛍️</p>':`<button class="bigb${on?' alt':''}" data-a="zrpe:${id}">${lb}</button>`}${adj}</div></div>`}
+function rpBuy(id){const r=rpGet(id);if(!r||!me)return;
+ if(rpOwn().includes(id)){toast('Ya la tienes ✓');return}
+ if(COINS(me)<r.price){toast('Te faltan KermanCoins');return}
+ if(!confirm('¿Comprar «'+r.n+'» por '+r.price+' KermanCoins?'))return;
+ if(D){try{const F=firebase.firestore.FieldValue;D.doc('profiles/'+me).set({coins:F.increment(-r.price),ropa:F.arrayUnion(id),ropaOn:id},{merge:true}).catch(er)}catch(e){er(e)}}
+ else locP(me,{coins:COINS(me)-r.price,ropa:[...rpOwn(),id],ropaOn:id});
+ avisar(oth(),{id:'ropa-'+U(),k:'canje',who:me,n:'Ropa de Kerman: '+r.n});
+ rpPv=null;toast('¡Comprada! Kerman ya la lleva puesta 🐸');render(1)}
+function rpEquip(id){if(!me)return;
+ if(D){try{D.doc('profiles/'+me).set({ropaOn:id},{merge:true}).catch(er)}catch(e){er(e)}}else locP(me,{ropaOn:id});
+ toast(id?'¡Kerman se la puso! 👕':'Kerman sin ropa');render(1)}
+const rpOpenV=()=>{rpVi=Math.max(0,rpList().indexOf(rpOn()));rpDir=0;render(1)};
+const rpNav=d=>{const n=rpList().length;rpVi=((rpVi||0)+d+n)%n;rpDir=d;render(1)};
+document.addEventListener('pointerdown',e=>{rpX0=e.target.closest&&e.target.closest('.rpst')?e.clientX:null});
+document.addEventListener('pointerup',e=>{if(rpX0==null)return;const dx=e.clientX-rpX0;rpX0=null;if(rpVi!=null&&Math.abs(dx)>40)rpNav(dx<0?1:-1)});
+/* visor de ropa: se inclina siguiendo el dedo o el mouse */
+(()=>{const tl=(e,b)=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transition='transform .06s linear';b.style.transform='perspective(700px) rotateY('+(x*34).toFixed(1)+'deg) rotateX('+(-y*26).toFixed(1)+'deg)'};
+const rs=b=>{b.style.transition='';b.style.transform=''};
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.rpbig');if(b)tl(e,b)});
+document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.closest('.rpbig');if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))rs(b)});
+document.addEventListener('pointerup',e=>{const b=e.target.closest&&e.target.closest('.rpbig');if(b&&e.pointerType!='mouse')rs(b)})})();
+document.addEventListener('input',e=>{
+ const m=/^rp_([xyw])$/.exec(e.target.id||'');if(!m||rpVi==null)return;
+ const id=rpList()[rpVi],r=rpGet(id);if(!r)return;
+ const a=rpAdjAll();a[id]={...(a[id]||{}),[m[1]]:+e.target.value};try{localStorage.setItem('nos-rpf',JSON.stringify(a))}catch(x){}
+ const q=rpPos(r);document.querySelectorAll('.kmcl').forEach(el=>{if(el.getAttribute('src')==rpSrc(r)){el.style.left=q.x+'%';el.style.top=q.y+'%';el.style.width=q.w+'%'}})});
 const GMK='nos-gm';let gmReady=0,gmSaved=null;
 try{gmSaved=JSON.parse(localStorage.getItem(GMK)||'null')}catch(e){}
 function gmSave(){
