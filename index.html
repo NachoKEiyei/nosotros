@@ -402,7 +402,7 @@ html,body{overscroll-behavior-y:contain}
 </style></head><body>
 <div id="app"></div><div id="fr"></div><div id="md"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script async src="kerman.js?v=1" onload="window.kmReady&&kmReady()"></script>
+<script async src="kerman.js?v=2" onload="window.kmReady&&kmReady()"></script>
 <script src="cartas.js?v=1"></script>
 <script>window.NosCard=window.NosCard||{stub:1,CARDS:{},face:()=>'',mini:()=>'',view:()=>({S:{},tween:()=>Promise.resolve(),destroy(){}}),E:{}};</script>
 <script>
@@ -1079,8 +1079,12 @@ const kmAni=()=>(KS.h+KS.c+KS.s+KS.d)/4;
 const kmMood=()=>kmT(kmMood0());const kmMood0=()=>{if(kmSleeping())return'Kerman duerme 😴 recargando energía';const a=kmAni();return KS.h<25?'Kerman tiene hambre 🥺':KS.c<25?'Kerman quiere mimos 🥺':KS.s<25?'Kerman tiene sueño 🥱 (se duerme a las 10)':KS.d<25?'Kerman está sucio, ¡necesita un baño! 🫧':a>=80?'Kerman está feliz 💚':a>=50?'Kerman está tranquilo 🌿':'Kerman te extraña 🥺'};
 function kmUpd(){if(!KS)return;const w=(id,v)=>{const e=document.getElementById(id);if(!e)return;e.style.width=Math.round(v)+'%';if(e.parentNode)e.parentNode.classList.toggle('low',v<25);const p=document.getElementById(id+'v');if(p)p.textContent=Math.round(v)+'%'};w('kmH',KS.h);w('kmC',KS.c);w('kmS',KS.s);w('kmD',KS.d);w('kmA',kmAni());const m=document.getElementById('kmM');if(m)m.textContent=kmMood()}
 function kmAdd(k,n){if(!KS)return;KS[k]=Math.max(0,Math.min(100,KS[k]+n));kmUpd();kmSoon()}
-const kmSrcOf=(K,k)=>k=='idle'?K.f[0]:k=='happy'?K.happy:k=='sad'?(KM_SAD||K.sad):k=='sleep'?(K.sleep||K.f[0]):k=='dirty'?(K.dirty||K.f[0]):K.f[k];
-function kmImg(k){const K=KMI(),e=document.getElementById('kmImg');if(!e||!K||e.tagName!='IMG')return;const s=kmSrcOf(K,k);e.dataset.k=k;e.src=rpWear(k,s)}
+const KM_FRM=['idle','happy','excited','happy','excited','happy','excited','happy','excited']; // cuadros 1-8 antiguos (galleta/mimos) -> alternan feliz/emocionado
+const kmSrcOf=(K,k)=>{if(/^\d+$/.test(String(k)))k=KM_FRM[+k]||'idle';
+ const id=rpOn(),R=K.ropa; // con ropa: cuadros sin flor
+ if(id&&R)return R[k=='dirty'?'sad':k]||R.happy;
+ return k=='idle'?K.f[0]:k=='happy'?K.happy:k=='sad'?K.sad:k=='sleep'?K.sleep:k=='dirty'?(K.dirty||K.f[0]):k=='excited'?K.excited:k=='angry'?K.angry:K.f[0]};
+function kmImg(k){const K=KMI(),e=document.getElementById('kmImg');if(!e||!K||e.tagName!='IMG')return;const s=kmSrcOf(K,k);e.dataset.k=k;if(e.getAttribute('src')!=s)e.src=s}
 const kmRestNow=()=>kmImg(kmRestKey()),kmSleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function kmSeq(seq,tok){for(const[k,ms]of seq){if(tok!=kmTok)return false;kmImg(k);await kmSleep(ms)}return tok==kmTok}
 function kmSay(t,ms=3200){const b=document.getElementById('kmBubT');if(!b)return;t=kmT(t);b.textContent=t;kmSpeak(t);clearTimeout(kmSayT);if(ms)kmSayT=setTimeout(()=>{const x=document.getElementById('kmBubT');if(x)x.textContent=kmTxt()},ms)}
@@ -1149,7 +1153,7 @@ function kermanV(){
  const bar=(ic,l,id,v)=>`<div class="kmrow"><i class="kmi">${KI[ic]}</i><div><div class="kmbt"><span>${l}</span><b id="${id}v">${Math.round(v)}%</b></div><div class="kmb${v<25?' low':''}"><i id="${id}" style="width:${Math.round(v)}%"></i></div></div></div>`,
  btn=(a,ic,t,c,x)=>`<button data-a="${a}" ${x||''} class="${c||''}${z?' dz':''}" aria-label="${t}" title="${t}"><i class="kmi">${KI[ic]}</i></button>`;
  return hd('Kerman',1)+`<div class="kmbox"><div class="kmbars">${bar('comida','Comida','kmH',KS.h)}${bar('cari','Cariño','kmC',KS.c)}${bar('moon','Energía','kmS',KS.s)}${bar('bano','Limpieza','kmD',KS.d)}${bar('animo','Ánimo','kmA',kmAni())}</div>`
- +`<div class="kms${z?' sleeping':''}" id="kmStage" style="--fx:${kmX!=null?kmX+'%':'50%'}"><div class="kmbub"${kmLang()=='zh'?' data-a="zkmv:" style="cursor:pointer"':''}><span id="kmBubT">${esc(kmTxt())}</span>${kmLang()=='zh'&&kmVozOn()?'<b class="kmsp" aria-hidden="true">🔊</b>':''}</div><div id="kmFx"></div><div class="kmfloor"></div><div id="kmFrog" class="kmfrog${kmGrab?' grab':''}${z?' zz':''}">${K?`<img id="kmImg" alt="Kerman" draggable="false" src="${rpWear(kmRestKey(),kmRestSrc(K))}" data-k="${kmRestKey()}">`:'<div id="kmImg" class="kmemo">🐸</div>'}${rpOn()&&rpFail?rpOv(rpOn()):''}${z?(K&&K.flower?`<img class="kmflw" alt="" draggable="false" src="${K.flower}">`:'')+'<i class="kmdrl"></i><div class="kmzz"><b>z</b><b>z</b><b>Z</b></div>':''}</div></div>`
+ +`<div class="kms${z?' sleeping':''}" id="kmStage" style="--fx:${kmX!=null?kmX+'%':'50%'}"><div class="kmbub"${kmLang()=='zh'?' data-a="zkmv:" style="cursor:pointer"':''}><span id="kmBubT">${esc(kmTxt())}</span>${kmLang()=='zh'&&kmVozOn()?'<b class="kmsp" aria-hidden="true">🔊</b>':''}</div><div id="kmFx"></div><div class="kmfloor"></div><div id="kmFrog" class="kmfrog${kmGrab?' grab':''}${z?' zz':''}">${K?`<img id="kmImg" alt="Kerman" draggable="false" src="${kmRestSrc(K)}" data-k="${kmRestKey()}">`:'<div id="kmImg" class="kmemo">🐸</div>'}${rpOn()?rpOv(rpOn(),1):''}${z?(K&&K.flower?`<img class="kmflw" alt="" draggable="false" src="${K.flower}">`:'')+'<i class="kmdrl"></i><div class="kmzz"><b>z</b><b>z</b><b>Z</b></div>':''}</div></div>`
  +`<div class="kmact">${btn('zkeat:','eat','Comer',kmTray?'on':'')}${btn('zkba:','bano','Bañar')}${kmNightAwake()?btn('zksl:','moon','A dormir'):''}${btn('zkgr:','move','Mover',kmGrab?'on':'','id="kmGrBtn"')}<button data-a="zrpv:" class="${z?'dz':''}" aria-label="Vestuario" title="Vestuario"><i class="kmi">${KI.ropa}</i></button></div>`
  +`<div id="kmFood" class="kmfood${kmTray?' on':''}">${Object.entries(KFOOD).map(([k,f])=>`<button data-a="zkf:${k}" aria-label="${f.n}" title="${f.n} +${f.g}"><i class="kmi">${KI[k]}</i></button>`).join('')}</div></div>`+(rpVi!=null?rpVMd():'')}
 const kmCfg=()=>`<div class="sec">Kerman</div><p class="sub">Tu ranito. Aparece flotando abajo a la izquierda: tócalo para jugar con él y arrástralo para moverlo donde quieras. Se duerme a las 10 de la noche para recargar energía y despierta a las 7 (si la despiertas, juega un ratito contigo).</p><div class="kmsw-row"><div><b>Mostrar a Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmOn()?'Aparece flotando en el inicio y en las demás pantallas':'Desactivado: no aparece en el inicio ni en ninguna pantalla'}</div></div><button type="button" class="kmsw${kmOn()?' on':''}" role="switch" aria-checked="${kmOn()}" aria-label="Mostrar a Kerman" data-a="zkmt:"><i></i></button></div><div class="kmsw-row"><div><b>Idioma de Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmLang()=='zh'?'Kerman habla en chino (中文)':'Kerman habla en español'}</div></div><div class="row" style="gap:6px;flex:none"><button type="button" class="chip${kmLang()=='es'?' on':''}" data-a="zkml:es">Español</button><button type="button" class="chip${kmLang()=='zh'?' on':''}" data-a="zkml:zh">中文</button></div></div><div class="kmsw-row"><div><b>Voz de Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmVozOn()?'Dice las frases en voz alta cuando habla en chino (toca el globo para repetirla)':'Silenciado: solo escribe las frases'}</div></div><button type="button" class="kmsw${kmVozOn()?' on':''}" role="switch" aria-checked="${kmVozOn()}" aria-label="Voz de Kerman" data-a="zkmvt:"><i></i></button></div><div class="row" style="margin-top:10px"><button class="chip" data-a="zkmo:">Visitar a Kerman</button></div>`;
@@ -1169,11 +1173,13 @@ function kmAdvance(s,t0,t1){let t=Math.max(t0,t1-72*36e5);const cl=v=>Math.max(0
   else{s.h=cl(s.h-5*hr);s.c=cl(s.c-4*hr);s.s=cl(s.s-4*hr);s.d=cl(s.d-3*hr)}
   t+=dt}}
 const kmRestKey=()=>kmSleeping()?'sleep':KS&&KS.h<25?'sad':KS&&KS.d<30?'dirty':KS&&(KS.c<25||kmAni()<35)?'sad':'idle';
-const kmRestSrc=K=>({sleep:K.sleep,sad:KM_SAD||K.sad,dirty:K.dirty,idle:K.f[0]})[kmRestKey()]||K.f[0];
+const kmRestSrc=K=>kmSrcOf(K,kmRestKey());
 const kmTxt=()=>kmSleeping()?kmT('Zzz… Kerman duerme y recarga energía 🌙 Despierta a las {h}:00').replace('{h}',KM_Z2):(KS&&KS.d<30?kmT(new Date().getHours()<12?'¡Amanecí todo sucio! 🥺 ¿Me bañas con jabón? 🧼':'¡Estoy todo sucio! 🥺 ¿Me bañas con jabón? 🧼'):kmFrase());
 const kmZzz=()=>{if(!kmSleeping())return 0;kmWakeUp();return 1};
 function kmWakeUp(){if(!KS)return;KS.w=Date.now()+20*6e4;kmWake=KS.w;KS.s=Math.max(0,KS.s-8);kmGrab=0;kmTray=0;kmSv=1;kmSaveNow();render(1);
- setTimeout(()=>{kmSay('¡Ay! Me despertaste 🥱 …pero juguemos un ratito 💚',4500);kmFx('shake')},60)}
+ setTimeout(()=>{const fr=['¡Grrr! 😠 ¡Estaba durmiendo! …pero ya que me despertaste, juguemos un ratito 💚','¡Mmm! 😤 Tenía mucho sueño… ¿por qué me despiertas? Bueno, juguemos 💚','¡Cinco minutitos más! 😾 …ay, ya, juguemos un ratito 💚'];
+  kmImg('angry');kmSay(fr[Math.floor(Math.random()*fr.length)],4800);kmFx('shake');const t=kmTok;
+  setTimeout(()=>{if(kmTok==t&&!kmBusy&&document.getElementById('kmImg'))kmRestNow()},4200)},60)}
 function kmSleepNow(){if(!KS)return;KS.w=0;kmWake=0;kmGrab=0;kmTray=0;kmSv=1;kmSaveNow();render(1)}
 let kmZ=0;
 /* ---- baño de verdad: pasas el jabón por encima, sale espuma y el barro se va frotando ---- */
@@ -1283,7 +1289,7 @@ function kmPos(x,y){const el=document.getElementById('kmn');if(!el)return;const 
 function kmPosSave(){const el=document.getElementById('kmn');if(!el)return;const r=el.getBoundingClientRect();try{localStorage.setItem('nos-kmn',JSON.stringify({x:r.left/Math.max(1,innerWidth-r.width),y:r.top/Math.max(1,innerHeight-r.height)}))}catch(e){}}
 function kmPosLoad(){let p=null;try{p=JSON.parse(localStorage.getItem('nos-kmn')||'null')}catch(e){}const el=document.getElementById('kmn');if(el&&p&&isFinite(p.x)&&isFinite(p.y))kmPos(p.x*(innerWidth-(el.offsetWidth||76)),p.y*(innerHeight-(el.offsetHeight||74)))}
 function kmIcon(K){if(kmSleeping()&&K.sleepIcon)return K.sleepIcon;let s=KS;if(!s){try{s=kmLoad()}catch(e){s=null}}
- return s&&(s.h<25||(s.d>=30&&(s.c<25||(s.h+s.c+s.s+s.d)/4<35)))?KM_SADI:K.icon}
+ return s&&(s.h<25||(s.d>=30&&(s.c<25||(s.h+s.c+s.s+s.d)/4<35)))?(K.sadIcon||KM_SADI):K.icon}
 function kmSync(){if(V!='kerman'&&KS)kmLeave();if(V=='kerman'&&document.getElementById('kmStage'))kmBind();
  const el=document.getElementById('kmn');if(!el)return;
  const show=kmOn()&&V!='kerman'&&V!='game'&&V!='roulette'&&!frame&&!sm&&!md;
@@ -1935,61 +1941,16 @@ const rpSrc=r=>'ropa/'+r.id+'.png',rpGet=id=>ROPA.find(r=>r.id==id);
 const rpOwn=()=>(me&&prof(me).ropa)||[],rpOn=()=>{const o=me&&prof(me).ropaOn;return o&&rpOwn().includes(o)?o:''};
 const rpAdjAll=()=>({});try{localStorage.removeItem('nos-rpf')}catch(e){}
 const rpPos=r=>({...r.pos,...(rpAdjAll()[r.id]||{})});
-const rpOv=id=>{const r=rpGet(id);if(!r)return'';const p=rpPos(r);return `<img class="kmcl" alt="" draggable="false" src="${rpSrc(r)}" style="left:${p.x}%;top:${p.y}%;width:${p.w}%">`};
+const rpOv=(id,stage)=>{const r=rpGet(id);if(!r)return'';const p=rpPos(r);let x=p.x,y=p.y,w=p.w;
+ if(stage){const S=RP_ST;x=(S.a*p.x/100*S.MW+S.bx)/S.W*100;y=(S.a*p.y/100*S.MH+S.by)/S.H*100;w=S.a*p.w/100*S.MW/S.W*100}
+ return `<img class="kmcl" alt="" draggable="false" src="${rpSrc(r)}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${w.toFixed(2)}%">`};
 const RP_MODELO='ropa/modelo.png'; // maniquí: la rana sin ropa, para el preview de la tienda y el vestuario
 const rpPrev=id=>`<div class="rpv"><img class="rpf" alt="Kerman" draggable="false" src="${RP_MODELO}">${id?rpOv(id):''}</div>`;
 let rpPv=null,rpVi=null,rpDir=0,rpX0=null;
 /* ---- Ropa puesta en Kerman ----
-   Cada cuadro de Kerman se "hornea" con la ropa en un solo PNG del mismo tamaño que el cuadro:
-   cuerpo del maniquí (sin flor) + cabeza del cuadro (la cara va cambiando) + prenda encima.
-   Así la ropa no se corre, se mueve exacto con las animaciones y no se ve la flor del cuerpo.
-   Las posiciones de ROPA (x,y,w) siguen siendo las del maniquí; aquí se convierten al cuadro de Kerman. */
-const RP_FB={x0:7,y0:7,x1:355,y1:373,w:397,h:380},RP_CUT=[140,150],RP_CUERPO='ropa/cuerpo.png'; // cuerpo limpio con la misma silueta que los cuadros de Kerman // cuerpo de Kerman dentro del cuadro / línea donde termina la cara
-const RP_KEYS=['idle','happy','sad','sleep','dirty',1,2,3,4,5,6,7,8];
-let rpPrepP=null,rpFail=0,rpWhy='';const rpCache={},rpRun={},rpAgain={};
-const rpLoad=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
-function rpPrep(){return rpPrepP||(rpPrepP=(async()=>{
- const m=await rpLoad(RP_MODELO);if(!m||!m.naturalWidth){rpWhy='No encuentro la imagen ropa/modelo.png';return null}
- const w=m.naturalWidth,h=m.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(m,0,0);
- let d;try{d=x.getImageData(0,0,w,h).data}catch(e){rpWhy='El navegador bloqueó leer las imágenes (abre la página desde GitHub, no desde el archivo guardado)';return null}
- let x0=w,y0=h,x1=-1,y1=-1;
- for(let y=0;y<h;y++)for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>128){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}
- if(x1<x0||y1<y0){rpWhy='ropa/modelo.png no tiene a Kerman con fondo transparente';return null}
- x1++;y1++;
- const sx=(RP_FB.x1-RP_FB.x0)/(x1-x0),sy=(RP_FB.y1-RP_FB.y0)/(y1-y0);
- return{m,w,h,sx,sy,ox:RP_FB.x0-x0*sx,oy:RP_FB.y0-y0*sy}})())}
-const rpAdjKey=id=>JSON.stringify(rpAdjAll()[id]||{}),rpKey=(id,k)=>id+'|'+k+'|'+rpAdjKey(id);
-async function rpBake(id,k){try{return await rpBake0(id,k)}catch(e){rpWhy='Error armando la ropa: '+(e&&e.message||e);return null}}
-async function rpBake0(id,k){
- const K=KMI(),r=rpGet(id),P=await rpPrep();if(!K||!K.f||!r||!P)return null;
- const fr=await rpLoad(kmSrcOf(K,k)),of=await rpLoad(rpSrc(r));if(!fr||!of){rpWhy=!of?'No encuentro la imagen de la prenda ('+rpSrc(r)+')':'No pude leer el cuadro de Kerman';return null}
- const W=RP_FB.w,H=RP_FB.h,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
- if(k=='dirty')x.drawImage(fr,0,0);
- else{
-  const bd=await rpLoad(RP_CUERPO);if(bd&&bd.naturalWidth)x.drawImage(bd,0,0,W,H);else x.drawImage(P.m,P.ox,P.oy,P.w*P.sx,P.h*P.sy);
-  const hc=document.createElement('canvas');hc.width=W;hc.height=H;const y=hc.getContext('2d');y.drawImage(fr,0,0);
-  y.globalCompositeOperation='destination-in';const g=y.createLinearGradient(0,RP_CUT[0],0,RP_CUT[1]);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');y.fillStyle=g;y.fillRect(0,0,W,H);
-  x.drawImage(hc,0,0)}
- const p=rpPos(r),w=p.w/100*P.w,hh=w*of.naturalHeight/of.naturalWidth;
- x.drawImage(of,P.ox+p.x/100*P.w*P.sx,P.oy+p.y/100*P.h*P.sy,w*P.sx,hh*P.sy);
- try{return c.toDataURL('image/png')}catch(e){rpWhy='El navegador bloqueó guardar la ropa (abre la página desde GitHub, no desde el archivo guardado)';return null}}
-function rpLegacy(){const e=document.getElementById('kmImg'),id=rpOn();if(e&&e.tagName=='IMG'&&id&&!document.querySelector('#kmFrog .kmcl'))e.insertAdjacentHTML('afterend',rpOv(id))}
-async function rpQueue(id){
- if(rpRun[id]){rpAgain[id]=1;return}
- rpRun[id]=1;
- try{do{rpAgain[id]=0;
-  const adj='|'+rpAdjKey(id);for(const kk in rpCache)if(kk.startsWith(id+'|')&&!kk.endsWith(adj))delete rpCache[kk];
-  const first=kmRestKey(),ks=[first,...RP_KEYS.filter(k=>k!=first)];
-  for(const k of ks){
-   if(rpOn()!=id)break;
-   const key=rpKey(id,k);if(rpCache[key])continue;
-   const u=await rpBake(id,k);
-   if(!u){if(!rpFail){rpFail=1;rpLegacy();try{toast('Ropa en modo simple: '+(rpWhy||'no se pudo armar'))}catch(e){}}return}
-   rpCache[key]=u;
-   const e=document.getElementById('kmImg');
-   if(e&&e.tagName=='IMG'&&e.dataset.k==String(k)&&rpOn()==id)e.src=u}
- }while(rpAgain[id])}finally{rpRun[id]=0}}
-const rpWear=(k,s)=>{const id=rpOn();if(!id||rpFail)return s;const u=rpCache[rpKey(id,k)];if(u)return u;rpQueue(id);return s};
+   Con ropa puesta, Kerman usa los cuadros SIN flor (ropa/ropa-*.webp, carpeta ropa) y la prenda va encima.
+   Las posiciones de ROPA (x,y,w) están medidas sobre ropa/modelo.png; aquí se convierten al cuadro de Kerman. */
+const RP_ST={a:1.0290,bx:-9.47,by:-29.24,W:640,H:590,MW:640,MH:629};
 const rpList=()=>['',...ROPA.filter(r=>rpOwn().includes(r.id)).map(r=>r.id)];
 const rpShop=()=>`<div class="sec">Ropa de Kerman</div><div class="rpg">${ROPA.map(r=>{const own=rpOwn().includes(r.id);return `<button class="rpc${own?' own':''}" data-a="zrps:${r.id}" aria-label="Ver ${esc(r.n)}"><span class="rpcv">${rpPrev(r.id)}</span><b>${esc(r.n)}</b><span class="rpcp">${own?'Tuya ✓':KC+' '+r.price}</span></button>`}).join('')}</div>`;
 function rpShopMd(){const r=rpGet(rpPv);if(!r)return'';const own=rpOwn().includes(r.id);
