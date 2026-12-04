@@ -312,6 +312,7 @@ html,body{overscroll-behavior-y:contain}
 .kmact button,.kmfood button{width:54px;height:54px;padding:0;border-radius:50%;justify-content:center;gap:0}
 .kmact button .kmi,.kmfood button .kmi{width:38px;height:38px}
 .kmact button.dz{opacity:.55}
+.kmact button,.kmfood button{flex:none}.kmact{flex-wrap:wrap}
 .kmfood.on{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:10px 0 0;padding:10px}
 .kmfood small{display:none}
 .kmrow:nth-of-type(3) .kmb{--c1:#7d8cf2;--c2:#b3bcfa}.kmrow:nth-of-type(4) .kmb{--c1:#3fbfcf;--c2:#8fe3ea}.kmrow:nth-of-type(5) .kmb{--c1:var(--ac2);--c2:color-mix(in srgb,var(--ac2) 50%,#fff)}
@@ -1015,6 +1016,7 @@ const KI={
  hug:KIs('<path d="M12 9.2C10.7 7 8 7.6 8 9.7c0 1.5 1.8 2.6 4 4.3 2.2-1.7 4-2.8 4-4.3 0-2.1-2.7-2.7-4-.5z"/><path d="M3 15.5l2.6-1.7c.9-.6 2-.5 2.8.2l2.1 1.8h2.6a1.5 1.5 0 0 1 0 3H9.5"/><path d="M3 20l3-1 5 1 7-2.2c1.3-.4 2.2-1.6 2.2-3"/>'),
  chat:KIs('<path d="M21 11.5a8.5 8.5 0 0 1-12.2 7.6L3.5 20.5l1.5-4.7A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>'),
  move:KIs('<path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/>'),
+ ropa:KIs('<path d="M20.400 3.500 16 2a4 4 0 0 1-8 0L3.600 3.500a2 2 0 0 0-1.300 2.200l.6 3.500a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.100a1 1 0 0 0 1-.8l.6-3.500a2 2 0 0 0-1.300-2.200z"/>'),
  galleta:KIs('<path d="M12 3a9 9 0 1 0 9 9 3.4 3.4 0 0 1-4.2-4.2A3.4 3.4 0 0 1 12 3z"/><path d="M8.5 9.5v.01M14.5 14v.01M10 15.5v.01M15 9.5v.01M7.5 13v.01"/>'),
  fresa:KIs('<path d="M12 21c-4.2 0-7-3.8-7-7.6 0-2 1.6-3.4 3.6-3.4 1.2 0 2 .6 3.4.6s2.2-.6 3.4-.6c2 0 3.6 1.4 3.6 3.4 0 3.8-2.8 7.6-7 7.600z"/><path d="M12 10V6.5M12 10c0-2.2-1.6-3.7-3.8-4M12 10c0-2.2 1.6-3.7 3.8-4"/><path d="M9.5 14v.01M14.5 14v.01M12 17v.01"/>'),
  sandia:KIs('<path d="M3 10.500a9 9 0 0 0 18 0z"/><path d="M5.8 10.500a6.2 6.2 0 0 0 12.4 0"/><path d="M9 14v.01M12 15.800v.01M15 14v.01"/>'),
@@ -1147,7 +1149,7 @@ function kermanV(){
  btn=(a,ic,t,c,x)=>`<button data-a="${a}" ${x||''} class="${c||''}${z?' dz':''}" aria-label="${t}" title="${t}"><i class="kmi">${KI[ic]}</i></button>`;
  return hd('Kerman',1)+`<div class="kmbox"><div class="kmbars">${bar('comida','Comida','kmH',KS.h)}${bar('cari','Cariño','kmC',KS.c)}${bar('moon','Energía','kmS',KS.s)}${bar('bano','Limpieza','kmD',KS.d)}${bar('animo','Ánimo','kmA',kmAni())}</div>`
  +`<div class="kms${z?' sleeping':''}" id="kmStage" style="--fx:${kmX!=null?kmX+'%':'50%'}"><div class="kmbub"${kmLang()=='zh'?' data-a="zkmv:" style="cursor:pointer"':''}><span id="kmBubT">${esc(kmTxt())}</span>${kmLang()=='zh'&&kmVozOn()?'<b class="kmsp" aria-hidden="true">🔊</b>':''}</div><div id="kmFx"></div><div class="kmfloor"></div><div id="kmFrog" class="kmfrog${kmGrab?' grab':''}${z?' zz':''}">${K?`<img id="kmImg" alt="Kerman" draggable="false" src="${kmRestSrc(K)}">`:'<div id="kmImg" class="kmemo">🐸</div>'}${rpOn()?rpOv(rpOn()):''}${z?(K&&K.flower?`<img class="kmflw" alt="" draggable="false" src="${K.flower}">`:'')+'<i class="kmdrl"></i><div class="kmzz"><b>z</b><b>z</b><b>Z</b></div>':''}</div></div>`
- +`<div class="kmact">${btn('zkeat:','eat','Comer',kmTray?'on':'')}${btn('zkhug:','hug','Mimos')}${btn('zkba:','bano','Bañar')}${kmNightAwake()?btn('zksl:','moon','A dormir'):btn('zksay:','chat','Frase')}${btn('zkgr:','move','Mover',kmGrab?'on':'','id="kmGrBtn"')}<button data-a="zrpv:" class="${z?'dz':''}" aria-label="Vestuario" title="Vestuario"><i class="kmi" style="font-size:1.3rem;line-height:1;display:grid;place-items:center">👕</i></button></div>`
+ +`<div class="kmact">${btn('zkeat:','eat','Comer',kmTray?'on':'')}${btn('zkba:','bano','Bañar')}${kmNightAwake()?btn('zksl:','moon','A dormir'):''}${btn('zkgr:','move','Mover',kmGrab?'on':'','id="kmGrBtn"')}<button data-a="zrpv:" class="${z?'dz':''}" aria-label="Vestuario" title="Vestuario"><i class="kmi">${KI.ropa}</i></button></div>`
  +`<div id="kmFood" class="kmfood${kmTray?' on':''}">${Object.entries(KFOOD).map(([k,f])=>`<button data-a="zkf:${k}" aria-label="${f.n}" title="${f.n} +${f.g}"><i class="kmi">${KI[k]}</i></button>`).join('')}</div></div>`+(rpVi!=null?rpVMd():'')}
 const kmCfg=()=>`<div class="sec">Kerman</div><p class="sub">Tu ranito. Aparece flotando abajo a la izquierda: tócalo para jugar con él y arrástralo para moverlo donde quieras. Se duerme a las 10 de la noche para recargar energía y despierta a las 7 (si la despiertas, juega un ratito contigo).</p><div class="kmsw-row"><div><b>Mostrar a Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmOn()?'Aparece flotando en el inicio y en las demás pantallas':'Desactivado: no aparece en el inicio ni en ninguna pantalla'}</div></div><button type="button" class="kmsw${kmOn()?' on':''}" role="switch" aria-checked="${kmOn()}" aria-label="Mostrar a Kerman" data-a="zkmt:"><i></i></button></div><div class="kmsw-row"><div><b>Idioma de Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmLang()=='zh'?'Kerman habla en chino (中文)':'Kerman habla en español'}</div></div><div class="row" style="gap:6px;flex:none"><button type="button" class="chip${kmLang()=='es'?' on':''}" data-a="zkml:es">Español</button><button type="button" class="chip${kmLang()=='zh'?' on':''}" data-a="zkml:zh">中文</button></div></div><div class="kmsw-row"><div><b>Voz de Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmVozOn()?'Dice las frases en voz alta cuando habla en chino (toca el globo para repetirla)':'Silenciado: solo escribe las frases'}</div></div><button type="button" class="kmsw${kmVozOn()?' on':''}" role="switch" aria-checked="${kmVozOn()}" aria-label="Voz de Kerman" data-a="zkmvt:"><i></i></button></div><div class="row" style="margin-top:10px"><button class="chip" data-a="zkmo:">Visitar a Kerman</button></div>`;
 function kmLeave(){clearTimeout(kmPetT);clearTimeout(kmSayT);kmTok++;kmBusy=0;kmBathOn=0;kmBT=null;kmTray=0;kmGrab=0;if(KS&&kmSv)kmSaveNow();KS=null}
@@ -1924,9 +1926,9 @@ document.addEventListener('pointerup',hEndDrag);document.addEventListener('point
 
 /* ---- Ropa de Kerman · imágenes en la carpeta ropa/ (rp-1.png, rp-2.png…) ----
    Para agregar otra prenda: sube ropa/rp-2.png y agrega una línea en ROPA. */
-const ROPA=[{id:'rp-1',n:'Conjunto murciélago',price:50,pos:{x:4.9,y:33.3,w:90.2}},
- {id:'rp-2',n:'Bata con bufanda',price:50,pos:{x:5.3,y:35.2,w:89.5}},
- {id:'rp-3',n:'Conjunto de mago',price:50,pos:{x:-1.2,y:1.6,w:102.2}},
+const ROPA=[{id:'rp-1',n:'Conjunto murciélago',price:40,pos:{x:4.9,y:33.3,w:90.2}},
+ {id:'rp-2',n:'Bata con bufanda',price:30,pos:{x:5.3,y:35.2,w:89.5}},
+ {id:'rp-3',n:'Conjunto de mago',price:35,pos:{x:-1.2,y:1.6,w:102.2}},
  {id:'rp-4',n:'Capa de medusas',price:50,pos:{x:1.8,y:35.1,w:97.8}}]; // pos = % sobre la imagen de Kerman
 const rpSrc=r=>'ropa/'+r.id+'.png',rpGet=id=>ROPA.find(r=>r.id==id);
 const rpOwn=()=>(me&&prof(me).ropa)||[],rpOn=()=>{const o=me&&prof(me).ropaOn;return o&&rpOwn().includes(o)?o:''};
