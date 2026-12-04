@@ -168,6 +168,13 @@ button.dc.td{border-color:var(--ac)}button.dc.sl{background:var(--ac);color:var(
 #kmFx{position:absolute;inset:0;z-index:4;pointer-events:none}
 .kmh{position:absolute;font-size:22px;pointer-events:none;animation:kmhh 1.2s ease-out forwards}.kmfd{position:absolute;left:0;top:0;font-size:38px;pointer-events:none}
 .kmnz{position:absolute;right:6px;top:4px;width:0;height:0;pointer-events:none;display:none}
+#kmn .kmd{display:none;position:relative;animation:kmb 3.2s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 5px 6px rgba(0,0,0,.28))}
+#kmn.has.dr>img{display:none}#kmn.has.dr .kmd{display:block}
+#kmn .kmd img{display:block;width:100%;height:auto;animation:none!important;filter:none!important;transform:none!important}
+#kmn .kmd img.kmcl{position:absolute;height:auto;max-width:none}
+#kmn.jump .kmd{animation:kmj .62s ease-out}
+#kmn.drag .kmd{animation:none;transform:scale(1.08)}
+#kmn.zz:not(.jump) .kmd{animation:kmbr 5s ease-in-out infinite;filter:drop-shadow(0 5px 6px rgba(0,0,0,.28)) brightness(.95)}
 #kmn.zz .kmnz{display:block}
 .kmnz i{position:absolute;left:0;top:0;font:700 15px/1 'Plus Jakarta Sans',system-ui,sans-serif;font-style:normal;color:var(--ac2);opacity:0;text-shadow:0 1px 2px rgba(0,0,0,.25);animation:kmnz 3.3s ease-in-out infinite}
 .kmnz i:nth-child(2){animation-delay:1.1s;font-size:19px}.kmnz i:nth-child(3){animation-delay:2.2s;font-size:23px}
@@ -1082,7 +1089,7 @@ function kmAdd(k,n){if(!KS)return;KS[k]=Math.max(0,Math.min(100,KS[k]+n));kmUpd(
 const KM_FRM=['idle','happy','excited','happy','excited','happy','excited','happy','excited']; // cuadros 1-8 antiguos (galleta/mimos) -> alternan feliz/emocionado
 const kmSrcOf=(K,k)=>{if(/^\d+$/.test(String(k)))k=KM_FRM[+k]||'idle';
  const id=rpOn(),R=K.ropa; // con ropa: cuadros sin flor
- if(id&&R)return R[k=='dirty'?'sad':k]||R.happy;
+ if(id&&R)return R[k]||(k=='dirty'?R.sad:0)||R.idle||R.happy;
  return k=='idle'?K.f[0]:k=='happy'?K.happy:k=='sad'?K.sad:k=='sleep'?K.sleep:k=='dirty'?(K.dirty||K.f[0]):k=='excited'?K.excited:k=='angry'?K.angry:K.f[0]};
 function kmImg(k){const K=KMI(),e=document.getElementById('kmImg');if(!e||!K||e.tagName!='IMG')return;const s=kmSrcOf(K,k);e.dataset.k=k;if(e.getAttribute('src')!=s)e.src=s}
 const kmRestNow=()=>kmImg(kmRestKey()),kmSleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1288,16 +1295,25 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){kmSync();
 function kmPos(x,y){const el=document.getElementById('kmn');if(!el)return;const w=el.offsetWidth||76,h=el.offsetHeight||74;x=Math.max(4,Math.min(innerWidth-w-4,x));y=Math.max(4,Math.min(innerHeight-h-4,y));el.style.left=x+'px';el.style.top=y+'px';el.style.bottom='auto'}
 function kmPosSave(){const el=document.getElementById('kmn');if(!el)return;const r=el.getBoundingClientRect();try{localStorage.setItem('nos-kmn',JSON.stringify({x:r.left/Math.max(1,innerWidth-r.width),y:r.top/Math.max(1,innerHeight-r.height)}))}catch(e){}}
 function kmPosLoad(){let p=null;try{p=JSON.parse(localStorage.getItem('nos-kmn')||'null')}catch(e){}const el=document.getElementById('kmn');if(el&&p&&isFinite(p.x)&&isFinite(p.y))kmPos(p.x*(innerWidth-(el.offsetWidth||76)),p.y*(innerHeight-(el.offsetHeight||74)))}
+function kmIconKey(){if(kmSleeping())return'sleep';let s=KS;if(!s){try{s=kmLoad()}catch(e){s=null}}
+ return s&&(s.h<25||(s.d>=30&&(s.c<25||(s.h+s.c+s.s+s.d)/4<35)))?'sad':'idle'}
 function kmIcon(K){if(kmSleeping()&&K.sleepIcon)return K.sleepIcon;let s=KS;if(!s){try{s=kmLoad()}catch(e){s=null}}
  return s&&(s.h<25||(s.d>=30&&(s.c<25||(s.h+s.c+s.s+s.d)/4<35)))?(K.sadIcon||KM_SADI):K.icon}
 function kmSync(){if(V!='kerman'&&KS)kmLeave();if(V=='kerman'&&document.getElementById('kmStage'))kmBind();
  const el=document.getElementById('kmn');if(!el)return;
  const show=kmOn()&&V!='kerman'&&V!='game'&&V!='roulette'&&!frame&&!sm&&!md;
  el.classList.toggle('kv',show);el.classList.toggle('new',kmNew());el.classList.toggle('zz',show&&kmSleeping());
- const K=KMI();el.classList.toggle('has',!!K);if(K){const i=el.querySelector('img');const ic=kmIcon(K);if(i&&i.getAttribute('src')!=ic)i.src=ic}
+ const K=KMI();el.classList.toggle('has',!!K);
+ if(K){const i=el.querySelector('img');let rid='';try{const o=rpOn();if(o&&K.ropa&&rpGet(o))rid=o}catch(x){}
+  el.classList.toggle('dr',!!rid);
+  if(rid){ // con ropa: Kerman chiquito vestido (cuadro sin flor + prenda encima)
+   const w=el.querySelector('.kmd'),b=w.querySelector('img'),s=kmSrcOf(K,kmIconKey());
+   if(b.getAttribute('src')!=s)b.src=s;
+   if(w.dataset.o!=rid){w.dataset.o=rid;const c=w.querySelector('.kmcl');if(c)c.remove();w.insertAdjacentHTML('beforeend',rpOv(rid,1))}
+  }else{const ic=kmIcon(K);if(i&&i.getAttribute('src')!=ic)i.src=ic}}
  if(show&&!kmPl){kmPl=1;kmPosLoad()}}
 function kmTap(){const el=document.getElementById('kmn');el.classList.remove('jump');void el.offsetWidth;el.classList.add('jump');setTimeout(()=>{el.classList.remove('jump');kmFrom=V;V='kerman';mkOpen=0;render(1)},520)}
-(function(){const el=document.createElement('div');el.id='kmn';el.setAttribute('aria-label','Kerman');el.innerHTML='<img alt="Kerman" draggable="false"><b>🐸</b><em>💬</em><span class="kmnz"><i>z</i><i>z</i><i>Z</i></span>';document.body.appendChild(el);
+(function(){const el=document.createElement('div');el.id='kmn';el.setAttribute('aria-label','Kerman');el.innerHTML='<img alt="Kerman" draggable="false"><div class="kmd"><img alt="Kerman" draggable="false"></div><b>🐸</b><em>💬</em><span class="kmnz"><i>z</i><i>z</i><i>Z</i></span>';document.body.appendChild(el);
  let dn=0,mv=0,sx=0,sy=0,ox=0,oy=0;
  el.addEventListener('pointerdown',e=>{dn=1;mv=0;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;try{el.setPointerCapture(e.pointerId)}catch(x){}});
  el.addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-sx,dy=e.clientY-sy;mv=Math.max(mv,Math.abs(dx)+Math.abs(dy));if(mv>8){kmDrag=1;el.classList.add('drag');kmPos(ox+dx,oy+dy)}});

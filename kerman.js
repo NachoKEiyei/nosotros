@@ -1,7 +1,7 @@
 /* Kerman: ahora usa las imágenes de la carpeta ropa/ (ya no van incrustadas aquí).
    Sin ropa  -> cuadros con flor: kerman-*.webp
    Con ropa  -> cuadros sin flor: ropa-*.webp (la prenda se pone encima)
-   idle = quieto · happy = feliz · sad = triste · sleep = durmiendo · excited = emocionado · angry = enojado (al despertarlo)
+   idle = quieto (con ropa: ropa-reposo) · happy = feliz · sad = triste · sleep = durmiendo · excited = emocionado · angry = enojado (al despertarlo)
    dirty = sucio (barro) · icon / sleepIcon / sadIcon = íconos chicos del Kerman flotante */
 window.KERMAN={
  w:640,h:590,
@@ -16,7 +16,8 @@ window.KERMAN={
  sleepIcon:'ropa/kerman-icono-dormido.webp',
  sadIcon:'ropa/kerman-icono-triste.webp',
  ropa:{
-  idle:'ropa/ropa-feliz.webp',
+  idle:'ropa/ropa-reposo.webp',   // reposo con ropa (por defecto)
+  dirty:'ropa/ropa-sucio.webp',   // sucio con ropa
   happy:'ropa/ropa-feliz.webp',
   sad:'ropa/ropa-triste.webp',
   sleep:'ropa/ropa-dormido.webp',
