@@ -1927,13 +1927,13 @@ document.addEventListener('pointerup',hEndDrag);document.addEventListener('point
 
 /* ---- Ropa de Kerman · imágenes en la carpeta ropa/ (rp-1.png, rp-2.png…) ----
    Para agregar otra prenda: sube ropa/rp-2.png y agrega una línea en ROPA. */
-const ROPA=[{id:'rp-1',n:'Conjunto murciélago',price:40,pos:{x:4.9,y:33.3,w:90.2}},
+const ROPA=[{id:'rp-1',n:'Conjunto murciélago',price:35,pos:{x:4.9,y:33.3,w:90.2}},
  {id:'rp-2',n:'Bata con bufanda',price:30,pos:{x:5.3,y:35.2,w:89.5}},
- {id:'rp-3',n:'Conjunto de mago',price:35,pos:{x:-1.2,y:1.6,w:102.2}},
+ {id:'rp-3',n:'Conjunto de mago',price:40,pos:{x:-1.2,y:1.6,w:102.2}},
  {id:'rp-4',n:'Capa de medusas',price:50,pos:{x:1.8,y:35.1,w:97.8}}]; // pos = % sobre la imagen de Kerman
 const rpSrc=r=>'ropa/'+r.id+'.png',rpGet=id=>ROPA.find(r=>r.id==id);
 const rpOwn=()=>(me&&prof(me).ropa)||[],rpOn=()=>{const o=me&&prof(me).ropaOn;return o&&rpOwn().includes(o)?o:''};
-const rpAdjAll=()=>{try{return JSON.parse(localStorage.getItem('nos-rpf')||'{}')}catch(e){return{}}};
+const rpAdjAll=()=>({});try{localStorage.removeItem('nos-rpf')}catch(e){}
 const rpPos=r=>({...r.pos,...(rpAdjAll()[r.id]||{})});
 const rpOv=id=>{const r=rpGet(id);if(!r)return'';const p=rpPos(r);return `<img class="kmcl" alt="" draggable="false" src="${rpSrc(r)}" style="left:${p.x}%;top:${p.y}%;width:${p.w}%">`};
 const RP_MODELO='ropa/modelo.png'; // maniquí: la rana sin ropa, para el preview de la tienda y el vestuario
@@ -1944,7 +1944,7 @@ let rpPv=null,rpVi=null,rpDir=0,rpX0=null;
    cuerpo del maniquí (sin flor) + cabeza del cuadro (la cara va cambiando) + prenda encima.
    Así la ropa no se corre, se mueve exacto con las animaciones y no se ve la flor del cuerpo.
    Las posiciones de ROPA (x,y,w) siguen siendo las del maniquí; aquí se convierten al cuadro de Kerman. */
-const RP_FB={x0:7,y0:7,x1:355,y1:373,w:397,h:380},RP_CUT=[138,146]; // cuerpo de Kerman dentro del cuadro / línea donde termina la cara
+const RP_FB={x0:7,y0:7,x1:355,y1:373,w:397,h:380},RP_CUT=[138,146],RP_CUT2=[172,182],RP_MID=[96,300]; // cuerpo de Kerman dentro del cuadro / línea donde termina la cara
 const RP_KEYS=['idle','happy','sad','sleep','dirty',1,2,3,4,5,6,7,8];
 let rpPrepP=null,rpFail=0,rpWhy='';const rpCache={},rpRun={},rpAgain={};
 const rpLoad=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
@@ -1968,7 +1968,7 @@ async function rpBake0(id,k){
  else{
   x.drawImage(P.m,P.ox,P.oy,P.w*P.sx,P.h*P.sy);
   const hc=document.createElement('canvas');hc.width=W;hc.height=H;const y=hc.getContext('2d');y.drawImage(fr,0,0);
-  y.globalCompositeOperation='destination-in';const g=y.createLinearGradient(0,RP_CUT[0],0,RP_CUT[1]);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');y.fillStyle=g;y.fillRect(0,0,W,H);
+  const mk=document.createElement('canvas');mk.width=W;mk.height=H;const m=mk.getContext('2d');let g=m.createLinearGradient(0,RP_CUT[0],0,RP_CUT[1]);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');m.fillStyle=g;m.fillRect(0,0,W,H);const nc=document.createElement('canvas');nc.width=W;nc.height=H;const n=nc.getContext('2d');g=n.createLinearGradient(0,RP_CUT2[0],0,RP_CUT2[1]);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');n.fillStyle=g;n.fillRect(0,0,W,H);n.globalCompositeOperation='destination-in';g=n.createLinearGradient(RP_MID[0],0,RP_MID[1],0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.2,'#000');g.addColorStop(.8,'#000');g.addColorStop(1,'rgba(0,0,0,0)');n.fillStyle=g;n.fillRect(0,0,W,H);m.drawImage(nc,0,0);y.globalCompositeOperation='destination-in';y.drawImage(mk,0,0);
   x.drawImage(hc,0,0)}
  const p=rpPos(r),w=p.w/100*P.w,hh=w*of.naturalHeight/of.naturalWidth;
  x.drawImage(of,P.ox+p.x/100*P.w*P.sx,P.oy+p.y/100*P.h*P.sy,w*P.sx,hh*P.sy);
@@ -1996,13 +1996,12 @@ function rpShopMd(){const r=rpGet(rpPv);if(!r)return'';const own=rpOwn().include
  return `<div class="md" data-a="zrpx:"><div class="mkc" data-a="znop:"><div class="mkh"><b>Ropa de Kerman</b><button class="x" data-a="zrpx:" aria-label="Cerrar">✕</button></div><div class="rpbig">${rpPrev(r.id)}</div><p class="sub" style="text-align:center;margin:8px 0">${esc(r.n)}</p><p class="mu" style="text-align:center;margin:0 0 8px;font-size:.8rem">Muévelo para verlo desde otro ángulo</p>${own?'<div class="mu" style="text-align:center">Ya es tuya ✓ Póntela desde el Vestuario de Kerman</div>':`<button class="bigb" data-a="zrpb:${r.id}">Comprar · ${KC} ${r.price}</button>`}</div></div>`}
 function rpVMd(){const L=rpList(),i=Math.max(0,Math.min(L.length-1,rpVi)),id=L[i],r=rpGet(id),on=rpOn()==id;
  const dots=L.map((x,j)=>`<i class="${j==i?'on':''}"></i>`).join('');
- const adj=r?(p=>`<details class="rpadj"><summary>Ajustar cómo le queda</summary><label>Izquierda / derecha<input type="range" id="rp_x" min="-30" max="60" value="${p.x}"></label><label>Arriba / abajo<input type="range" id="rp_y" min="-10" max="100" value="${p.y}"></label><label>Tamaño<input type="range" id="rp_w" min="30" max="130" value="${p.w}"></label></details>`)(rpPos(r)):'';
+ const adj='';
  const lb=id?(on?'Puesta ✓':'Ponérsela'):(on?'Sin ropa ✓':'Quitarle la ropa');
  return `<div class="md" data-a="zrpx:"><div class="mkc" data-a="znop:"><div class="mkh"><b>Vestuario</b><button class="x" data-a="zrpx:" aria-label="Cerrar">✕</button></div><div class="rpsw"><button class="rpar" data-a="zrpn:-1" aria-label="Anterior">◀</button><div class="rpst ${rpDir>0?'rpR':rpDir<0?'rpL':''}">${rpPrev(id)}</div><button class="rpar" data-a="zrpn:1" aria-label="Siguiente">▶</button></div><div class="rpdots">${dots}</div><p class="sub" style="text-align:center;margin:4px 0 10px">${r?esc(r.n):'Sin ropa'}</p>${L.length==1?'<p class="mu" style="text-align:center">Aún no tienes ropa. Cómprala en la Tienda 🛍️</p>':`<button class="bigb${on?' alt':''}" data-a="zrpe:${id}">${lb}</button>`}${adj}</div></div>`}
 function rpBuy(id){const r=rpGet(id);if(!r||!me)return;
  if(rpOwn().includes(id)){toast('Ya la tienes ✓');return}
  if(COINS(me)<r.price){toast('Te faltan KermanCoins');return}
- if(!confirm('¿Comprar «'+r.n+'» por '+r.price+' KermanCoins?'))return;
  if(D){try{const F=firebase.firestore.FieldValue;D.doc('profiles/'+me).set({coins:F.increment(-r.price),ropa:F.arrayUnion(id),ropaOn:id},{merge:true}).catch(er)}catch(e){er(e)}}
  else locP(me,{coins:COINS(me)-r.price,ropa:[...rpOwn(),id],ropaOn:id});
  avisar(oth(),{id:'ropa-'+U(),k:'canje',who:me,n:'Ropa de Kerman: '+r.n});
@@ -2020,11 +2019,6 @@ const rs=b=>{b.style.transition='';b.style.transform=''};
 document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.rpbig');if(b)tl(e,b)});
 document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.closest('.rpbig');if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))rs(b)});
 document.addEventListener('pointerup',e=>{const b=e.target.closest&&e.target.closest('.rpbig');if(b&&e.pointerType!='mouse')rs(b)})})();
-document.addEventListener('input',e=>{
- const m=/^rp_([xyw])$/.exec(e.target.id||'');if(!m||rpVi==null)return;
- const id=rpList()[rpVi],r=rpGet(id);if(!r)return;
- const a=rpAdjAll();a[id]={...(a[id]||{}),[m[1]]:+e.target.value};try{localStorage.setItem('nos-rpf',JSON.stringify(a))}catch(x){}
- const q=rpPos(r);document.querySelectorAll('.kmcl').forEach(el=>{if(el.getAttribute('src')==rpSrc(r)){el.style.left=q.x+'%';el.style.top=q.y+'%';el.style.width=q.w+'%'}});if(rpOn()==id)rpQueue(id)});
 const GMK='nos-gm';let gmReady=0,gmSaved=null;
 try{gmSaved=JSON.parse(localStorage.getItem(GMK)||'null')}catch(e){}
 function gmSave(){
