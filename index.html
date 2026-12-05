@@ -113,7 +113,9 @@ mark{background:color-mix(in srgb,var(--ac) 26%,transparent);color:inherit;borde
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .cal .dh{text-align:center;font-size:.72rem;color:var(--mu);padding:4px 0}
 button.dc{aspect-ratio:1;min-height:42px;padding:2px;border-radius:14px;border:1.5px solid transparent;background:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;font-size:.9rem}
-button.dc.td{border-color:var(--ac)}button.dc.sl{background:var(--ac);color:var(--on);border-color:var(--ac)}
+button.dc.td{border-color:var(--ac)}
+.dc{position:relative}.dc .rwm{position:absolute;top:1px;right:3px;font-size:.62rem;line-height:1}.dc .rwm.ok{color:var(--ac2);font-weight:700}
+.rwc.esp{border:2px solid color-mix(in srgb,var(--ac) 55%,#e3a72b);background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 14%,var(--sf)),color-mix(in srgb,var(--ac2) 18%,var(--sf)))}button.dc.sl{background:var(--ac);color:var(--on);border-color:var(--ac)}
 .dc .dt{display:flex;gap:2px;justify-content:center}.pt{width:6px;height:6px;border-radius:50%;background:var(--ac2);display:inline-block}.dc.sl .pt{background:var(--on)}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .logo{user-select:none;-webkit-tap-highlight-color:transparent}
@@ -403,6 +405,11 @@ html,body{overscroll-behavior-y:contain}
 .rpc b{font-size:.95rem;line-height:1.2}.rpc .rpcp{font-size:.8rem;color:var(--mu)}
 .rpcv{display:block;width:100%;padding:14px 4px 4px}
 .rpc .rpv{width:88%;margin:0 auto}
+.rpnb{-webkit-mask-image:linear-gradient(to bottom,#000 41.5%,transparent 46.2%);mask-image:linear-gradient(to bottom,#000 41.5%,transparent 46.2%)}
+.rpnb.rpnb2{-webkit-mask-image:linear-gradient(to bottom,#000 46%,transparent 51%);mask-image:linear-gradient(to bottom,#000 46%,transparent 51%)}
+.rpfl{margin:12px 0 0}.rpchip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.rpchip i{display:grid;place-items:center;font-style:normal}
+.rpchip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rph{display:flex;align-items:center;gap:10px;margin:24px 2px 0;font-size:1.1rem}.rph .ic{width:38px;height:38px;margin:0;flex:none}.rph .ic svg{width:19px;height:19px}.rph b{font-weight:600}.rph small{color:var(--mu);font-size:.85rem}
 .rpbig{width:min(86%,300px);margin:6px auto;transition:transform .25s ease-out;transform-style:preserve-3d;touch-action:pan-y;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
 .rpbig .rpv{width:100%;margin:0}
 @media (prefers-reduced-motion:reduce){.rpc,.rpbig{transition:none}}
@@ -558,18 +565,42 @@ const lf=t=>{const d=pd(t);return DSEM[d.getDay()]+' '+d.getDate()+' de '+MES[d.
 const cmpEv=(a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''));
 const rdEv=()=>{const o={...ev};[['cal_t','title'],['cal_d','date'],['cal_h','time'],['cal_p','spot'],['cal_n','note']].forEach(([i,k])=>{const e=$('#'+i);if(e)o[k]=e.value.trim()});return o};
 const spIc=x=>x.emoji||(TY[x.type]||TY.lugar).e;
+/* ---- Recompensas diarias: se reclaman en el Calendario (solo el día de hoy) ----
+   Diaria = RW_DAILY KermanCoins. Las fechas especiales dan más: cambia los números aquí. */
+const RW_DAILY=10,RW_NAV=50,RW_ANO=25,RW_MES=30,RW_ANIV=100,RW_CUMPLE=50;
+function rwFor(k){const d=pd(k),o={n:RW_DAILY,t:'Recompensa diaria',e:0},pk=(n,t)=>{if(n>o.n){o.n=n;o.t=t;o.e=1}};
+ if(d.getMonth()==11&&d.getDate()==25)pk(RW_NAV,'Navidad 🎄');
+ if(d.getMonth()==0&&d.getDate()==1)pk(RW_ANO,'Año Nuevo 🎆');
+ const a=SINCE()?pd(SINCE()):null;
+ if(a){const mo=(d.getFullYear()-a.getFullYear())*12+d.getMonth()-a.getMonth();if(mo>0&&d.getDate()==mk(d.getFullYear(),d.getMonth(),a.getDate()).getDate()){if(mo%12)pk(RW_MES,'Mesversario: '+mo+(mo==1?' mes':' meses')+' juntos 💗');else pk(RW_ANIV,'Aniversario: '+mo/12+(mo==12?' año':' años')+' 🎉')}}
+ const b=me?(prof(me).bday||''):'';if(b){const bd=pd(b);if(bd.getMonth()==d.getMonth()&&bd.getDate()==d.getDate())pk(RW_CUMPLE,'Tu cumpleaños 🎂')}
+ return o}
+const rwGot=k=>me?((prof(me).claims||{})[k]):0;
+let rwBusy='';
+function rwMark(k,td){if(!me)return'';const r=rwFor(k);if(rwGot(k))return'<span class="rwm ok">✓</span>';if(k==td||(k>td&&r.e))return'<span class="rwm">'+(r.e?'🎁':'🪙')+'</span>';return''}
+function rwCard(k){const td=today();if(!me)return'<div class="card mu" style="margin:8px 0;text-align:center">Elige quién eres en Configuración para reclamar tus recompensas.</div>';
+ const r=rwFor(k),got=rwGot(k);let b;
+ if(got)b='<span class="mu">✓ Reclamada</span>';else if(k==td)b=`<button class="pri" data-a="xclaim:${k}">Reclamar</button>`;else if(k>td)b='<span class="mu">Disponible ese día</span>';else b='<span class="mu">Sin reclamar</span>';
+ return `<div class="card rwc${r.e?' esp':''}" style="margin:8px 0"><div class="row" style="justify-content:space-between"><div><b>${esc(r.t)}</b><div class="mu">${KC} ${r.n} ${KCN(r.n)}</div></div>${b}</div></div>`}
+function claimRw(k){if(!me){toast('Elige quién eres en Configuración');return}
+ if(k!=today()){toast('Solo puedes reclamar la recompensa de hoy');return}
+ if(rwGot(k)||rwBusy==k)return;rwBusy=k;setTimeout(()=>{rwBusy=''},2500);
+ const r=rwFor(k);
+ if(D){try{const F=firebase.firestore.FieldValue;D.doc('profiles/'+me).set({coins:F.increment(r.n),claims:{[k]:r.n}},{merge:true}).catch(er)}catch(e){er(e)}}
+ else locP(me,{coins:COINS(me)+r.n,claims:{...(prof(me).claims||{}),[k]:r.n}});
+ toast('+'+r.n+' '+KCN(r.n)+' ✓');render(1)}
 function calV(){
  if(!cs){const n=new Date();cs={y:n.getFullYear(),m:n.getMonth(),sel:today()}}
  const first=(new Date(cs.y,cs.m,1).getDay()+6)%7,dim=new Date(cs.y,cs.m+1,0).getDate(),td=today(),by={};
  [...data.events,...autoMonth(cs.y,cs.m)].forEach(e=>{(by[e.date]=by[e.date]||[]).push(e)});
  let cells='';for(let i=0;i<first;i++)cells+='<div></div>';
- for(let d=1;d<=dim;d++){const k=cs.y+'-'+pad(cs.m+1)+'-'+pad(d),n=(by[k]||[]).length;cells+=`<button class="dc ${k==td?'td':''} ${k==cs.sel?'sl':''}" data-a="xday:${k}"><span>${d}</span>${n?`<span class="dt">${'<i class="pt"></i>'.repeat(Math.min(n,3))}</span>`:''}</button>`}
+ for(let d=1;d<=dim;d++){const k=cs.y+'-'+pad(cs.m+1)+'-'+pad(d),n=(by[k]||[]).length;cells+=`<button class="dc ${k==td?'td':''} ${k==cs.sel?'sl':''}" data-a="xday:${k}"><span>${d}</span>${rwMark(k,td)}${n?`<span class="dt">${'<i class="pt"></i>'.repeat(Math.min(n,3))}</span>`:''}</button>`}
  const evs=(by[cs.sel]||[]).slice().sort(cmpEv);
  const evCard=e=>{const sp=e.spot?data.spots.find(x=>x.id==e.spot):null;return `<div class="card" style="margin:8px 0;${e.date<td?'opacity:.65':''}"><div class="row">${e.time?`<span class="tag">🕒 ${esc(e.time)}</span>`:''}<b style="flex:1">${esc(e.title)}</b>${e.auto?'':`<button class="x" data-a="xeed:" data-i="${e.id}" aria-label="Editar">✎</button><button class="x" data-a="xdev:" data-i="${e.id}" data-o="🗑" aria-label="Borrar">🗑</button>`}</div>${sp?`<div class="row" style="margin-top:8px"><button class="chip" data-a="xopsp:${sp.id}">${esc(spIc(sp)+' '+sp.name)}</button></div>`:''}${e.note?`<div class="mu" style="margin-top:6px">${esc(e.note)}</div>`:''}</div>`};
  const form=ev?`<div class="card"><div class="sec" style="margin:0 0 8px">${ev.id?'Editar plan':'Nuevo plan'}</div><div class="row"><input id="cal_t" placeholder="¿Qué vamos a hacer? (ej: cena en…)" value="${esc(ev.title)}"></div><div class="row" style="margin-top:8px"><input id="cal_d" type="date" value="${esc(ev.date)}"><input id="cal_h" type="time" value="${esc(ev.time)}" style="max-width:130px"></div><div class="row" style="margin-top:8px"><select id="cal_p" style="flex:1"><option value="">📍 Sin lugar</option>${data.spots.map(x=>`<option value="${x.id}" ${ev.spot==x.id?'selected':''}>${esc(spIc(x)+' '+x.name)}</option>`).join('')}</select></div><div class="row" style="margin-top:8px"><input id="cal_n" placeholder="Nota (opcional)" value="${esc(ev.note)}"></div><div class="row" style="margin-top:10px"><button class="pri" data-a="xsaveev:">Guardar</button><button data-a="xcancelev:">Cancelar</button></div></div>`:'';
  const nw=new Date(),au=[0,1,2].flatMap(i=>{const d=new Date(nw.getFullYear(),nw.getMonth()+i,1);return autoMonth(d.getFullYear(),d.getMonth())}),up=[...data.events,...au].filter(e=>e.date>=td).sort(cmpEv).slice(0,5);
  return hd('Calendario')+`<div class="card"><div class="row" style="justify-content:space-between"><button data-a="xcm:-1" aria-label="Mes anterior">‹</button><b style="font-size:1.1rem;text-transform:capitalize">${MES[cs.m]} ${cs.y}</b><button data-a="xcm:1" aria-label="Mes siguiente">›</button></div><div class="row" style="justify-content:center;margin:8px 0"><button class="chip" data-a="xct:">Hoy</button></div><div class="cal">${['L','M','X','J','V','S','D'].map(x=>`<div class="dh">${x}</div>`).join('')}${cells}</div></div>`
- +`<div class="sec" style="text-transform:capitalize">${lf(cs.sel)}</div>`+(evs.length?evs.map(evCard).join(''):'<p class="mu" style="margin:6px 0">Nada planeado este día.</p>')+(ev?'':`<button class="pri" data-a="xevn:" style="margin-top:6px">+ Planear algo</button>`)+form
+ +`<div class="sec" style="text-transform:capitalize">${lf(cs.sel)}</div>`+rwCard(cs.sel)+(evs.length?evs.map(evCard).join(''):'<p class="mu" style="margin:6px 0">Nada planeado este día.</p>')+(ev?'':`<button class="pri" data-a="xevn:" style="margin-top:6px">+ Planear algo</button>`)+form
  +(up.length?`<div class="sec">Próximos planes</div>${up.map(e=>`<div class="it" data-a="xday:${e.date}" style="cursor:pointer"><span class="tag">${sh(e.date)}</span><span class="t">${esc(e.title)}</span>${e.time?`<span class="mu">${esc(e.time)}</span>`:''}</div>`).join('')}`:'')}
 function rouletteV(){
  if(rl.src=='custom')return customRlV();
@@ -642,7 +673,7 @@ function render(force){if(drag){pend=1;return}if(V=='kerman'&&!force&&document.g
  const a=document.activeElement;
  if(!force&&a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.value&&!a.closest('.md')){pend=1;return}
  pend=0;
- syncHash();const m={games:gamesV,game:gameV,shop:shopV,home:homeV,cal:calV,roulette:rouletteV,calc:clcV,search:searchV,projects:projV,lists:listV,places:placesV,spot:spotV,secret:secretV,soon:soonV,cfg:cfgV,memories:memV,vault:vaultV,kerman:kermanV};
+ syncHash();const m={games:gamesV,game:gameV,shop:shopV,ropa:ropaV,home:homeV,cal:calV,roulette:rouletteV,calc:clcV,search:searchV,projects:projV,lists:listV,places:placesV,spot:spotV,secret:secretV,soon:soonV,cfg:cfgV,memories:memV,vault:vaultV,kerman:kermanV};
  $('#app').innerHTML=m[V]()+pl();
  $('#fr').innerHTML=frame?`<div class="fr"><iframe src="${esc(frame)}" allow="autoplay; fullscreen"></iframe><div class="frb">${fext?`<a class="frx" href="${esc(fext)}" target="_blank" rel="noopener">Abrir en Maps ↗</a>`:''}<button class="frx" data-a="fx:">✕ Cerrar</button></div></div>`:'';
  $('#md').innerHTML=mdV()+trayV();if(V=='search')runSearch();kmSync();
@@ -654,7 +685,7 @@ document.addEventListener('click',e=>{
  const go=x=>{if(gmGuard())return;V=x;mkOpen=0;cat=null;pf=null;ed=null;ev=null;col=false;cpick=0;render(1)};
  if(a=='go'){if(v=='search'){q=val('q')}go(v)}
  else if(a=='cat'){V='lists';cat=v;cpick=0;render(1)}
- else if(a=='up'){rpPv=rpVi=null;if(V=='kerman'){V=kmFrom&&kmFrom!='kerman'?kmFrom:'home';render(1)}else if(V=='game'){if(!gmGuard()){gm=null;V='games';render(1)}}else if(V=='shop'||V=='calc'){V='games';render(1)}else if(V=='lists'&&col){col=false;render(1)}else if(V=='roulette'&&rl&&rl.src=='custom'){V='games';rl=null;render(1)}else if(V=='secret'||V=='vault'){V='search';vt=null;render(1)}else if(V=='roulette'){V=rl&&rl.src!='spots'?'lists':'places';rl=null;render(1)}else if(V=='spot'){V=rtn||'places';rtn=null;sd=null;sid=null;render(1)}else if(V=='lists'&&cat){cat=(data.cats.find(c=>c.id==cat)||{}).parent||null;render(1)}else if(V=='lists'&&pf){pf=null;render(1)}else go('home')}
+ else if(a=='up'){rpPv=rpVi=null;if(V=='kerman'){V=kmFrom&&kmFrom!='kerman'?kmFrom:'home';render(1)}else if(V=='game'){if(!gmGuard()){gm=null;V='games';render(1)}}else if(V=='ropa'){V='shop';render(1)}else if(V=='shop'||V=='calc'){V='games';render(1)}else if(V=='lists'&&col){col=false;render(1)}else if(V=='roulette'&&rl&&rl.src=='custom'){V='games';rl=null;render(1)}else if(V=='secret'||V=='vault'){V='search';vt=null;render(1)}else if(V=='roulette'){V=rl&&rl.src!='spots'?'lists':'places';rl=null;render(1)}else if(V=='spot'){V=rtn||'places';rtn=null;sd=null;sid=null;render(1)}else if(V=='lists'&&cat){cat=(data.cats.find(c=>c.id==cat)||{}).parent||null;render(1)}else if(V=='lists'&&pf){pf=null;render(1)}else go('home')}
  else if(a=='theme'||a=='bg'||a=='size'){pref[a]=v;applyPref();render(1)}
  else if(a=='lk'){toast('Se abre el 1 de diciembre 🎄')}
  else if(a=='open'){fext='';frame=okUrl(v)||null;render(1)}
@@ -738,6 +769,7 @@ document.addEventListener('click',e=>{
  else if(a=='xplan'){const id=i||sid;if(!cs){const n=new Date();cs={y:n.getFullYear(),m:n.getMonth(),sel:today()}}ev={date:cs.sel||today(),spot:id||'',title:'',time:'',note:''};V='cal';render(1)}
  else if(a=='xcm'){const d=new Date(cs.y,cs.m+(+v),1);cs={y:d.getFullYear(),m:d.getMonth(),sel:cs.sel};render(1)}
  else if(a=='xct'){const n=new Date();cs={y:n.getFullYear(),m:n.getMonth(),sel:today()};render(1)}
+ else if(a=='xclaim'){claimRw(v)}
  else if(a=='xday'){const d=pd(v);cs={y:d.getFullYear(),m:d.getMonth(),sel:v};render(1)}
  else if(a=='xevn'){ev={date:cs.sel,spot:'',title:'',time:'',note:''};render(1)}
  else if(a=='xeed'){const x=data.events.find(y=>y.id==i);if(x){ev={...x};render(1)}}
@@ -844,8 +876,8 @@ const loadLv=g=>{try{const v=+(JSON.parse(localStorage.getItem('nos-lv')||'{}')[
 const saveLv=(g,v)=>{try{const o=JSON.parse(localStorage.getItem('nos-lv')||'{}');o[g]=v;localStorage.setItem('nos-lv',JSON.stringify(o))}catch(e){}};
 const lvUI=g=>{if(!GLV[g])return'';const sl=gm.lvSel??1;return `<div class="g-lv">${LVN.map((n,i)=>`<button class="${sl==i?'on':''}" data-a="zlv:${i}"><b>${n}</b><small>×${LVM[i]} puntos</small></button>`).join('')}</div><p class="g-lvd">${LVD[g][sl]}${g=='hang'?' · solo cuando juegas solo':''}</p>`};
 function payout(w){
- const duo=gm.mode!='cpu',L=[{k:me,p:duo?{me:10,oth:3,draw:5}[w]:{me:10,oth:2,draw:5}[w]}];
- if(duo)L.push({k:oth(),p:{me:3,oth:10,draw:5}[w]});
+ const duo=gm.mode!='cpu',L=[{k:me,p:duo?{me:50,oth:15,draw:25}[w]:{me:50,oth:10,draw:25}[w]}];
+ if(duo)L.push({k:oth(),p:{me:15,oth:50,draw:25}[w]});
  return L.map(l=>({...l,p:lvp(l.p)}))}
 const ttl=r=>r=='draw'?'¡Empate!':gm.mode=='cpu'?(r=='me'?'¡Ganaste!':'Ganó la compu'):'¡Ganó '+pname(r=='me'?me:oth())+'!';
 const emo=r=>r=='draw'?'🤝':gm.mode=='cpu'&&r!='me'?'🤖':'🎉';
@@ -871,12 +903,12 @@ function gmBusy(){
 function gmPay(){
  const g=gm.g,Z='🏳️';
  if(g=='hilos')return['Te rendiste · Filas completas: '+gm.sc,[{k:me,p:lvp(Math.min(30,Math.floor(gm.sc*1.5)))}],Z];
- if(g=='bub')return['Te rendiste · Burbujas: '+gm.sc,[{k:me,p:lvp(Math.min(30,Math.floor(gm.sc/6)))}],Z];
- if(g=='snake')return['Te rendiste · Puntaje: '+gm.sc+(gm.sc==1?' manzana':' manzanas'),[{k:me,p:lvp(Math.min(30,gm.sc))}],Z];
- if(g=='mem'&&gm.mode=='cpu'){const f=gm.c.filter(c=>c.d).length/2;return['Te rendiste · '+f+' de '+gm.np+' parejas',[{k:me,p:lvp(Math.floor(f/gm.np*5))}],Z]}
+ if(g=='bub')return['Te rendiste · Burbujas: '+gm.sc,[{k:me,p:lvp(Math.min(60,Math.floor(gm.sc/3)))}],Z];
+ if(g=='snake')return['Te rendiste · Puntaje: '+gm.sc+(gm.sc==1?' manzana':' manzanas'),[{k:me,p:lvp(Math.min(60,gm.sc*2))}],Z];
+ if(g=='mem'&&gm.mode=='cpu'){const f=gm.c.filter(c=>c.d).length/2;return['Te rendiste · '+f+' de '+gm.np+' parejas',[{k:me,p:lvp(Math.floor(f/gm.np*25))}],Z]}
  if(g=='hang'){
-  if(gm.mode=='cpu')return['Te rendiste · era '+gm.w,[{k:me,p:lvp(1)}],Z];
-  const s=hSet(),gu=hGue();return[pname(gu)+' se rindió · ganó '+pname(s)+' · era '+gm.w,[{k:s,p:10},{k:gu,p:2}],Z]}
+  if(gm.mode=='cpu')return['Te rendiste · era '+gm.w,[{k:me,p:lvp(5)}],Z];
+  const s=hSet(),gu=hGue();return[pname(gu)+' se rindió · ganó '+pname(s)+' · era '+gm.w,[{k:s,p:50},{k:gu,p:10}],Z]}
  return['Te rendiste · '+ttl('oth'),payout('oth'),Z]}
 function gmGuard(){ // true = hay una partida a medias: pregunta antes de salir
  if(V=='game'&&gm&&gmBusy()){if(!gm.ask){gm.ask=1;gm.paused=1;render(1)}return true}
@@ -924,7 +956,7 @@ function shopV(){
  const bal=me?`<div class="stat"><span>${KC} ${COINS(me)} ${KCN(COINS(me))}</span><span>⭐ ${PTS(me)} puntos</span></div><p class="sub" style="text-align:center">KermanCoins de ${esc(pname(me))}</p>`:'<p class="mu" style="text-align:center">Elige quién eres en Configuración para ver tus KermanCoins.</p>';
  const mx=me?Math.floor(PTS(me)/COIN):0,
  conv=me?`<div class="card xconv"><b>Cambiar puntos por ${KC} KermanCoins</b><p class="sub" style="margin:4px 0 6px">Cada ${COIN} puntos = 1 ${KC}. Mueve la barra para elegir cuántos cambiar.</p>${mx?`<input id="cv_r" type="range" min="1" max="${mx}" value="${mx}" step="1" aria-label="KermanCoins a obtener"><div class="xconv-r"><span><b id="cv_p">${mx*COIN}</b> puntos</span><span>→</span><span>${KC} <b id="cv_n">${mx}</b></span></div><button class="bigb" data-a="zconv:">Cambiar</button>`:`<p class="mu" style="text-align:center;margin:8px 0 0">Necesitas al menos ${COIN} puntos para cambiar. Tienes ${PTS(me)}.</p>`}</div>`:'';
- return hd('Tienda',1)+bal+conv+`<p class="sub" style="text-align:center;margin-top:12px">Lo que canjees aparecerá en tu perfil y le avisamos a la otra persona.</p><div class="grid">${SHOP.map(s=>s.soon?`<div class="tile card" style="border-style:dashed"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>Próximamente</span></div>`:`<button class="tile card" data-a="zbuy:${s.id}"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>${KC} ${s.price}</span></button>`).join('')}</div>`+rpShop()+(rpPv?rpShopMd():'')}
+ return hd('Tienda',1)+bal+conv+`<p class="sub" style="text-align:center;margin-top:12px">Lo que canjees aparecerá en tu perfil y le avisamos a la otra persona.</p><div class="grid">${SHOP.map(s=>s.soon?`<div class="tile card" style="border-style:dashed"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>Próximamente</span></div>`:`<button class="tile card" data-a="zbuy:${s.id}"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>${KC} ${s.price}</span></button>`).join('')}${rpTile()}</div>`}
 function convPts(n){
  n=Math.floor(+n);if(!me||!(n>0)||n*COIN>PTS(me)){toast('No te alcanzan los puntos');return}
  if(D){try{const F=firebase.firestore.FieldValue;D.doc('profiles/'+me).set({pts:F.increment(-n*COIN),coins:F.increment(n)},{merge:true}).catch(er)}catch(e){er(e)}}
@@ -1160,7 +1192,7 @@ function kermanV(){
  const bar=(ic,l,id,v)=>`<div class="kmrow"><i class="kmi">${KI[ic]}</i><div><div class="kmbt"><span>${l}</span><b id="${id}v">${Math.round(v)}%</b></div><div class="kmb${v<25?' low':''}"><i id="${id}" style="width:${Math.round(v)}%"></i></div></div></div>`,
  btn=(a,ic,t,c,x)=>`<button data-a="${a}" ${x||''} class="${c||''}${z?' dz':''}" aria-label="${t}" title="${t}"><i class="kmi">${KI[ic]}</i></button>`;
  return hd('Kerman',1)+`<div class="kmbox"><div class="kmbars">${bar('comida','Comida','kmH',KS.h)}${bar('cari','Cariño','kmC',KS.c)}${bar('moon','Energía','kmS',KS.s)}${bar('bano','Limpieza','kmD',KS.d)}${bar('animo','Ánimo','kmA',kmAni())}</div>`
- +`<div class="kms${z?' sleeping':''}" id="kmStage" style="--fx:${kmX!=null?kmX+'%':'50%'}"><div class="kmbub"${kmLang()=='zh'?' data-a="zkmv:" style="cursor:pointer"':''}><span id="kmBubT">${esc(kmTxt())}</span>${kmLang()=='zh'&&kmVozOn()?'<b class="kmsp" aria-hidden="true">🔊</b>':''}</div><div id="kmFx"></div><div class="kmfloor"></div><div id="kmFrog" class="kmfrog${kmGrab?' grab':''}${z?' zz':''}">${K?`<img id="kmImg" alt="Kerman" draggable="false" src="${kmRestSrc(K)}" data-k="${kmRestKey()}">`:'<div id="kmImg" class="kmemo">🐸</div>'}${rpOn()?rpOv(rpOn(),1):''}${z?(K&&K.flower?`<img class="kmflw" alt="" draggable="false" src="${K.flower}">`:'')+'<i class="kmdrl"></i><div class="kmzz"><b>z</b><b>z</b><b>Z</b></div>':''}</div></div>`
+ +`<div class="kms${z?' sleeping':''}" id="kmStage" style="--fx:${kmX!=null?kmX+'%':'50%'}"><div class="kmbub"${kmLang()=='zh'?' data-a="zkmv:" style="cursor:pointer"':''}><span id="kmBubT">${esc(kmTxt())}</span>${kmLang()=='zh'&&kmVozOn()?'<b class="kmsp" aria-hidden="true">🔊</b>':''}</div><div id="kmFx"></div><div class="kmfloor"></div><div id="kmFrog" class="kmfrog${kmGrab?' grab':''}${z?' zz':''}">${K?`<img id="kmImg"${(rpGet(rpOn())||{}).nb?' class="rpnb'+((rpGet(rpOn())||{}).nb==2?' rpnb2':'')+'"':''} alt="Kerman" draggable="false" src="${kmRestSrc(K)}" data-k="${kmRestKey()}">`:'<div id="kmImg" class="kmemo">🐸</div>'}${rpOn()?rpOv(rpOn(),1):''}${z?(K&&K.flower?`<img class="kmflw" alt="" draggable="false" src="${K.flower}">`:'')+'<i class="kmdrl"></i><div class="kmzz"><b>z</b><b>z</b><b>Z</b></div>':''}</div></div>`
  +`<div class="kmact">${btn('zkeat:','eat','Comer',kmTray?'on':'')}${btn('zkba:','bano','Bañar')}${kmNightAwake()?btn('zksl:','moon','A dormir'):''}${btn('zkgr:','move','Mover',kmGrab?'on':'','id="kmGrBtn"')}<button data-a="zrpv:" class="${z?'dz':''}" aria-label="Vestuario" title="Vestuario"><i class="kmi">${KI.ropa}</i></button></div>`
  +`<div id="kmFood" class="kmfood${kmTray?' on':''}">${Object.entries(KFOOD).map(([k,f])=>`<button data-a="zkf:${k}" aria-label="${f.n}" title="${f.n} +${f.g}"><i class="kmi">${KI[k]}</i></button>`).join('')}</div></div>`+(rpVi!=null?rpVMd():'')}
 const kmCfg=()=>`<div class="sec">Kerman</div><p class="sub">Tu ranito. Aparece flotando abajo a la izquierda: tócalo para jugar con él y arrástralo para moverlo donde quieras. Se duerme a las 10 de la noche para recargar energía y despierta a las 7 (si la despiertas, juega un ratito contigo).</p><div class="kmsw-row"><div><b>Mostrar a Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmOn()?'Aparece flotando en el inicio y en las demás pantallas':'Desactivado: no aparece en el inicio ni en ninguna pantalla'}</div></div><button type="button" class="kmsw${kmOn()?' on':''}" role="switch" aria-checked="${kmOn()}" aria-label="Mostrar a Kerman" data-a="zkmt:"><i></i></button></div><div class="kmsw-row"><div><b>Idioma de Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmLang()=='zh'?'Kerman habla en chino (中文)':'Kerman habla en español'}</div></div><div class="row" style="gap:6px;flex:none"><button type="button" class="chip${kmLang()=='es'?' on':''}" data-a="zkml:es">Español</button><button type="button" class="chip${kmLang()=='zh'?' on':''}" data-a="zkml:zh">中文</button></div></div><div class="kmsw-row"><div><b>Voz de Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmVozOn()?'Dice las frases en voz alta cuando habla en chino (toca el globo para repetirla)':'Silenciado: solo escribe las frases'}</div></div><button type="button" class="kmsw${kmVozOn()?' on':''}" role="switch" aria-checked="${kmVozOn()}" aria-label="Voz de Kerman" data-a="zkmvt:"><i></i></button></div><div class="row" style="margin-top:10px"><button class="chip" data-a="zkmo:">Visitar a Kerman</button></div>`;
@@ -1308,7 +1340,7 @@ function kmSync(){if(V!='kerman'&&KS)kmLeave();if(V=='kerman'&&document.getEleme
   el.classList.toggle('dr',!!rid);
   if(rid){ // con ropa: Kerman chiquito vestido (cuadro sin flor + prenda encima)
    const w=el.querySelector('.kmd'),b=w.querySelector('img'),s=kmSrcOf(K,kmIconKey());
-   if(b.getAttribute('src')!=s)b.src=s;
+   if(b.getAttribute('src')!=s)b.src=s;b.classList.toggle('rpnb',!!(rpGet(rid)||{}).nb);b.classList.toggle('rpnb2',(rpGet(rid)||{}).nb==2);
    if(w.dataset.o!=rid){w.dataset.o=rid;const c=w.querySelector('.kmcl');if(c)c.remove();w.insertAdjacentHTML('beforeend',rpOv(rid,1))}
   }else{const ic=kmIcon(K);if(i&&i.getAttribute('src')!=ic)i.src=ic}}
  if(show&&!kmPl){kmPl=1;kmPosLoad()}}
@@ -1372,7 +1404,7 @@ function iMem(){const np=[6,8,16][gm.lv??1];gm.np=np;const e=shuf(MEMO).slice(0,
  do{L=shuf([...e,...e]);t++}while(t<500&&L.some((x,i)=>(i%MCOLS<MCOLS-1&&L[i+1]==x)||(i+MCOLS<L.length&&L[i+MCOLS]==x)));
  gm.c=L.map(x=>({e:x,f:0,d:0}));mPre();gm.s=[];gm.mv=0;gm.t='me';gm.sc={me:0,oth:0};gm.lock=0}
 function memEnd(){
- if(gm.mode=='cpu'){const m=gm.mv,np=gm.np,p=lvp(m<=np*1.5?10:m<=np*2?7:m<=np*2.75?5:3);finish('¡Encontraste todas!',[{k:me,p}],'🎉');return}
+ if(gm.mode=='cpu'){const m=gm.mv,np=gm.np,p=lvp(m<=np*2?50:m<=np*2.75?40:30);finish('¡Encontraste todas!',[{k:me,p}],'🎉');return}
  const r=gm.sc.me==gm.sc.oth?'draw':gm.sc.me>gm.sc.oth?'me':'oth';finish(ttl(r)+` (${gm.sc.me}–${gm.sc.oth})`,payout(r),'🎉')}
 function pMem(i){
  const c=gm.c[i];if(gm.over||gm.lock||!c||c.f||c.d)return;
@@ -1416,8 +1448,8 @@ function pHang(l){
  gm.gs.push(l);const wr=hWrong(),won=[...gm.w].every(c=>gm.gs.includes(c));
  if(!won&&wr<6){render(1);return}
  const lives=6-wr;let L,t,em;
- if(gm.mode=='cpu'){L=[{k:me,p:lvp(won?5+lives:1)}];t=won?'¡Lo adivinaste!':'Era '+gm.w;em=won?'🎉':'💭'}
- else{const s=hSet(),g=hGue();L=won?[{k:g,p:10},{k:s,p:3}]:[{k:s,p:10},{k:g,p:2}];t=won?'¡'+pname(g)+' adivinó!':'Ganó '+pname(s)+' · era '+gm.w;em=won?'🎉':'😜'}
+ if(gm.mode=='cpu'){L=[{k:me,p:lvp(won?30+lives*4:5)}];t=won?'¡Lo adivinaste!':'Era '+gm.w;em=won?'🎉':'💭'}
+ else{const s=hSet(),g=hGue();L=won?[{k:g,p:50},{k:s,p:15}]:[{k:s,p:50},{k:g,p:10}];t=won?'¡'+pname(g)+' adivinó!':'Ganó '+pname(s)+' · era '+gm.w;em=won?'🎉':'😜'}
  finish(t,L,em)}
 const hangSvg=n=>`<svg viewBox="0 0 120 130" style="width:150px;display:block;margin:6px auto" fill="none" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"><path d="M10 124h70M30 124V10h56v16" opacity=".75"/>${n>0?'<circle cx="86" cy="38" r="12"/>':''}${n>1?'<path d="M86 50v34"/>':''}${n>2?'<path d="M86 58l-16 14"/>':''}${n>3?'<path d="M86 58l16 14"/>':''}${n>4?'<path d="M86 84l-14 22"/>':''}${n>5?'<path d="M86 84l14 22"/>':''}</svg>`;
 function gHang(){
@@ -1480,7 +1512,7 @@ function snakeGo(){
   if(gm!==G||V!='game'||G.over){G.run=0;return}
   if(!G.wait&&!G.paused){
    G.dr=G.nd;const h=[G.sn[0][0]+G.dr[0],G.sn[0][1]+G.dr[1]];
-   if(h[0]<0||h[1]<0||h[0]>=G.n||h[1]>=G.n||G.sn.some(s=>s[0]==h[0]&&s[1]==h[1])){G.run=0;finish('Puntaje: '+G.sc+(G.sc==1?' manzana':' manzanas'),[{k:me,p:lvp(Math.min(30,G.sc))}],'🐍');return}
+   if(h[0]<0||h[1]<0||h[0]>=G.n||h[1]>=G.n||G.sn.some(s=>s[0]==h[0]&&s[1]==h[1])){G.run=0;finish('Puntaje: '+G.sc+(G.sc==1?' manzana':' manzanas'),[{k:me,p:lvp(Math.min(60,G.sc*2))}],'🐍');return}
    G.pv=G.sn.map(s=>s.slice());G.sn.unshift(h);
    if(h[0]==G.ap[0]&&h[1]==G.ap[1]){G.sc++;G.ap=snApple();G.pv.push(G.pv[G.pv.length-1].slice());const e=$('#skc');if(e)e.textContent=G.sc}else G.sn.pop();
    G.tk=performance.now()}
@@ -1517,7 +1549,7 @@ function bFx(r,c,type){const[px,py]=bPos(r,c);gm.fx.push({x:px,y:py,c:gm.grid[r]
 function bFlood(r,c){const col=gm.grid[r][c],seen=new Set([r+','+c]),q=[[r,c]],o=[];while(q.length){const p=q.pop();o.push(p);for(const[a,b]of bNb(p[0],p[1]))if(gm.grid[a][b]==col&&!seen.has(a+','+b)){seen.add(a+','+b);q.push([a,b])}}return o}
 function bHit(x,y){const g=gm.grid;for(let r=0;r<g.length;r++){const py=BR+r*BRH;if(Math.abs(py-y)>BR*2)continue;for(let c=0;c<bCols(r);c++){if(g[r][c]<0)continue;if(Math.hypot(bPos(r,c)[0]-x,py-y)<BR*1.8)return true}}return false}
 function bAddRow(){const g=gm.grid;g.unshift(Array(BCOLS).fill(-1));gm.par^=1;for(let c=0;c<bCols(0);c++)g[0][c]=Math.random()*gm.L.n|0;g.pop();gm.shake=14}
-function bOver(){gm.run=0;finish('Burbujas: '+gm.sc,[{k:me,p:lvp(Math.min(30,Math.floor(gm.sc/6)))}],'🫧')}
+function bOver(){gm.run=0;finish('Burbujas: '+gm.sc,[{k:me,p:lvp(Math.min(60,Math.floor(gm.sc/3)))}],'🫧')}
 function bLand(m){
  const g=gm.grid;gm.mv=null;let best=null,bd=1e9;
  for(let r=0;r<g.length;r++)for(let c=0;c<bCols(r);c++){if(g[r][c]>=0)continue;if(r>0&&!bNb(r,c).some(([a,b])=>g[a][b]>=0))continue;const[px,py]=bPos(r,c),d=Math.hypot(px-m.x,py-m.y);if(d<bd){bd=d;best=[r,c]}}
@@ -1826,6 +1858,8 @@ document.addEventListener('click',e=>{
  else if(a=='zd')snDir(...({u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[v]||[0,0]))
  else if(a=='zk')hPower()
  else if(a=='zrps'){rpPv=v;render(1)}
+ else if(a=='zrpg'){rpFil='';V='ropa';render(1)}
+ else if(a=='zrpf'){rpFil=v||'';render(1)}
  else if(a=='zrpx'){rpPv=null;rpVi=null;render(1)}
  else if(a=='zrpb')rpBuy(v)
  else if(a=='zrpv')rpOpenV()
@@ -1864,7 +1898,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key!='Enter')return;if(e.target.id=='rl_i'){const b=document.querySelector('[data-a="zra:"]');if(b)b.click()}if(e.target.id=='hw')hangSet()});
 
-const HV=['home','search','projects','lists','places','cal','soon','cfg','memories','games','shop','kerman','calc'];
+const HV=['home','search','projects','lists','places','cal','soon','cfg','memories','games','shop','ropa','kerman','calc'];
 const hv=h=>HV.includes(h)?h:h=='spot'&&sid?'spot':h=='game'&&gm?'game':h=='roulette'&&rl?'roulette':h=='secret'&&sid2?'secret':'home';
 let hsk=0;const syncHash=()=>{const h=V=='home'?'':V;if(location.hash.slice(1)!==h){hsk=1;location.hash=h}};
 addEventListener('hashchange',()=>{if(hsk){hsk=0;return}if(V=='game'&&gm&&hv(location.hash.slice(1))!='game'&&gmBusy()){if(!gm.ask){gm.ask=1;gm.paused=1}render(1);return}V=hv(location.hash.slice(1));if(V!='lists'){cat=null;pf=null}ed=null;ev=null;frame=null;md=null;sm=null;if(V!='vault')vt=null;render(1)});
@@ -1949,26 +1983,48 @@ document.addEventListener('pointerup',hEndDrag);document.addEventListener('point
 
 /* ---- Ropa de Kerman · imágenes en la carpeta ropa/ (rp-1.png, rp-2.png…) ----
    Para agregar otra prenda: sube ropa/rp-2.png y agrega una línea en ROPA. */
-const ROPA=[{id:'rp-1',n:'Conjunto murciélago',price:35,pos:{x:4.9,y:33.3,w:90.2}},
- {id:'rp-2',n:'Bata con bufanda',price:30,pos:{x:5.3,y:35.2,w:89.5}},
- {id:'rp-3',n:'Conjunto de mago',price:40,pos:{x:-1.2,y:1.6,w:102.2}},
- {id:'rp-4',n:'Capa de medusas',price:50,pos:{x:1.8,y:35.1,w:97.8}}]; // pos = % sobre la imagen de Kerman
-const rpSrc=r=>'ropa/'+r.id+'.png',rpGet=id=>ROPA.find(r=>r.id==id);
+const ROPA=[{id:'rp-1',n:'Conjunto murciélago',c:'heroes',price:35,pos:{x:4.9,y:33.3,w:90.2}},
+ {id:'rp-2',n:'Bata con bufanda',c:'casual',price:30,pos:{x:5.3,y:35.2,w:89.5}},
+ {id:'rp-3',n:'Conjunto de mago',c:'fantasia',price:40,pos:{x:-1.2,y:1.6,w:102.2}},
+ {id:'rp-4',n:'Capa de medusas',c:'fantasia',price:50,pos:{x:1.8,y:35.1,w:97.8}},
+ {id:'rp-5',n:'Atuendo de Gambito',c:'heroes',price:60,fr:4,seq:[0,2,1,3,1,2],nb:1,pos:{x:2.65,y:6.68,w:95.06}},
+ {id:'rp-6',n:'Traje de Wolverine',c:'heroes',price:45,ext:'webp',pos:{x:4.9,y:37.2,w:90.2}},
+ {id:'rp-7',n:'Soldado del Invierno',c:'heroes',price:55,ext:'webp',pos:{x:4.9,y:37.4,w:90.2}},
+ {id:'rp-9',n:'Traje de Deadpool',c:'heroes',price:55,ext:'webp',pos:{x:4.9,y:37.6,w:90.2}},
+ {id:'rp-10',n:'Nightcrawler',c:'heroes',price:60,ext:'webp',nb:1,pos:{x:2.9,y:4.7,w:94.6}},
+ {id:'rp-8',n:'Árbol de Navidad',c:'navidad',price:45,ext:'webp',nb:1,pos:{x:4.0,y:4.2,w:92.4}},
+ {id:'rp-13',n:'Traje de Papá Noel',c:'navidad',price:40,ext:'webp',pos:{x:4.9,y:37.6,w:90.2}},
+ {id:'rp-11',n:'Sirvienta gatita',c:'disfraces',price:50,ext:'webp',nb:2,pos:{x:7.2,y:9.2,w:86}},
+ {id:'rp-14',n:'Sirvienta clásica',c:'disfraces',price:40,ext:'webp',pos:{x:4.9,y:36.6,w:90.2}},
+ {id:'rp-12',n:'Esmoquin blanco',c:'disfraces',price:50,ext:'webp',pos:{x:4.9,y:35.9,w:90.2}}]; // pos = % sobre la imagen de Kerman
+/* categorías de la tienda: para agregar otra, añade una línea aquí y pon c:'id' en la prenda */
+const RP_CATS=[{id:'heroes',n:'Superhéroes',i:'r_heroes'},{id:'casual',n:'Ropa casual',i:'r_shirt'},{id:'fantasia',n:'Fantasía y magia',i:'r_fantasia'},{id:'navidad',n:'Navidad',i:'r_navidad'},{id:'disfraces',n:'Disfraces',i:'r_tag'}];
+Object.assign(IC,{r_navidad:_i('<path d="m12 3 5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>'),r_all:_i('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),r_shirt:_i('<path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2z"/>'),r_heroes:_i('<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m12.5 8-2.5 4h4l-2.5 4"/>'),r_fantasia:_i('<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/>'),r_tag:_i('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/>')});
+const rpFrame=(r,k)=>'ropa/'+r.id+'-'+(k+1)+'.webp',rpSrc=r=>r.fr?rpFrame(r,r.seq?r.seq[0]:0):'ropa/'+r.id+'.'+(r.ext||'png'),rpGet=id=>ROPA.find(r=>r.id==id);
 const rpOwn=()=>(me&&prof(me).ropa)||[],rpOn=()=>{const o=me&&prof(me).ropaOn;return o&&rpOwn().includes(o)?o:''};
 const rpAdjAll=()=>({});try{localStorage.removeItem('nos-rpf')}catch(e){}
 const rpPos=r=>({...r.pos,...(rpAdjAll()[r.id]||{})});
 const rpOv=(id,stage)=>{const r=rpGet(id);if(!r)return'';const p=rpPos(r);let x=p.x,y=p.y,w=p.w;
  if(stage){const S=RP_ST;x=(S.a*p.x/100*S.MW+S.bx)/S.W*100;y=(S.a*p.y/100*S.MH+S.by)/S.H*100;w=S.a*p.w/100*S.MW/S.W*100}
- return `<img class="kmcl" alt="" draggable="false" src="${rpSrc(r)}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${w.toFixed(2)}%">`};
+ return `<img class="kmcl" alt="" draggable="false"${r.fr?` data-rpa="${r.id}"`:''} src="${rpSrc(r)}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${w.toFixed(2)}%">`};
 const RP_MODELO='ropa/modelo.png'; // maniquí: la rana sin ropa, para el preview de la tienda y el vestuario
-const rpPrev=id=>`<div class="rpv"><img class="rpf" alt="Kerman" draggable="false" src="${RP_MODELO}">${id?rpOv(id):''}</div>`;
+const rpPrev=id=>`<div class="rpv"><img class="rpf${(rpGet(id)||{}).nb?' rpnb'+((rpGet(id)||{}).nb==2?' rpnb2':''):''}" alt="Kerman" draggable="false" src="${RP_MODELO}">${id?rpOv(id):''}</div>`;
 let rpPv=null,rpVi=null,rpDir=0,rpX0=null;
 /* ---- Ropa puesta en Kerman ----
    Con ropa puesta, Kerman usa los cuadros SIN flor (ropa/ropa-*.webp, carpeta ropa) y la prenda va encima.
    Las posiciones de ROPA (x,y,w) están medidas sobre ropa/modelo.png; aquí se convierten al cuadro de Kerman. */
 const RP_ST={a:1.0290,bx:-9.47,by:-29.24,W:640,H:590,MW:640,MH:629};
 const rpList=()=>['',...ROPA.filter(r=>rpOwn().includes(r.id)).map(r=>r.id)];
-const rpShop=()=>`<div class="sec">Ropa de Kerman</div><div class="rpg">${ROPA.map(r=>{const own=rpOwn().includes(r.id);return `<button class="rpc${own?' own':''}" data-a="zrps:${r.id}" aria-label="Ver ${esc(r.n)}"><span class="rpcv">${rpPrev(r.id)}</span><b>${esc(r.n)}</b><span class="rpcp">${own?'Tuya ✓':KC+' '+r.price}</span></button>`}).join('')}</div>`;
+let rpFil='';
+const rpCard=r=>{const own=rpOwn().includes(r.id);return `<button class="rpc${own?' own':''}" data-a="zrps:${r.id}" aria-label="Ver ${esc(r.n)}"><span class="rpcv">${rpPrev(r.id)}</span><b>${esc(r.n)}</b><span class="rpcp">${own?'Tuya ✓':KC+' '+r.price}</span></button>`};
+const rpGroups=()=>{const extra=ROPA.filter(r=>!RP_CATS.some(c=>c.id==r.c));return[...RP_CATS.map(c=>({...c,L:ROPA.filter(r=>r.c==c.id)})),...(extra.length?[{id:'otros',n:'Otras prendas',i:'r_tag',L:extra}]:[])].filter(g=>g.L.length)};
+/* en la Tienda: un botón más, igual que los demás, que abre la subpágina de ropa */
+const rpTile=()=>{const own=rpOwn(),n=ROPA.filter(r=>own.includes(r.id)).length;return `<button class="tile card" data-a="zrpg:"><i class="ic">${IC.r_shirt}</i><b>Ropa de Kerman</b><span>${ROPA.length} prendas · ${n} ${n==1?'tuya':'tuyas'}</span></button>`};
+/* subpágina: filtros arriba (Todo + categorías) y la ropa hacia abajo, separada por títulos */
+function ropaV(){const G=rpGroups(),f=G.some(g=>g.id==rpFil)?rpFil:'';
+ const bal=me?`<div class="stat"><span>${KC} ${COINS(me)} ${KCN(COINS(me))}</span></div>`:'<p class="mu" style="text-align:center">Elige quién eres en Configuración para poder comprar ropa.</p>';
+ const chips=`<div class="gt rpfl"><button class="chip rpchip${f?'':' on'}" data-a="zrpf:"><i>${IC.r_all}</i>Todo</button>${G.map(g=>`<button class="chip rpchip${f==g.id?' on':''}" data-a="zrpf:${g.id}"><i>${IC[g.i]}</i>${esc(g.n)}</button>`).join('')}</div>`;
+ return hd('Ropa de Kerman',1)+bal+`<p class="sub" style="text-align:center">Toca una prenda para verla y comprarla. Se la pones desde el Vestuario de Kerman.</p>`+chips+G.filter(g=>!f||g.id==f).map(g=>`<div class="rph"><i class="ic">${IC[g.i]}</i><b>${esc(g.n)}</b><small>${g.L.length}</small></div><div class="rpg">${g.L.map(rpCard).join('')}</div>`).join('')+(rpPv?rpShopMd():'')}
 function rpShopMd(){const r=rpGet(rpPv);if(!r)return'';const own=rpOwn().includes(r.id);
  return `<div class="md" data-a="zrpx:"><div class="mkc" data-a="znop:"><div class="mkh"><b>Ropa de Kerman</b><button class="x" data-a="zrpx:" aria-label="Cerrar">✕</button></div><div class="rpbig">${rpPrev(r.id)}</div><p class="sub" style="text-align:center;margin:8px 0">${esc(r.n)}</p><p class="mu" style="text-align:center;margin:0 0 8px;font-size:.8rem">Muévelo para verlo desde otro ángulo</p>${own?'<div class="mu" style="text-align:center">Ya es tuya ✓ Póntela desde el Vestuario de Kerman</div>':`<button class="bigb" data-a="zrpb:${r.id}">Comprar · ${KC} ${r.price}</button>`}</div></div>`}
 function rpVMd(){const L=rpList(),i=Math.max(0,Math.min(L.length-1,rpVi)),id=L[i],r=rpGet(id),on=rpOn()==id;
@@ -1986,6 +2042,12 @@ function rpBuy(id){const r=rpGet(id);if(!r||!me)return;
 function rpEquip(id){if(!me)return;
  if(D){try{D.doc('profiles/'+me).set({ropaOn:id},{merge:true}).catch(er)}catch(e){er(e)}}else locP(me,{ropaOn:id});
  toast(id?'¡Kerman se la puso! 👕':'Kerman sin ropa');render(1)}
+/* ---- ropa animada: r.fr = nº de cuadros (ropa/<id>-1.webp …), r.seq = orden en que se reproducen ---- */
+const rpPre=()=>ROPA.forEach(r=>{for(let k=0;k<(r.fr||0);k++){const i=new Image();i.src=rpFrame(r,k)}});
+let rpAt=0;setTimeout(rpPre,1200);
+setInterval(()=>{if(document.hidden)return;const L=document.querySelectorAll('img[data-rpa]');if(!L.length)return;
+ try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}catch(e){}
+ rpAt++;L.forEach(e=>{const r=rpGet(e.dataset.rpa);if(!r||!r.fr)return;const s=r.seq||[...Array(r.fr).keys()],u=rpFrame(r,s[rpAt%s.length]);if(e.getAttribute('src')!=u)e.src=u})},140);
 const rpOpenV=()=>{rpVi=Math.max(0,rpList().indexOf(rpOn()));rpDir=0;render(1)};
 const rpNav=d=>{const n=rpList().length;rpVi=((rpVi||0)+d+n)%n;rpDir=d;render(1)};
 document.addEventListener('pointerdown',e=>{rpX0=e.target.closest&&e.target.closest('.rpst')?e.clientX:null});
