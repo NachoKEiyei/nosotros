@@ -693,6 +693,11 @@ input::selection, textarea::selection, [contenteditable]::selection{background:H
 #ct_sch{margin:8px 0}#ct_sch label{display:block;font-size:.85rem;margin-bottom:4px}
 #ct_sch input{font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid #e8b45a;background:#fff;color:#3b2414;max-width:100%}
 #ct_eta{margin-top:10px;font-weight:600}
+.dc .wxm{position:absolute;top:2px;left:3px;line-height:0}
+.dc.sl .wxm svg{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.55))}
+.wxl{display:flex;gap:8px;align-items:center;margin:6px 0 2px;font-size:.92rem}.wxl:empty{display:none}
+.wxi{flex:none}
+.wxa{margin:4px 0 2px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,#3b82f6 14%,var(--sf));border:1px solid color-mix(in srgb,#3b82f6 35%,transparent);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
 </style></head><body>
 <div id="app"></div><div id="fr"></div><div id="md"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -911,19 +916,73 @@ function claimRw(k){if(!me){toast('Elige quién eres en Configuración');return}
  if(D){try{const F=firebase.firestore.FieldValue;D.doc('profiles/'+me).set({coins:F.increment(r.n),claims:{[k]:r.n}},{merge:true}).catch(er)}catch(e){er(e)}}
  else locP(me,{coins:COINS(me)+r.n,claims:{...(prof(me).claims||{}),[k]:r.n}});
  toast('+'+r.n+' '+KCN(r.n)+' ✓');sfx('claim');vib([20,30,40]);render(1)}
+/* clima en el calendario */
+let wxC=null,wxBusy=0;
+const WX_N='<path d="M7 19a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.6 1.5A3.3 3.3 0 0 1 17.5 19z" fill="#9db4c8"/>',
+WX_I={sol:'<circle cx="12" cy="12" r="4.5" fill="#f5b301"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="#f5b301" stroke-width="1.8" stroke-linecap="round"/>',
+ par:'<circle cx="9" cy="8.5" r="3.6" fill="#f5b301"/>'+WX_N,nub:WX_N,
+ nie:WX_N+'<path d="M6 21h12M8 23h8" stroke="#9db4c8" stroke-width="1.6" stroke-linecap="round" transform="translate(0 -1)"/>',
+ llu:WX_N+'<path d="M8.5 20.5l-1 2M12.5 20.5l-1 2M16.5 20.5l-1 2" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" transform="translate(0 -1.5)"/>',
+ nev:WX_N+'<circle cx="8.5" cy="21" r="1.2" fill="#7dd3fc"/><circle cx="12.5" cy="22" r="1.2" fill="#7dd3fc"/><circle cx="16.5" cy="21" r="1.2" fill="#7dd3fc"/>',
+ tor:'<path d="M7 17a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.6 1.5A3.3 3.3 0 0 1 17.5 17z" fill="#6b7f95"/><path d="M12.5 13l-3 5h3l-1 4 4.5-6h-3z" fill="#f5b301"/>'};
+const wxK=c=>c<2?['sol','Soleado']:c==2?['par','Parcialmente nublado']:c==3?['nub','Nublado']:c<50?['nie','Neblina']:c<70||c>=80&&c<83?['llu','Lluvia']:c<80||c==85||c==86?['nev','Nieve']:c>=95?['tor','Tormenta']:['llu','Chubascos'];
+const wxSvg=(k,z)=>`<svg class="wxi" viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true">${WX_I[k]}</svg>`;
+const wxLoc=()=>{try{return prof(me).loc||prof(oth()).loc||null}catch(e){return null}};
+function wxLoad(){const L=wxLoc();if(!L)return null;const key=L.lat+','+L.lon;
+ if(wxC&&wxC.key==key&&Date.now()-wxC.t<108e5)return wxC;
+ if(!wxBusy){wxBusy=1;fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=16`).then(r=>r.json()).then(j=>{const d=j.daily,m={};d.time.forEach((t,i)=>m[t]={c:d.weather_code[i],hi:Math.round(d.temperature_2m_max[i]),lo:Math.round(d.temperature_2m_min[i]),p:d.precipitation_probability_max[i]});wxC={key,t:Date.now(),m};
+  if(document.querySelector('#cal_wx')){wxForm()}else if(document.querySelector('#app .cal')&&!ev)render(1)}).catch(()=>{wxC={key,t:Date.now()-105e5,m:{}}}).finally(()=>{wxBusy=0})}
+ return wxC&&wxC.key==key?wxC:null}
+const wxInner=(k,f)=>{const w=wxC&&wxC.m&&wxC.m[k];if(!w)return f&&wxC&&wxC.m&&Object.keys(wxC.m).length&&k>today()?'<span class="mu">Aún no hay pronóstico para esa fecha (hasta 15 días).</span>':'';const[i,n]=wxK(w.c);return `${wxSvg(i,22)}<span><b>${n}</b> · ${w.lo}°–${w.hi}°${w.p!=null?` · lluvia ${w.p}%`:''}</span>`};
+const wxLine=k=>{const h=wxInner(k);return h?`<div class="wxl">${h}</div>`:''};
+const wxCell=k=>{wxLoad();const w=wxC&&wxC.m&&wxC.m[k];if(!w)return'';const[i,n]=wxK(w.c);return `<span class="wxm" title="${n}, ${w.hi}°">${wxSvg(i,13)}</span>`};
+const wxMini=k=>{const w=wxC&&wxC.m&&wxC.m[k];return w?`<span class="mu" style="display:inline-flex;align-items:center;gap:3px">${wxSvg(wxK(w.c)[0],14)}${w.hi}°</span>`:''};
+const wxBtn=()=>wxLoc()?'':'<button class="chip" data-a="xwx:">☀️ Activar clima</button>';
+document.addEventListener('change',e=>{if(['cal_d','cal_h','cal_p'].includes(e.target.id))wxForm()});
+/* clima del lugar del plan, temperatura a la hora y aviso de lluvia */
+let wxG={},wxQ=Promise.resolve(),wxTk=0;const wxCs={};
+try{wxG=JSON.parse(localStorage.getItem('nos-geo')||'{}')}catch(e){}
+const wxSave=()=>{try{localStorage.setItem('nos-geo',JSON.stringify(wxG))}catch(e){}};
+const wxGet=u=>{const p=wxQ.then(()=>fetch(u)).then(r=>r.json());wxQ=p.catch(()=>{}).then(()=>new Promise(r=>setTimeout(r,1000)));return p};
+async function wxGeo(s){
+ if(s.lat!=null&&s.lon!=null)return{lat:+s.lat,lon:+s.lon};
+ const u=s.url||'',m=u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);if(m)return{lat:+(+m[1]).toFixed(2),lon:+(+m[2]).toFixed(2)};
+ const q=(s.addr||'').trim();if(!q)return null;if(wxG[q]!==undefined)return wxG[q];
+ for(const t of[q,q.split(',').pop().trim()]){if(!t)continue;
+  try{const j=await wxGet('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(t));if(j&&j[0]){const o={lat:+(+j[0].lat).toFixed(2),lon:+(+j[0].lon).toFixed(2)};wxG[q]=o;wxSave();return o}}catch(e){return null}}
+ wxG[q]=null;wxSave();return null}
+function wxFor(L){const key=L.lat.toFixed(2)+','+L.lon.toFixed(2),c=wxCs[key];if(c&&Date.now()-c.t<108e5)return c.p;
+ const p=fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=temperature_2m,weather_code,precipitation_probability&timezone=auto&forecast_days=16`).then(r=>r.json()).then(j=>{const d=j.daily,h=j.hourly,m={},H={};d.time.forEach((t,i)=>m[t]={c:d.weather_code[i],hi:Math.round(d.temperature_2m_max[i]),lo:Math.round(d.temperature_2m_min[i]),p:d.precipitation_probability_max[i]});h.time.forEach((t,i)=>H[t]={t:Math.round(h.temperature_2m[i]),c:h.weather_code[i],p:h.precipitation_probability[i]});return{m,h:H}}).catch(()=>{delete wxCs[key];return null});
+ wxCs[key]={p,t:Date.now()};return p}
+async function wxEv(e,f){
+ if(!e||!e.date||e.date<today())return'';
+ const s=e.spot&&data.spots.find(x=>x.id==e.spot);let L=s?await wxGeo(s):null,w='tu zona';if(L)w=s.name;else L=wxLoc();if(!L)return'';
+ const E=await wxFor(L);if(!E)return'';const D=E.m[e.date];
+ if(!D)return e.date>today()?'<div class="wxl"><span class="mu">Aún no hay pronóstico para esa fecha (hasta 15 días).</span></div>':'';
+ const hh=e.time?E.h[e.date+'T'+e.time.slice(0,2)+':00']:null,c=hh?hh.c:D.c,pr=hh?hh.p:D.p,[i,n]=wxK(c);
+ let h=`<div class="wxl">${wxSvg(i,22)}<span><b>${n}</b> · ${hh?`${hh.t}° a las ${esc(e.time)}`:`${D.lo}°–${D.hi}°`}${pr!=null?` · lluvia ${pr}%`:''} <span class="mu">· ${esc(w)}</span></span></div>`;
+ if(pr>=50||(c>=51&&c<70)||(c>=80&&c<83)||c>=95){
+  const indoor=s&&(s.type=='resto'||s.type=='cafe');let alt='';
+  if(!indoor)for(let k=1;k<=7;k++){const d=new Date(e.date+'T12:00');d.setDate(d.getDate()+k);const key=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),X=E.m[key];if(X&&X.p<=30&&X.c<51){alt=`El ${sh(key)} se ve mejor: ${X.hi}°, lluvia ${X.p}%.`;break}}
+  h+=`<div class="wxa" role="status"><span>☔ ${indoor?'Podría llover. Lleva paraguas.':'Se espera lluvia. ¿Lo movemos?'} ${alt}</span>${!indoor&&!f&&e.id?`<button class="chip" data-a="xeed:" data-i="${esc(e.id)}">Cambiar fecha</button>`:''}</div>`}
+ return h}
+function wxForm(){const x=document.querySelector('#cal_wx');if(!x)return;const g=i=>{const e=document.querySelector('#'+i);return e?e.value:''},tk=++wxTk;
+ wxEv({date:g('cal_d'),time:g('cal_h'),spot:g('cal_p')},1).then(h=>{if(tk==wxTk&&document.body.contains(x))x.innerHTML=h})}
+function wxFill(){document.querySelectorAll('[data-wxe]').forEach(el=>{const e=data.events.find(x=>x.id==el.dataset.wxe);if(e)wxEv(e).then(h=>{if(document.body.contains(el))el.innerHTML=h})})}
 function calV(){
+ setTimeout(()=>{wxFill();wxForm()},0);
  if(!cs){const n=new Date();cs={y:n.getFullYear(),m:n.getMonth(),sel:today()}}
  const first=(new Date(cs.y,cs.m,1).getDay()+6)%7,dim=new Date(cs.y,cs.m+1,0).getDate(),td=today(),by={};
  [...data.events,...autoMonth(cs.y,cs.m)].forEach(e=>{(by[e.date]=by[e.date]||[]).push(e)});
  let cells='';for(let i=0;i<first;i++)cells+='<div></div>';
- for(let d=1;d<=dim;d++){const k=cs.y+'-'+pad(cs.m+1)+'-'+pad(d),n=(by[k]||[]).length;cells+=`<button class="dc ${k==td?'td':''} ${k==cs.sel?'sl':''}" data-a="xday:${k}"><span>${d}</span>${rwMark(k,td)}${n?`<span class="dt">${'<i class="pt"></i>'.repeat(Math.min(n,3))}</span>`:''}</button>`}
+ for(let d=1;d<=dim;d++){const k=cs.y+'-'+pad(cs.m+1)+'-'+pad(d),n=(by[k]||[]).length;cells+=`<button class="dc ${k==td?'td':''} ${k==cs.sel?'sl':''}" data-a="xday:${k}"><span>${d}</span>${wxCell(k)}${rwMark(k,td)}${n?`<span class="dt">${'<i class="pt"></i>'.repeat(Math.min(n,3))}</span>`:''}</button>`}
  const evs=(by[cs.sel]||[]).slice().sort(cmpEv);
- const evCard=e=>{const sp=e.spot?data.spots.find(x=>x.id==e.spot):null;return `<div class="card" style="margin:8px 0;${e.date<td?'opacity:.65':''}"><div class="row">${e.time?`<span class="tag">🕒 ${esc(e.time)}</span>`:''}<b style="flex:1">${esc(e.title)}</b>${e.auto?'':`<button class="x" data-a="xeed:" data-i="${e.id}" aria-label="Editar">✎</button><button class="x" data-a="xdev:" data-i="${e.id}" data-o="🗑" aria-label="Borrar">🗑</button>`}</div>${sp?`<div class="row" style="margin-top:8px"><button class="chip" data-a="xopsp:${sp.id}">${esc(spIc(sp)+' '+sp.name)}</button></div>`:''}${e.note?`<div class="mu" style="margin-top:6px">${esc(e.note)}</div>`:''}</div>`};
- const form=ev?`<div class="card"><div class="sec" style="margin:0 0 8px">${ev.id?'Editar plan':'Nuevo plan'}</div><div class="row"><input id="cal_t" placeholder="¿Qué vamos a hacer? (ej: cena en…)" value="${esc(ev.title)}"></div><div class="row" style="margin-top:8px"><input id="cal_d" type="date" value="${esc(ev.date)}"><input id="cal_h" type="time" value="${esc(ev.time)}" style="max-width:130px"></div><div class="row" style="margin-top:8px"><select id="cal_p" style="flex:1"><option value="">📍 Sin lugar</option>${data.spots.map(x=>`<option value="${x.id}" ${ev.spot==x.id?'selected':''}>${esc(spIc(x)+' '+x.name)}</option>`).join('')}</select></div><div class="row" style="margin-top:8px"><input id="cal_n" placeholder="Nota (opcional)" value="${esc(ev.note)}"></div><div class="row" style="margin-top:10px"><button class="pri" data-a="xsaveev:">Guardar</button><button data-a="xcancelev:">Cancelar</button></div></div>`:'';
+ const evCard=e=>{const sp=e.spot?data.spots.find(x=>x.id==e.spot):null;return `<div class="card" style="margin:8px 0;${e.date<td?'opacity:.65':''}"><div class="row">${e.time?`<span class="tag">🕒 ${esc(e.time)}</span>`:''}<b style="flex:1">${esc(e.title)}</b>${e.auto?'':`<button class="x" data-a="xeed:" data-i="${e.id}" aria-label="Editar">✎</button><button class="x" data-a="xdev:" data-i="${e.id}" data-o="🗑" aria-label="Borrar">🗑</button>`}</div>${e.auto||e.date<td?'':`<div data-wxe="${e.id}"></div>`}${sp?`<div class="row" style="margin-top:8px"><button class="chip" data-a="xopsp:${sp.id}">${esc(spIc(sp)+' '+sp.name)}</button></div>`:''}${e.note?`<div class="mu" style="margin-top:6px">${esc(e.note)}</div>`:''}</div>`};
+ const form=ev?`<div class="card"><div class="sec" style="margin:0 0 8px">${ev.id?'Editar plan':'Nuevo plan'}</div><div class="row"><input id="cal_t" placeholder="¿Qué vamos a hacer? (ej: cena en…)" value="${esc(ev.title)}"></div><div class="row" style="margin-top:8px"><input id="cal_d" type="date" value="${esc(ev.date)}"><input id="cal_h" type="time" value="${esc(ev.time)}" style="max-width:130px"></div><div id="cal_wx" aria-live="polite"></div><div class="row" style="margin-top:8px"><select id="cal_p" style="flex:1"><option value="">📍 Sin lugar</option>${data.spots.map(x=>`<option value="${x.id}" ${ev.spot==x.id?'selected':''}>${esc(spIc(x)+' '+x.name)}</option>`).join('')}</select></div><div class="row" style="margin-top:8px"><input id="cal_n" placeholder="Nota (opcional)" value="${esc(ev.note)}"></div><div class="row" style="margin-top:10px"><button class="pri" data-a="xsaveev:">Guardar</button><button data-a="xcancelev:">Cancelar</button></div></div>`:'';
  const nw=new Date(),au=[0,1,2].flatMap(i=>{const d=new Date(nw.getFullYear(),nw.getMonth()+i,1);return autoMonth(d.getFullYear(),d.getMonth())}),up=[...data.events,...au].filter(e=>e.date>=td).sort(cmpEv).slice(0,5);
- return hd('Calendario')+`<div class="card"><div class="row" style="justify-content:space-between"><button data-a="xcm:-1" aria-label="Mes anterior">‹</button><b style="font-size:1.1rem;text-transform:capitalize">${MES[cs.m]} ${cs.y}</b><button data-a="xcm:1" aria-label="Mes siguiente">›</button></div><div class="row" style="justify-content:center;margin:8px 0"><button class="chip" data-a="xct:">Hoy</button></div><div class="cal">${['L','M','X','J','V','S','D'].map(x=>`<div class="dh">${x}</div>`).join('')}${cells}</div></div>`
- +`<div class="sec" style="text-transform:capitalize">${lf(cs.sel)}</div>`+rwCard(cs.sel)+(evs.length?evs.map(evCard).join(''):'<p class="mu" style="margin:6px 0">Nada planeado este día.</p>')+(ev?'':`<button class="pri" data-a="xevn:" style="margin-top:6px">+ Planear algo</button>`)+form
- +(up.length?`<div class="sec">Próximos planes</div>${up.map(e=>`<div class="it" data-a="xday:${e.date}" style="cursor:pointer"><span class="tag">${sh(e.date)}</span><span class="t">${esc(e.title)}</span>${e.time?`<span class="mu">${esc(e.time)}</span>`:''}</div>`).join('')}`:'')}
+ return hd('Calendario')+`<div class="card"><div class="row" style="justify-content:space-between"><button data-a="xcm:-1" aria-label="Mes anterior">‹</button><b style="font-size:1.1rem;text-transform:capitalize">${MES[cs.m]} ${cs.y}</b><button data-a="xcm:1" aria-label="Mes siguiente">›</button></div><div class="row" style="justify-content:center;margin:8px 0"><button class="chip" data-a="xct:">Hoy</button>${wxBtn()}</div><div class="cal">${['L','M','X','J','V','S','D'].map(x=>`<div class="dh">${x}</div>`).join('')}${cells}</div></div>`
+ +`<div class="sec" style="text-transform:capitalize">${lf(cs.sel)}</div>`+wxLine(cs.sel)+rwCard(cs.sel)+(evs.length?evs.map(evCard).join(''):'<p class="mu" style="margin:6px 0">Nada planeado este día.</p>')+(ev?'':`<button class="pri" data-a="xevn:" style="margin-top:6px">+ Planear algo</button>`)+form
+ +(up.length?`<div class="sec">Próximos planes</div>${up.map(e=>`<div class="it" data-a="xday:${e.date}" style="cursor:pointer"><span class="tag">${sh(e.date)}</span><span class="t">${esc(e.title)}</span>${wxMini(e.date)}${e.time?`<span class="mu">${esc(e.time)}</span>`:''}</div>`).join('')}`:'')}
 function rouletteV(){
  if(rl.src=='custom')return customRlV();
  const all=rlAll();
@@ -1089,6 +1148,7 @@ document.addEventListener('click',e=>{
  else if(a=='xrsv'){const x=data.spots.find(y=>y.id==i);if(x){sid=i;sd={...x};rtn='roulette';V='spot';render(1)}}
  else if(a=='xopsp'){const x=data.spots.find(y=>y.id==v);if(x){sid=v;sd={...x};rtn='cal';V='spot';render(1)}}
  else if(a=='xplan'){const id=i||sid;if(!cs){const n=new Date();cs={y:n.getFullYear(),m:n.getMonth(),sel:today()}}ev={date:cs.sel||today(),spot:id||'',title:'',time:'',note:''};V='cal';render(1)}
+ else if(a=='xwx'){ctGeo().then(()=>{wxC=null;render(1)}).catch(ctNoGeo)}
  else if(a=='xcm'){const d=new Date(cs.y,cs.m+(+v),1);cs={y:d.getFullYear(),m:d.getMonth(),sel:cs.sel};render(1)}
  else if(a=='xct'){const n=new Date();cs={y:n.getFullYear(),m:n.getMonth(),sel:today()};render(1)}
  else if(a=='xclaim'){claimRw(v)}
