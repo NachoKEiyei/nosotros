@@ -639,7 +639,6 @@ input::selection, textarea::selection, [contenteditable]::selection{background:H
 .ct-paper textarea{resize:none;overflow:hidden;min-height:380px;background-attachment:local}
 .ct-paper.ct-s-noche textarea,.ct-s-noche .ct-body{background-image:repeating-linear-gradient(transparent 0 37px,rgba(244,230,184,.2) 37px 38px)}
 .ct-sign{font-size:2.3rem;margin-top:22px;line-height:1.1}
-.ct-paper.ct-s-navidad{padding-top:58px}
 .ct-seal svg{width:30px;height:30px;vertical-align:middle;fill:currentColor;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .ct-pick button{display:flex;align-items:center;gap:6px;border-radius:30px;padding:6px 12px}
 .ct-pick button:before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c);border:1px solid rgba(0,0,0,.25)}
@@ -651,7 +650,6 @@ input::selection, textarea::selection, [contenteditable]::selection{background:H
 .ct-paper.ct-s-lavanda{color:#44306b;background:#ece4f6;box-shadow:inset 0 0 55px rgba(125,95,175,.38),0 14px 34px rgba(0,0,0,.45)}
 .ct-paper.ct-s-noche{color:#f4e6b8;background:radial-gradient(#fff6 1px,transparent 1.8px) 0 0/47px 53px,radial-gradient(#fff4 1px,transparent 1.6px) 20px 30px/71px 67px,#17213f;box-shadow:inset 0 0 70px #050a1c,0 14px 34px rgba(0,0,0,.45)}
 .ct-paper.ct-s-navidad{color:#5a1418;padding-top:56px;border:10px solid;border-image:repeating-linear-gradient(45deg,#b4202c 0 10px,#fbf6ec 10px 20px,#2f6b3a 20px 30px,#fbf6ec 30px 40px) 10;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 60'%3E%3Cg fill='%232f6b3a'%3E%3Cpath d='M38 30Q24 8 2 14q10 5 5 13q9 1 9 11q11-6 22-8z'/%3E%3Cpath d='M42 30Q56 8 78 14q-10 5-5 13q-9 1-9 11q-11-6-22-8z'/%3E%3C/g%3E%3Cg fill='%23b4202c'%3E%3Ccircle cx='35' cy='31' r='6'/%3E%3Ccircle cx='46' cy='31' r='6'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E") 50% 6px/90px no-repeat,radial-gradient(rgba(120,160,190,.35) 2px,transparent 3px) 0 0/43px 49px,#fbf6ec;box-shadow:0 14px 34px rgba(0,0,0,.45)}
-.ct-paper.ct-s-noche textarea,.ct-s-noche .ct-body{background-image:repeating-linear-gradient(transparent 0 33px,rgba(244,230,184,.22) 33px 34px)}
 .ct-env.ct-s-rosa .ct-seal{background:#c2476b}
 .ct-env.ct-s-cielo .ct-seal{background:#2f6f9c}
 .ct-env.ct-s-lavanda .ct-seal{background:#6d4ca3}
@@ -667,6 +665,34 @@ input::selection, textarea::selection, [contenteditable]::selection{background:H
 .ct-pin{background:#fbf3dc;color:#5a1418;border:2px solid #7c1220;border-radius:12px;padding:2px 9px;font:700 15px 'Parisienne',cursive}
 @keyframes ct-flota{50%{translate:0 -10px}}
 @media(prefers-reduced-motion:reduce){.ct-3d .ct-vuela{animation:none}.ct-env,.ct-flap,.ct-seal{animation:none}}
+/* mini sobre del buzón, ritual de apertura, P.D. y foco visible */
+.ct-me{flex:none;position:relative;width:50px;height:36px;margin:0;border-radius:4px;background:var(--p,#f1e2bd);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.2)}
+.ct-me:before{content:"";position:absolute;left:0;top:0;width:100%;height:62%;background:rgba(0,0,0,.1);clip-path:polygon(0 0,100% 0,50% 100%)}
+.ct-me:after{content:"";position:absolute;left:50%;top:62%;width:12px;height:12px;margin:-7px 0 0 -6px;border-radius:50%;background:var(--s,#7c1220);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.ct-me u{position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--ac);border:2px solid var(--sf);box-sizing:border-box}
+.ct-me-o{opacity:.7}.ct-me-o:after{display:none}
+.ct-me.ct-s-rosa{--p:#fbe3e8;--s:#c2476b}.ct-me.ct-s-cielo{--p:#e3f0f7;--s:#2f6f9c}.ct-me.ct-s-lavanda{--p:#ece4f6;--s:#6d4ca3}
+.ct-me.ct-s-noche{--p:#17213f;--s:#ffdf7e}.ct-me.ct-s-noche:before{background:rgba(255,255,255,.12)}
+.ct-me.ct-s-navidad{--p:#fbf6ec;--s:#2f6b3a;box-shadow:inset 0 0 0 2px #b4202c,0 2px 6px rgba(0,0,0,.2)}
+.ct-env.ct-open .ct-seal{animation:ct-crack .5s ease-in forwards}
+.ct-env.ct-open .ct-flap{animation:ct-flapo .8s .45s ease-in-out forwards}
+.ct-env.ct-open~.ct-btns{opacity:0;pointer-events:none;transition:opacity .25s}
+@keyframes ct-crack{25%{transform:scale(1.18) rotate(-8deg)}to{transform:translateY(26px) scale(.55) rotate(24deg);opacity:0}}
+@keyframes ct-flapo{to{transform:rotateX(180deg)}}
+.ct-rise{animation:ct-rise .9s cubic-bezier(.2,.8,.3,1) both}
+@keyframes ct-rise{from{transform:translateY(140px) scale(.92);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ct-env.ct-open .ct-seal,.ct-env.ct-open .ct-flap,.ct-rise{animation:none}}
+.ct-paper input:focus-visible,.ct-paper textarea:focus-visible{outline:2px dashed currentColor;outline-offset:4px}
+.ct-ov:focus{outline:0}
+.ct-paper textarea.ct-psb{min-height:72px;font-size:1.3rem;line-height:32px;background-image:repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,currentColor 18%,transparent) 31px 32px)}
+.ct-psw{margin-top:20px}.ct-psw .chip,.ct-addps{margin-top:8px}
+.ct-ps{margin-top:22px;font:400 1.35rem/32px 'Parisienne',cursive;white-space:pre-wrap;overflow-wrap:anywhere}
+.ct-ps b{font:2rem 'Pinyon Script',cursive;margin-right:6px}
+.ct-sch{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}
+.ct-sch button.on{outline:3px solid #e8b45a;font-weight:700}
+#ct_sch{margin:8px 0}#ct_sch label{display:block;font-size:.85rem;margin-bottom:4px}
+#ct_sch input{font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid #e8b45a;background:#fff;color:#3b2414;max-width:100%}
+#ct_eta{margin-top:10px;font-weight:600}
 </style></head><body>
 <div id="app"></div><div id="fr"></div><div id="md"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -2122,7 +2148,7 @@ function startDB(){if(started)return;started=1;['cats','items','projects','soon'
 /* ===== Cartas con paloma mensajera ===== */
 const CT_VEL=65,      // km/h promedio de una paloma sin viento ni lluvia
       CT_MIN=5;       // minutos mínimos de vuelo, aunque estén juntos
-let ctD={title:'',body:''},ctOv=null,ctT=0,ctMapObj=null,ctSeen={};
+let ctD={title:'',body:''},ctOv=null,ctT=0,ctMapObj=null,ctSeen={},ctPrev=null,ctWv={};
 try{ctD=JSON.parse(localStorage.getItem('nos-carta'))||ctD}catch(e){}
 const ctKm=(a,b)=>{const r=Math.PI/180,h=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(h)))};
 /* clima de la ruta (punto medio), hora a hora */
@@ -2145,12 +2171,15 @@ function ctPlanFly(a,b,km,wx,start){
  }
  plan.push({t,p:1,s:'Llegó'});return plan;
 }
+const ctWait=l=>Date.now()<(l.plan?l.plan[0].t:l.sent);
+const ctLoc=t=>new Date(t-new Date(t).getTimezoneOffset()*6e4).toISOString().slice(0,16);
+const ctAt=v=>{const t=new Date(v).getTime();return t>Date.now()+6e4&&t<=Date.now()+14*864e5?t:0};
 const ctSeg=l=>{const P=l.plan;let i=0;while(i<P.length-2&&Date.now()>=P[i+1].t)i++;return i};
 const ctTxt=ms=>{let s=Math.max(0,Math.ceil(ms/1000));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return (d?d+' d ':'')+(h?h+' h ':'')+(m?m+' min ':'')+(d?'':s%60+' s')};
 const ctFecha=t=>new Date(t).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});
 const ctHora=t=>new Date(t).toLocaleString('es-CL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const ctProg=l=>{const n=Date.now();if(n>=l.arrive)return 1;if(!l.plan)return Math.max(0,(n-l.sent)/(l.arrive-l.sent));const i=ctSeg(l),A=l.plan[i],B=l.plan[i+1];return A.p+(B.p-A.p)*Math.min(1,Math.max(0,(n-A.t)/(B.t-A.t)))};
-const ctMine=()=>(data.letters||[]).filter(l=>l.from==me||l.to==me).sort((a,b)=>b.sent-a.sent);
+const ctMine=()=>(data.letters||[]).filter(l=>(l.from==me||l.to==me)&&!(l.to==me&&l.from!=me&&ctWait(l))).sort((a,b)=>b.sent-a.sent);
 const ctNew=()=>me?ctMine().filter(l=>l.to==me&&!l.read&&ctProg(l)>=1).length:0;
 const CT_P={mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>',
  open:'<path d="M3 10v9a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-9l-9-6z"/><path d="m3 10 9 6 9-6"/>',
@@ -2167,36 +2196,38 @@ function cartasV(){
  if(!me)return top+meSel();
  const loc=prof(me).loc,ol=prof(oth()).loc;
  const row=l=>{const p=ctProg(l),mio=l.from==me,ok=p>=1;
-  return `<button class="card ct-box" data-c="open" data-i="${esc(l.id)}">${ctIc(ok?(mio||l.read?'open':'mail'):'bird')}<span><strong>${ok||mio?esc(l.title||'Sin título'):'Una carta viene en camino'}</strong><div class="mu">${mio?'Para '+esc(pname(l.to)):'De '+esc(pname(l.from))}, ${ctFecha(l.sent)}</div><div class="mu" ${ok?'':`data-eta="${l.arrive}" data-id="${esc(l.id)}"`}>${ok?(mio?(l.read?'Ya la abrió':'Entregada, aún sin abrir'):(l.read?'Leída':'¡Llegó! Tócala para abrirla')):'Llega en '+ctTxt(l.arrive-Date.now())}</div></span></button>`};
+  return `<button class="card ct-box" data-c="open" data-i="${esc(l.id)}">${ok?`<i class="ct-me ct-s-${ctSt(l.style)}${mio||l.read?' ct-me-o':''}" aria-hidden="true">${!mio&&!l.read?'<u></u>':''}</i>`:ctIc('bird')}<span><strong>${ok||mio?esc(l.title||'Sin título'):'Una carta viene en camino'}</strong><div class="mu">${mio?'Para '+esc(pname(l.to)):'De '+esc(pname(l.from))}, ${ctFecha(l.sent)}</div><div class="mu" ${ok?'':ctWait(l)?`data-go="${l.sent}"`:`data-eta="${l.arrive}" data-id="${esc(l.id)}"`}>${ok?(mio?(l.read?'Ya la abrió':'Entregada, aún sin abrir'):(l.read?'Leída':'¡Llegó! Tócala para abrirla')):ctWait(l)?'Programada: sale el '+ctHora(l.sent)+' y llega el '+ctHora(l.arrive):'Llega en '+ctTxt(l.arrive-Date.now())+', el '+ctHora(l.arrive)}</div></span></button>`};
  const L=ctMine();
  return top+`<div class="card" style="text-align:center"><div class="ct-mini"><i class="ct-c"></i></div><button class="pri" data-c="write">${ctS('pen')}Escribir una carta a ${esc(pname(oth()))}</button><p class="mu">${loc?'Tu ubicación se guardó el '+ctHora(loc.t):'Falta guardar tu ubicación para que la paloma sepa dónde encontrarte.'}<br>${ol?esc(pname(oth()))+' la actualizó el '+ctHora(ol.t):esc(pname(oth()))+' todavía no guarda su ubicación.'}</p><button class="chip" data-c="loc">${ctS('pin')}Actualizar mi ubicación</button></div>`+(L.length?L.map(row).join(''):'<p class="mu" style="margin-top:12px">El buzón está vacío. La primera carta puede ser tuya.</p>');
 }
 function ctGeo(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{const loc={lat:+p.coords.latitude.toFixed(2),lon:+p.coords.longitude.toFixed(2),t:Date.now()};
  if(D)D.doc('profiles/'+me).set({loc},{merge:true}).catch(er);locP(me,{loc});ok(loc)},no,{timeout:15000,maximumAge:60000})})}
 const ctNoGeo=()=>toast('No pude leer tu ubicación. Permítela en el navegador y vuelve a intentar');
-function ctClose(){if(ctMapObj){ctMapObj.remove();ctMapObj=null}clearInterval(ctT);ctT=0;if(ctOv){ctOv.remove();ctOv=null}}
-function ctShow(h){ctClose();ctOv=document.createElement('div');ctOv.className='ct-ov';ctOv.innerHTML='<div class="ct-in">'+h+'</div>';document.body.appendChild(ctOv)}
+function ctClose(k){if(ctMapObj){ctMapObj.remove();ctMapObj=null}clearInterval(ctT);ctT=0;if(ctOv){ctOv.remove();ctOv=null}if(!k&&ctPrev){try{ctPrev.focus()}catch(e){}ctPrev=null}}
+function ctShow(h){const pv=ctOv?ctPrev:document.activeElement;ctClose(1);ctPrev=pv;ctOv=document.createElement('div');ctOv.className='ct-ov';ctOv.setAttribute('role','dialog');ctOv.setAttribute('aria-modal','true');ctOv.setAttribute('aria-label','Carta');ctOv.tabIndex=-1;ctOv.innerHTML='<div class="ct-in">'+h+'</div>';document.body.appendChild(ctOv);ctOv.focus({preventScroll:true})}
 const ctX='<button data-c="close">Cerrar</button>';
 const CT_ST={perg:'Pergamino',rosa:'Rosa',cielo:'Celeste',lavanda:'Lavanda',noche:'Noche estrellada',navidad:'Navidad'};
 const ctSt=k=>CT_ST[k]?k:'perg';
 function ctStyle(k){ctD.style=ctSt(k);try{localStorage.setItem('nos-carta',JSON.stringify(ctD))}catch(e){}
- ctOv.querySelector('.ct-paper').className='ct-paper ct-s-'+ctD.style;ctOv.querySelectorAll('.ct-pick button').forEach(b=>b.classList.toggle('on',b.dataset.i==ctD.style))}
-function ctWrite(){ctShow(`<div class="ct-pick">${Object.entries(CT_ST).map(([k,n])=>`<button class="${ctSt(ctD.style)==k?'on':''}" style="--c:${{perg:'#f1e2bd',rosa:'#f6c1cd',cielo:'#bfe0ef',lavanda:'#cdbbe8',noche:'#17213f',navidad:'#b4202c'}[k]}" data-c="style" data-i="${k}">${n}</button>`).join('')}</div><div class="ct-paper ct-s-${ctSt(ctD.style)}"><div class="ct-date">${ctFecha(Date.now())}</div><input id="ct_t" maxlength="60" placeholder="Título de tu carta" value="${esc(ctD.title)}">${CT_RULO}<textarea id="ct_b" maxlength="4000" placeholder="Mi amor, hoy quería contarte…">${esc(ctD.body)}</textarea><div class="ct-sign">Con amor, ${esc(pname(me))}</div></div><div class="ct-btns">${ctX}<button class="pri" data-c="seal">Sellar la carta</button></div>`);ctGrow()}
-const ctGrow=()=>{const t=ctOv&&ctOv.querySelector('#ct_b');if(!t)return;const y=ctOv.scrollTop;t.style.height='auto';t.style.height=t.scrollHeight+'px';ctOv.scrollTop=y};
-document.addEventListener('input',e=>{if(e.target.id!='ct_t'&&e.target.id!='ct_b')return;ctGrow();ctD[e.target.id=='ct_t'?'title':'body']=e.target.value;try{localStorage.setItem('nos-carta',JSON.stringify(ctD))}catch(x){}});
+ ctOv.querySelector('.ct-paper').className='ct-paper ct-s-'+ctD.style;ctOv.querySelectorAll('.ct-pick button').forEach(b=>{const on=b.dataset.i==ctD.style;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function ctWrite(){ctShow(`<div class="ct-pick">${Object.entries(CT_ST).map(([k,n])=>`<button class="${ctSt(ctD.style)==k?'on':''}" aria-pressed="${ctSt(ctD.style)==k}" style="--c:${{perg:'#f1e2bd',rosa:'#f6c1cd',cielo:'#bfe0ef',lavanda:'#cdbbe8',noche:'#17213f',navidad:'#b4202c'}[k]}" data-c="style" data-i="${k}">${n}</button>`).join('')}</div><div class="ct-paper ct-s-${ctSt(ctD.style)}"><div class="ct-date">${ctFecha(Date.now())}</div><input id="ct_t" aria-label="Título de la carta" maxlength="60" placeholder="Título de tu carta" value="${esc(ctD.title)}">${CT_RULO}<textarea id="ct_b" aria-label="Escribe tu carta" maxlength="4000" placeholder="Mi amor, hoy quería contarte…">${esc(ctD.body)}</textarea><div class="ct-sign">Con amor, ${esc(pname(me))}</div>${ctD.ps==null?'<button type="button" class="chip ct-addps" data-c="ps">+ Agregar P.D.</button>':'<div class="ct-psw"><textarea id="ct_p" class="ct-psb" aria-label="P.D." maxlength="600" rows="2" placeholder="P.D. …">'+esc(ctD.ps)+'</textarea><button type="button" class="chip" data-c="nops">Quitar P.D.</button></div>'}</div><div class="ct-btns">${ctX}<button class="pri" data-c="seal">Sellar la carta</button></div>`);ctGrow()}
+const ctGrow=()=>{if(!ctOv)return;const y=ctOv.scrollTop;ctOv.querySelectorAll('#ct_b,#ct_p').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'});ctOv.scrollTop=y};
+document.addEventListener('input',e=>{const K={ct_t:'title',ct_b:'body',ct_p:'ps'}[e.target.id];if(!K)return;ctGrow();ctD[K]=e.target.value;try{localStorage.setItem('nos-carta',JSON.stringify(ctD))}catch(x){}});
 const ctEnv=(txt,btns,st)=>ctShow(`<div class="ct-env ct-s-${ctSt(st)}"><div class="ct-flap"></div><div class="ct-seal"><svg viewBox="0 0 24 24">${CT_SELLO[st]||CT_SELLO.x}</svg></div></div><p>${txt}</p><div class="ct-btns">${btns}</div>`);
 let ctPlan=null;
+function ctEta(){const e=ctOv&&ctOv.querySelector('#ct_eta');if(!e||!ctPlan)return;const{from,to,km,wx,at,later}=ctPlan;if(later&&!at){e.textContent='Elige una fecha y hora que aún no pasen (hasta 14 días).';return}const go=later?at:Date.now(),pl=ctPlanFly(from,to,km,wx,go),fin=pl[pl.length-1].t;e.textContent=later?`Saldrá el ${ctHora(go)} y llegará el ${ctHora(fin)}.`:`Saldrá ahora y llegará el ${ctHora(fin)}, en ${ctTxt(fin-Date.now())}.`}
+document.addEventListener('input',e=>{if(e.target.id!='ct_dt'||!ctPlan)return;ctPlan.at=ctAt(e.target.value);ctEta()});
 async function ctSeal(){
  if(!ctD.body.trim())return toast('La carta está en blanco. Escribe algo primero');
  const to=prof(oth()).loc;if(!to)return toast(pname(oth())+' debe entrar a Cartas y guardar su ubicación primero');
  let from;try{from=await ctGeo()}catch(e){return ctNoGeo()}
  const km=ctKm(from,to),wx=await ctWx(from,to),pl=ctPlanFly(from,to,km,wx,Date.now()),fin=pl[pl.length-1].t;ctPlan={from,to,km,wx};
- ctEnv(`Los separan ${Math.round(km)} km. La paloma debería llegar el ${ctHora(fin)}, en ${ctTxt(fin-Date.now())}.${wx?'':' No pude consultar el clima.'}`,'<button data-c="write">Seguir escribiendo</button><button class="pri" data-c="send">'+ctS('bird')+'Soltar la paloma</button>',ctD.style);
+ ctEnv(`Los separan ${Math.round(km)} km.${wx?'':' No pude consultar el clima.'}<div class="ct-sch"><button type="button" class="on" aria-pressed="true" data-c="when" data-i="now">Enviar ahora</button><button type="button" aria-pressed="false" data-c="when" data-i="later">Programar</button></div><div id="ct_sch" hidden><label for="ct_dt">Fecha y hora de salida</label><input type="datetime-local" id="ct_dt" min="${ctLoc(Date.now()+3e5)}" max="${ctLoc(Date.now()+13*864e5)}"></div><div id="ct_eta" aria-live="polite"></div>`,'<button data-c="write">Seguir escribiendo</button><button class="pri" id="ct_go" data-c="send">'+ctS('bird')+'Soltar la paloma</button>',ctD.style);ctEta();
 }
-function ctSend(){if(!ctPlan)return;const now=Date.now(),{from,to,km,wx}=ctPlan,plan=ctPlanFly(from,to,km,wx,now);ctPlan=null;
- const l={style:ctSt(ctD.style),from:me,to:oth(),title:ctD.title.trim(),body:ctD.body.trim(),sent:now,arrive:plan[plan.length-1].t,plan,a:{lat:from.lat,lon:from.lon},b:{lat:to.lat,lon:to.lon},read:false};
+function ctSend(){if(!ctPlan)return;if(ctPlan.later&&!ctPlan.at)return toast('Elige una fecha y hora que aún no pasen');const now=Date.now(),{from,to,km,wx}=ctPlan,at=ctPlan.later?Math.max(ctPlan.at,now):now,plan=ctPlanFly(from,to,km,wx,at),sch=at>now+6e4;ctPlan=null;
+ const l={style:ctSt(ctD.style),from:me,to:oth(),title:ctD.title.trim(),body:ctD.body.trim(),ps:(ctD.ps||'').trim(),sent:at,arrive:plan[plan.length-1].t,plan,a:{lat:from.lat,lon:from.lon},b:{lat:to.lat,lon:to.lon},read:false};
  put('letters',l);ctD={title:'',body:''};try{localStorage.removeItem('nos-carta')}catch(e){}
- ctTrack(l);toast('La paloma salió volando');
+ if(sch){ctEnv(`Carta programada. La paloma saldrá el ${ctHora(at)} y llegará el ${ctHora(l.arrive)}.`,ctX,l.style);toast('Carta programada')}else{ctTrack(l);toast('La paloma salió volando')}
 }
 let ctLf=null;
 const ctLeaflet=()=>window.L?Promise.resolve():ctLf||(ctLf=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=ok;s.onerror=()=>{ctLf=null;no()};document.head.appendChild(s)}));
@@ -2238,15 +2269,15 @@ function ct3d(box,l){
   if(sigue)m.easeTo({center:at(p),duration:1000,easing:t=>t})};
 }
 function ctTrack(l){
- ctShow(`<h2>${ctS('bird')}${l.from==me?'Tu paloma va en camino':'Una paloma viene hacia ti'}</h2><div id="ctMap"></div><div class="ct-bar"><i id="ctBar"></i></div><p id="ctInfo"></p><div class="ct-btns">${ctFlat?'':'<button data-v>'+ctS('world')+'Ver el mundo / seguirla</button>'}<button data-c="dim" data-i="${esc(l.id)}">${ctFlat?'Ver en 3D':'Ver mapa plano'}</button>${ctX}</div>`);
+ ctShow(`<h2>${ctS('bird')}${l.from==me?(ctWait(l)?'Tu paloma espera la hora de salida':'Tu paloma va en camino'):'Una paloma viene hacia ti'}</h2><div id="ctMap"></div><div class="ct-bar"><i id="ctBar"></i></div><p id="ctInfo"></p><div class="ct-btns">${ctFlat?'':'<button data-v>'+ctS('world')+'Ver el mundo / seguirla</button>'}${l.from==me&&ctWait(l)?`<button data-c="del" data-i="${esc(l.id)}" data-o="Cancelar envío">Cancelar envío</button>`:''}<button data-c="dim" data-i="${esc(l.id)}">${ctFlat?'Ver en 3D':'Ver mapa plano'}</button>${ctX}</div>`);
  ctOv.track=l;
  const box=ctOv,A=[l.a.lat,l.a.lon],B=[l.b.lat,l.b.lon],total=ctKm(l.a,l.b);
  const at=p=>[A[0]+(B[0]-A[0])*p,A[1]+(B[1]-A[1])*p];
  let bird=null,flown=null,g=null;
  const tick=()=>{const p=ctProg(l);box.querySelector('#ctBar').style.width=p*100+'%';
-  box.querySelector('#ctInfo').innerHTML=p<1?`Lleva ${(total*p).toFixed(1)} km y le faltan ${(total*(1-p)).toFixed(1)} km (${Math.floor(p*100)}%).<br>${l.plan?l.plan[ctSeg(l)].s+'.<br>':''}Llega en ${ctTxt(l.arrive-Date.now())}, el ${ctHora(l.arrive)}.`:'¡La paloma llegó con la carta!';
-  if(g)g(p,p>=1||(!!l.plan&&l.plan[ctSeg(l)].s[0]=='D'));
-  if(bird){bird.getElement().firstChild.classList.toggle('ct-rest',p>=1||(!!l.plan&&l.plan[ctSeg(l)].s[0]=='D'));bird.setLatLng(at(p));flown.setLatLngs([A,at(p)])}
+  box.querySelector('#ctInfo').innerHTML=ctWait(l)?`Esperando la hora de salida: ${ctHora(l.sent)}.<br>Llegará el ${ctHora(l.arrive)}.`:p<1?`Lleva ${(total*p).toFixed(1)} km y le faltan ${(total*(1-p)).toFixed(1)} km (${Math.floor(p*100)}%).<br>${l.plan?l.plan[ctSeg(l)].s+'.<br>':''}Llega en ${ctTxt(l.arrive-Date.now())}, el ${ctHora(l.arrive)}.`:'¡La paloma llegó con la carta!';
+  if(g)g(p,p>=1||ctWait(l)||(!!l.plan&&l.plan[ctSeg(l)].s[0]=='D'));
+  if(bird){bird.getElement().firstChild.classList.toggle('ct-rest',p>=1||ctWait(l)||(!!l.plan&&l.plan[ctSeg(l)].s[0]=='D'));bird.setLatLng(at(p));flown.setLatLngs([A,at(p)])}
   if(p>=1&&l.to==me){const x=(data.letters||[]).find(y=>y.id==l.id);if(x)ctEnv('Te llegó una carta de '+esc(pname(x.from)),ctX+`<button class="pri" data-c="break" data-i="${esc(x.id)}">Romper el sello</button>`,x.style)}};
  tick();ctT=setInterval(tick,1000);
  const plano=()=>ctLeaflet().then(()=>{if(ctOv!==box)return;
@@ -2266,9 +2297,9 @@ function ctTrack(l){
  ctLibre().then(()=>{if(ctOv===box)g=ct3d(box,l)}).catch(()=>{if(ctOv!==box)return;
   if(ctMapObj){ctMapObj.remove();ctMapObj=null}box.querySelector('#ctMap').className='';box.querySelectorAll('[data-v],[data-c="dim"]').forEach(b=>b.remove());plano()});
 }
-function ctRead(l){
+function ctRead(l,rise){
  if(l.to==me&&!l.read){upd('letters',l.id,{read:true});l.read=true}
- ctShow(`<div class="ct-paper ct-s-${ctSt(l.style)}"><div class="ct-date">${ctFecha(l.sent)}</div><div class="ct-title">${esc(l.title)}</div>${CT_RULO}<div class="ct-body">${esc(l.body)}</div><div class="ct-sign">Con amor, ${esc(pname(l.from))}</div></div><div class="ct-btns">${ctX}<button data-c="del" data-i="${esc(l.id)}" data-o="Borrar">Borrar</button></div>`);
+ ctShow(`<div class="ct-paper ct-s-${ctSt(l.style)}${rise?' ct-rise':''}"><div class="ct-date">${ctFecha(l.sent)}</div><div class="ct-title">${esc(l.title)}</div>${CT_RULO}<div class="ct-body">${esc(l.body)}</div><div class="ct-sign">Con amor, ${esc(pname(l.from))}</div>${l.ps?`<div class="ct-ps"><b>P.D.</b> ${esc(l.ps)}</div>`:''}</div><div class="ct-btns">${ctX}<button data-c="del" data-i="${esc(l.id)}" data-o="Borrar">Borrar</button></div>`);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b){if(e.target.closest('[data-a]'))ctClose();return}
  const c=b.dataset.c,l=(data.letters||[]).find(x=>x.id==b.dataset.i);
@@ -2280,12 +2311,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b
  else if(c=='send')ctSend();
  else if(c=='loc')ctGeo().then(()=>{toast('Ubicación guardada');render(1)}).catch(ctNoGeo);
  else if(c=='open'&&l){if(ctProg(l)<1)ctTrack(l);else if(l.to==me&&!l.read){ctEnv('Te llegó una carta de '+esc(pname(l.from)),ctX+`<button class="pri" data-c="break" data-i="${esc(l.id)}">Romper el sello</button>`,l.style)}else ctRead(l)}
- else if(c=='break'&&l)ctRead(l);
+ else if(c=='break'&&l){const e=ctOv&&ctOv.querySelector('.ct-env');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return ctRead(l,1);b.disabled=true;e.classList.add('ct-open');const o=ctOv;setTimeout(()=>{if(ctOv===o)ctRead(l,1)},1500)}
+  else if(c=='when'&&ctPlan){const later=b.dataset.i=='later',i=ctOv.querySelector('#ct_dt');ctOv.querySelectorAll('[data-c="when"]').forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)});ctOv.querySelector('#ct_sch').hidden=!later;ctPlan.later=later;
+   if(later){if(!i.value){const d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,0);i.value=ctLoc(d.getTime())}ctPlan.at=ctAt(i.value)}
+   ctOv.querySelector('#ct_go').innerHTML=ctS('bird')+(later?'Programar envío':'Soltar la paloma');ctEta()}
+  else if(c=='ps'){ctD.ps=ctD.ps??'';ctWrite();const t=ctOv.querySelector('#ct_p');if(t){t.focus();t.scrollIntoView({block:'center'})}}
+  else if(c=='nops'){const y=ctOv.scrollTop;delete ctD.ps;try{localStorage.setItem('nos-carta',JSON.stringify(ctD))}catch(x){}ctWrite();ctOv.scrollTop=y}
  else if(c=='del'&&l)sure(b,()=>{del('letters',l.id);ctClose();render(1)});
 });
 addEventListener('hashchange',()=>{if(V!='cartas')ctClose()});
+document.addEventListener('keydown',e=>{if(!ctOv)return;if(e.key=='Escape'){ctClose();render(1);return}if(e.key!='Tab')return;const f=[...ctOv.querySelectorAll('button:not([disabled]),input,textarea')].filter(x=>x.offsetParent);if(!f.length){e.preventDefault();return}const a=f[0],z=f[f.length-1],on=document.activeElement;if(e.shiftKey&&(on===a||on===ctOv)){e.preventDefault();z.focus()}else if(!e.shiftKey&&on===z){e.preventDefault();a.focus()}});
 /* cuenta regresiva del buzón y aviso de llegada */
-setInterval(()=>{let done=0;document.querySelectorAll('#app [data-eta]').forEach(n=>{const left=n.dataset.eta-Date.now();if(left>0)n.textContent='Llega en '+ctTxt(left);else done=1});
+setInterval(()=>{let done=0;document.querySelectorAll('#app [data-eta]').forEach(n=>{const left=n.dataset.eta-Date.now();if(left>0)n.textContent='Llega en '+ctTxt(left)+', el '+ctHora(+n.dataset.eta);else done=1});
+ document.querySelectorAll('#app [data-go]').forEach(n=>{if(+n.dataset.go<=Date.now())done=1});
+ if(me)(data.letters||[]).forEach(l=>{if(l.to!=me||l.from==me)return;const w=ctWait(l);if(ctWv[l.id]&&!w)done=1;ctWv[l.id]=w});
  if(me)ctMine().forEach(l=>{if(l.to!=me||l.read)return;const ok=ctProg(l)>=1;if(ok&&ctSeen[l.id]===false){toast('¡Llegó una carta para ti!');done=1}ctSeen[l.id]=ok});
  if(done&&!ctOv)render(1)},1000);
 
