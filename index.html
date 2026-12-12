@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,600&display=swap">
 <meta name="theme-color" content="#fff5f7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
 <title>Nuestro rincón</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parisienne&family=Pinyon+Script&display=swap">
 <style>:root{--bg:#fff5f7;--fg:#4a3340;--mu:#8d7280;--bd:#f3d3dc;--sf:#fff;--ac:#e58aa5;--ac2:#b9a3e3;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -591,7 +591,9 @@ input::selection, textarea::selection, [contenteditable]::selection{background:H
 .chip svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px}
 .pri svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:7px}/* ---- cartas y paloma mensajera ---- */
 .ct-box{display:block;width:100%;text-align:left;padding:18px;margin:12px 0;border-radius:16px}
-.ct-box b{font:700 1.7rem 'Dancing Script',cursive;display:block}
+.ct-box b,.ct-box strong{display:block;font-size:1.05rem}
+.ct-box{display:flex;gap:14px;align-items:center}.ct-box .ic{flex:none;margin:0}.ct-box>span{flex:1;min-width:0}
+.ct-s{display:inline-block;width:19px;height:19px;vertical-align:-4px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ct-ov{position:fixed;inset:0;z-index:9999;background:rgba(40,25,20,.82);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(30px + env(safe-area-inset-bottom,0px))}
 .ct-in{max-width:520px;margin:0 auto;color:#fff;text-align:center}
 .ct-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
@@ -599,7 +601,7 @@ input::selection, textarea::selection, [contenteditable]::selection{background:H
 .ct-date{text-align:right;font:1.35rem 'Pinyon Script',cursive}
 .ct-paper input,.ct-paper textarea,.ct-title,.ct-body{display:block;width:100%;box-sizing:border-box;background:transparent;border:0;border-radius:0;padding:0;color:#3b2414}
 .ct-paper input,.ct-title{font:2.3rem/1.4 'Pinyon Script',cursive;text-align:center;margin:8px 0 12px}
-.ct-paper textarea,.ct-body{font:600 1.35rem/34px 'Dancing Script',cursive;background:repeating-linear-gradient(transparent 0 33px,rgba(110,70,30,.22) 33px 34px);min-height:340px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+.ct-paper textarea,.ct-body{font:600 1.35rem/34px 'Parisienne',cursive;background:repeating-linear-gradient(transparent 0 33px,rgba(110,70,30,.22) 33px 34px);min-height:340px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
 .ct-paper ::placeholder{color:rgba(59,36,20,.45)}
 .ct-sign{text-align:right;font:2rem 'Pinyon Script',cursive;margin-top:12px}
 .ct-env{position:relative;width:min(320px,88vw);height:210px;margin:40px auto 20px;background:#fdfcf9;box-shadow:0 14px 34px rgba(0,0,0,.5);perspective:700px;animation:ct-in .7s ease-out}
@@ -627,6 +629,20 @@ input::selection, textarea::selection, [contenteditable]::selection{background:H
 #ctMap{border:8px solid #f1e2bd;border-radius:22px 16px 24px 14px;box-shadow:0 10px 28px rgba(0,0,0,.4)}
 /* lavado de acuarela y grano de papel, solo sobre el mapa (no sobre la paloma) */
 #ctMap .leaflet-tile-pane::after{content:"";position:absolute;left:-3000px;top:-3000px;width:7000px;height:7000px;z-index:300;pointer-events:none;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(circle at 25% 30%,rgba(244,166,184,.34),transparent 60%) 0 0/430px 390px,radial-gradient(circle at 70% 65%,rgba(140,190,226,.32),transparent 60%) 0 0/520px 470px,radial-gradient(circle at 55% 25%,rgba(172,208,150,.3),transparent 55%) 0 0/350px 410px}
+/* escritura antigua: doble marco, florituras y tinta */
+.ct-paper{padding:30px 30px 38px}
+.ct-paper:before{content:"";position:absolute;inset:10px;border:1px solid currentColor;outline:1px solid currentColor;outline-offset:3px;opacity:.28;pointer-events:none}
+.ct-date{font-size:1.5rem}
+.ct-paper input,.ct-title{font-size:2.6rem;margin:10px 0 0;outline:0;text-shadow:0 0 1px currentColor}
+.ct-rulo{display:block;width:170px;height:22px;margin:0 auto 14px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;opacity:.7}
+.ct-paper textarea,.ct-body{font:400 1.45rem/38px 'Parisienne',cursive;letter-spacing:.3px;outline:0;background-image:repeating-linear-gradient(transparent 0 37px,rgba(110,70,30,.16) 37px 38px);text-shadow:0 0 .6px currentColor}
+.ct-paper textarea{resize:none;overflow:hidden;min-height:380px;background-attachment:local}
+.ct-paper.ct-s-noche textarea,.ct-s-noche .ct-body{background-image:repeating-linear-gradient(transparent 0 37px,rgba(244,230,184,.2) 37px 38px)}
+.ct-sign{font-size:2.3rem;margin-top:22px;line-height:1.1}
+.ct-paper.ct-s-navidad{padding-top:58px}
+.ct-seal svg{width:30px;height:30px;vertical-align:middle;fill:currentColor;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.ct-pick button{display:flex;align-items:center;gap:6px;border-radius:30px;padding:6px 12px}
+.ct-pick button:before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c);border:1px solid rgba(0,0,0,.25)}
 /* estilos de carta */
 .ct-paper input,.ct-paper textarea,.ct-title,.ct-body{color:inherit}
 .ct-paper ::placeholder{color:currentColor;opacity:.45}
@@ -644,7 +660,13 @@ input::selection, textarea::selection, [contenteditable]::selection{background:H
 .ct-env.ct-s-navidad .ct-seal{background:#2f6b3a;color:#fff}
 .ct-pick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
 .ct-pick button.on{outline:3px solid #e8b45a;font-weight:700}
-@media(prefers-reduced-motion:reduce){.ct-env,.ct-flap,.ct-seal{animation:none}}
+#ctMap.ct-3d{height:62vh;background:radial-gradient(#fff8 1px,transparent 1.8px) 0 0/43px 47px,radial-gradient(#fff5 1px,transparent 1.6px) 21px 29px/67px 61px,#141c38}
+.ct-3d .ct-vuela{animation:ct-flota 2.4s ease-in-out infinite;margin-bottom:34px}
+.ct-3d .ct-vuela.ct-rest{animation:none;margin-bottom:0}
+.ct-sombra{position:absolute;left:28px;bottom:-4px;width:40px;height:10px;border-radius:50%;background:rgba(30,20,10,.35);filter:blur(3px)}
+.ct-pin{background:#fbf3dc;color:#5a1418;border:2px solid #7c1220;border-radius:12px;padding:2px 9px;font:700 15px 'Parisienne',cursive}
+@keyframes ct-flota{50%{translate:0 -10px}}
+@media(prefers-reduced-motion:reduce){.ct-3d .ct-vuela{animation:none}.ct-env,.ct-flap,.ct-seal{animation:none}}
 </style></head><body>
 <div id="app"></div><div id="fr"></div><div id="md"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -2130,24 +2152,24 @@ const ctHora=t=>new Date(t).toLocaleString('es-CL',{day:'numeric',month:'short',
 const ctProg=l=>{const n=Date.now();if(n>=l.arrive)return 1;if(!l.plan)return Math.max(0,(n-l.sent)/(l.arrive-l.sent));const i=ctSeg(l),A=l.plan[i],B=l.plan[i+1];return A.p+(B.p-A.p)*Math.min(1,Math.max(0,(n-A.t)/(B.t-A.t)))};
 const ctMine=()=>(data.letters||[]).filter(l=>l.from==me||l.to==me).sort((a,b)=>b.sent-a.sent);
 const ctNew=()=>me?ctMine().filter(l=>l.to==me&&!l.read&&ctProg(l)>=1).length:0;
-const ctEntry=()=>{const n=ctNew();return `<button class="card ct-box" data-a="go:cartas"><b>✉️ Cartas</b><span class="mu">${n?(n==1?'Te llegó una carta sin abrir':'Te llegaron '+n+' cartas sin abrir'):'Escríbanse y envíenlas con la paloma mensajera'}</span></button>`};
-const ctBtnTest='<p style="text-align:center"><button class="chip" data-c="test">🧪 Prueba rápida (1 min)</button> <button class="chip" data-c="testr">🧪 Prueba en tiempo real</button></p>';
-/* vuelos de prueba: no se guardan ni se envían a nadie */
-async function ctTest(real){const k=me||'y',o=k=='y'?'e':'y',A=prof(k).loc,B=prof(o).loc,mine=A&&B&&ctKm(A,B)>1,
- a=mine?A:{lat:-33.45,lon:-70.66},b=mine?B:{lat:-35.43,lon:-71.66},km=ctKm(a,b);
- toast('Mirando el clima de la ruta…');const wx=await ctWx(a,b),now=Date.now();let plan=ctPlanFly(a,b,km,wx,now);
- const vuelo=plan.slice(0,-1).reduce((m,x,i)=>m+(x.s[0]=='D'?0:plan[i+1].t-x.t),0),noche=plan[plan.length-1].t-now;
- if(!real)plan=[{t:now,p:0,s:'Prueba acelerada'},{t:now+60000,p:1,s:'Llegó'}];
- ctTrack({id:'prueba',test:1,from:k,to:o,sent:now,arrive:plan[plan.length-1].t,plan,a,b});
- ctOv.querySelector('h2').insertAdjacentHTML('afterend',`<p>${mine?'':'Ruta de ejemplo: Santiago a Talca. '}Son ${Math.round(km)} km. Una carta real saliendo ahora tardaría ${ctTxt(noche)} (${ctTxt(vuelo)} volando).${wx?'':' No pude consultar el clima.'}</p>`)}
+const CT_P={mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>',
+ open:'<path d="M3 10v9a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-9l-9-6z"/><path d="m3 10 9 6 9-6"/>',
+ bird:'<path d="M16 7a3 3 0 0 0-6 0v2C7 9 4 8 2 6c0 6 3 9 7 10l-3 4 7-3c4 0 6-3 6-7V9l3-2h-3z"/>',
+ pen:'<path d="M20 4C11 4 7 10 6 18l-2 3M6 18c8 0 12-5 14-14M9 13h6"/>',
+ pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ world:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'};
+const ctS=n=>`<svg class="ct-s" viewBox="0 0 24 24" aria-hidden="true">${CT_P[n]}</svg>`,ctIc=n=>`<i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${CT_P[n]}</svg></i>`;
+const CT_RULO='<svg class="ct-rulo" viewBox="0 0 170 22" aria-hidden="true"><path d="M8 11c20-10 40 8 62 0M162 11c-20-10-40 8-62 0M70 11c8-3 5-10 0-6M100 11c-8-3-5-10 0-6M85 17c-9-5-7-13 0-7 7-6 9 2 0 7z"/></svg>';
+const CT_SELLO={navidad:'<path d="M12 2v20M3 7l18 10M21 7 3 17"/>',noche:'<path d="m12 3 2.6 6 6.4.5-4.9 4.2 1.5 6.3-5.600-3.400-5.600 3.400 1.500-6.300L3 9.500 9.400 9z"/>',x:'<path d="M12 20C4 14 3 10 4.5 7.500S10 5 12 8.500C14 5 18 5 19.500 7.500S20 14 12 20z"/>'};
+const ctEntry=()=>{const n=ctNew();return `<button class="card ct-box" data-a="go:cartas">${ctIc('mail')}<span><b>Cartas</b><span class="mu">${n?(n==1?'Te llegó una carta sin abrir':'Te llegaron '+n+' cartas sin abrir'):'Escríbanse y envíenlas con la paloma mensajera'}</span></span></button>`};
 function cartasV(){
  const top=`<div class="top"><button class="bk" data-a="go:memories" aria-label="Volver">${IC.back}</button><h1>Cartas</h1></div>`;
- if(!me)return top+meSel()+ctBtnTest;
+ if(!me)return top+meSel();
  const loc=prof(me).loc,ol=prof(oth()).loc;
  const row=l=>{const p=ctProg(l),mio=l.from==me,ok=p>=1;
-  return `<button class="card ct-box" data-c="open" data-i="${esc(l.id)}">${ok?(mio?'📬':l.read?'💌':'✉️'):'🕊️'} <strong>${ok||mio?esc(l.title||'Sin título'):'Una carta viene en camino'}</strong><div class="mu">${mio?'Para '+esc(pname(l.to)):'De '+esc(pname(l.from))}, ${ctFecha(l.sent)}</div><div class="mu" ${ok?'':`data-eta="${l.arrive}" data-id="${esc(l.id)}"`}>${ok?(mio?(l.read?'Ya la abrió':'Entregada, aún sin abrir'):(l.read?'Leída':'¡Llegó! Tócala para abrirla')):'Llega en '+ctTxt(l.arrive-Date.now())}</div></button>`};
+  return `<button class="card ct-box" data-c="open" data-i="${esc(l.id)}">${ctIc(ok?(mio||l.read?'open':'mail'):'bird')}<span><strong>${ok||mio?esc(l.title||'Sin título'):'Una carta viene en camino'}</strong><div class="mu">${mio?'Para '+esc(pname(l.to)):'De '+esc(pname(l.from))}, ${ctFecha(l.sent)}</div><div class="mu" ${ok?'':`data-eta="${l.arrive}" data-id="${esc(l.id)}"`}>${ok?(mio?(l.read?'Ya la abrió':'Entregada, aún sin abrir'):(l.read?'Leída':'¡Llegó! Tócala para abrirla')):'Llega en '+ctTxt(l.arrive-Date.now())}</div></span></button>`};
  const L=ctMine();
- return top+`<div class="card" style="text-align:center"><div class="ct-mini"><i class="ct-c"></i></div><button class="pri" data-c="write">✒️ Escribir una carta a ${esc(pname(oth()))}</button><p class="mu">${loc?'Tu ubicación se guardó el '+ctHora(loc.t):'Falta guardar tu ubicación para que la paloma sepa dónde encontrarte.'}<br>${ol?esc(pname(oth()))+' la actualizó el '+ctHora(ol.t):esc(pname(oth()))+' todavía no guarda su ubicación.'}</p><button class="chip" data-c="loc">📍 Actualizar mi ubicación</button></div>`+ctBtnTest+(L.length?L.map(row).join(''):'<p class="mu" style="margin-top:12px">El buzón está vacío. La primera carta puede ser tuya.</p>');
+ return top+`<div class="card" style="text-align:center"><div class="ct-mini"><i class="ct-c"></i></div><button class="pri" data-c="write">${ctS('pen')}Escribir una carta a ${esc(pname(oth()))}</button><p class="mu">${loc?'Tu ubicación se guardó el '+ctHora(loc.t):'Falta guardar tu ubicación para que la paloma sepa dónde encontrarte.'}<br>${ol?esc(pname(oth()))+' la actualizó el '+ctHora(ol.t):esc(pname(oth()))+' todavía no guarda su ubicación.'}</p><button class="chip" data-c="loc">${ctS('pin')}Actualizar mi ubicación</button></div>`+(L.length?L.map(row).join(''):'<p class="mu" style="margin-top:12px">El buzón está vacío. La primera carta puede ser tuya.</p>');
 }
 function ctGeo(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{const loc={lat:+p.coords.latitude.toFixed(2),lon:+p.coords.longitude.toFixed(2),t:Date.now()};
  if(D)D.doc('profiles/'+me).set({loc},{merge:true}).catch(er);locP(me,{loc});ok(loc)},no,{timeout:15000,maximumAge:60000})})}
@@ -2159,16 +2181,17 @@ const CT_ST={perg:'Pergamino',rosa:'Rosa',cielo:'Celeste',lavanda:'Lavanda',noch
 const ctSt=k=>CT_ST[k]?k:'perg';
 function ctStyle(k){ctD.style=ctSt(k);try{localStorage.setItem('nos-carta',JSON.stringify(ctD))}catch(e){}
  ctOv.querySelector('.ct-paper').className='ct-paper ct-s-'+ctD.style;ctOv.querySelectorAll('.ct-pick button').forEach(b=>b.classList.toggle('on',b.dataset.i==ctD.style))}
-function ctWrite(){ctShow(`<div class="ct-pick">${Object.entries(CT_ST).map(([k,n])=>`<button class="${ctSt(ctD.style)==k?'on':''}" data-c="style" data-i="${k}">${n}</button>`).join('')}</div><div class="ct-paper ct-s-${ctSt(ctD.style)}"><div class="ct-date">${ctFecha(Date.now())}</div><input id="ct_t" maxlength="60" placeholder="Título de tu carta" value="${esc(ctD.title)}"><textarea id="ct_b" maxlength="4000" placeholder="Mi amor, hoy quería contarte…">${esc(ctD.body)}</textarea><div class="ct-sign">Con amor, ${esc(pname(me))}</div></div><div class="ct-btns">${ctX}<button class="pri" data-c="seal">Sellar la carta</button></div>`)}
-document.addEventListener('input',e=>{if(e.target.id!='ct_t'&&e.target.id!='ct_b')return;ctD[e.target.id=='ct_t'?'title':'body']=e.target.value;try{localStorage.setItem('nos-carta',JSON.stringify(ctD))}catch(x){}});
-const ctEnv=(txt,btns,st)=>ctShow(`<div class="ct-env ct-s-${ctSt(st)}"><div class="ct-flap"></div><div class="ct-seal">${st=='navidad'?'❄':st=='noche'?'★':'♥'}</div></div><p>${txt}</p><div class="ct-btns">${btns}</div>`);
+function ctWrite(){ctShow(`<div class="ct-pick">${Object.entries(CT_ST).map(([k,n])=>`<button class="${ctSt(ctD.style)==k?'on':''}" style="--c:${{perg:'#f1e2bd',rosa:'#f6c1cd',cielo:'#bfe0ef',lavanda:'#cdbbe8',noche:'#17213f',navidad:'#b4202c'}[k]}" data-c="style" data-i="${k}">${n}</button>`).join('')}</div><div class="ct-paper ct-s-${ctSt(ctD.style)}"><div class="ct-date">${ctFecha(Date.now())}</div><input id="ct_t" maxlength="60" placeholder="Título de tu carta" value="${esc(ctD.title)}">${CT_RULO}<textarea id="ct_b" maxlength="4000" placeholder="Mi amor, hoy quería contarte…">${esc(ctD.body)}</textarea><div class="ct-sign">Con amor, ${esc(pname(me))}</div></div><div class="ct-btns">${ctX}<button class="pri" data-c="seal">Sellar la carta</button></div>`);ctGrow()}
+const ctGrow=()=>{const t=ctOv&&ctOv.querySelector('#ct_b');if(!t)return;const y=ctOv.scrollTop;t.style.height='auto';t.style.height=t.scrollHeight+'px';ctOv.scrollTop=y};
+document.addEventListener('input',e=>{if(e.target.id!='ct_t'&&e.target.id!='ct_b')return;ctGrow();ctD[e.target.id=='ct_t'?'title':'body']=e.target.value;try{localStorage.setItem('nos-carta',JSON.stringify(ctD))}catch(x){}});
+const ctEnv=(txt,btns,st)=>ctShow(`<div class="ct-env ct-s-${ctSt(st)}"><div class="ct-flap"></div><div class="ct-seal"><svg viewBox="0 0 24 24">${CT_SELLO[st]||CT_SELLO.x}</svg></div></div><p>${txt}</p><div class="ct-btns">${btns}</div>`);
 let ctPlan=null;
 async function ctSeal(){
  if(!ctD.body.trim())return toast('La carta está en blanco. Escribe algo primero');
  const to=prof(oth()).loc;if(!to)return toast(pname(oth())+' debe entrar a Cartas y guardar su ubicación primero');
  let from;try{from=await ctGeo()}catch(e){return ctNoGeo()}
  const km=ctKm(from,to),wx=await ctWx(from,to),pl=ctPlanFly(from,to,km,wx,Date.now()),fin=pl[pl.length-1].t;ctPlan={from,to,km,wx};
- ctEnv(`Los separan ${Math.round(km)} km. La paloma debería llegar el ${ctHora(fin)}, en ${ctTxt(fin-Date.now())}.${wx?'':' No pude consultar el clima.'}`,'<button data-c="write">Seguir escribiendo</button><button class="pri" data-c="send">🕊️ Soltar la paloma</button>',ctD.style);
+ ctEnv(`Los separan ${Math.round(km)} km. La paloma debería llegar el ${ctHora(fin)}, en ${ctTxt(fin-Date.now())}.${wx?'':' No pude consultar el clima.'}`,'<button data-c="write">Seguir escribiendo</button><button class="pri" data-c="send">'+ctS('bird')+'Soltar la paloma</button>',ctD.style);
 }
 function ctSend(){if(!ctPlan)return;const now=Date.now(),{from,to,km,wx}=ctPlan,plan=ctPlanFly(from,to,km,wx,now);ctPlan=null;
  const l={style:ctSt(ctD.style),from:me,to:oth(),title:ctD.title.trim(),body:ctD.body.trim(),sent:now,arrive:plan[plan.length-1].t,plan,a:{lat:from.lat,lon:from.lon},b:{lat:to.lat,lon:to.lon},read:false};
@@ -2177,17 +2200,56 @@ function ctSend(){if(!ctPlan)return;const now=Date.now(),{from,to,km,wx}=ctPlan,
 }
 let ctLf=null;
 const ctLeaflet=()=>window.L?Promise.resolve():ctLf||(ctLf=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=ok;s.onerror=()=>{ctLf=null;no()};document.head.appendChild(s)}));
+let ctFlat=0,ctML=null;
+const ctLibre=()=>window.maplibregl?Promise.resolve():ctML||(ctML=new Promise((ok,no)=>{const u='https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl',c=document.createElement('link');c.rel='stylesheet';c.href=u+'.css';document.head.appendChild(c);const s=document.createElement('script');s.src=u+'.js';s.onload=ok;s.onerror=()=>{ctML=null;no()};document.head.appendChild(s)}));
+/* mundo 3D: globo, montañas con relieve y la cámara siguiendo a la paloma */
+function ct3d(box,l){
+ const A=[l.a.lon,l.a.lat],B=[l.b.lon,l.b.lat],at=p=>[A[0]+(B[0]-A[0])*p,A[1]+(B[1]-A[1])*p],km=ctKm(l.a,l.b),
+ zoom=Math.max(3,Math.min(12,Math.log2(20000/Math.max(km,1))+1.6)),
+ rumbo=Math.atan2((B[0]-A[0])*Math.cos(A[1]*Math.PI/180),B[1]-A[1])*180/Math.PI,
+ cam={zoom,pitch:62,bearing:rumbo+90}, /* así avanza hacia la izquierda, hacia donde mira */
+ st='https://tiles.stadiamaps.com/tiles/',linea=c=>({type:'Feature',geometry:{type:'LineString',coordinates:c}}),
+ raster=(u,z)=>({type:'raster',tiles:[u],tileSize:256,maxzoom:z});
+ const m=ctMapObj=new maplibregl.Map({container:box.querySelector('#ctMap'),center:at(.5),zoom:1.2,maxPitch:70,attributionControl:{compact:true},
+  style:{version:8,projection:{type:'globe'},
+   sky:{'sky-color':'#a9d3f0','horizon-color':'#fbe3cf','fog-color':'#f6ead8','atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,6,.6,9,0]},
+   sources:{base:{...raster(st+'stamen_watercolor/{z}/{x}/{y}.jpg',16),attribution:'© Stadia Maps © Stamen Design © OpenStreetMap'},
+    nom:raster(st+'stamen_terrain_labels/{z}/{x}/{y}.png',16),
+    alto:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:13},
+    ruta:{type:'geojson',data:linea([A,B])},hecho:{type:'geojson',data:linea([A,at(ctProg(l))])}},
+   terrain:{source:'alto',exaggeration:1.6},
+   layers:[{id:'base',type:'raster',source:'base'},{id:'nom',type:'raster',source:'nom'},
+    {id:'ruta',type:'line',source:'ruta',paint:{'line-color':'#7c1220','line-width':2,'line-dasharray':[2,3]}},
+    {id:'hecho',type:'line',source:'hecho',paint:{'line-color':'#c2404a','line-width':5}}]}});
+ let fallo=0,sigue=0;
+ m.on('error',e=>{if(fallo||e.sourceId!='base')return;fallo=1;m.removeLayer('nom');
+  m.getSource('base').setTiles(['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}']);
+  m.setPaintProperty('base','raster-saturation',.35);m.setPaintProperty('base','raster-hue-rotate',-12);m.setPaintProperty('base','raster-contrast',-.12)});
+ [[A,l.from],[B,l.to]].forEach(([pt,k])=>{const e=document.createElement('div');e.className='ct-pin';e.textContent=pname(k);new maplibregl.Marker({element:e,anchor:'bottom'}).setLngLat(pt).addTo(m)});
+ const el=document.createElement('div');el.innerHTML='<div class="ct-sombra"></div><div class="ct-bird ct-vuela"><i class="ct-a"></i><i class="ct-b"></i><i class="ct-c"></i></div>';
+ const bird=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(at(ctProg(l))).addTo(m);
+ const seguir=()=>{if(ctMapObj!==m)return;m.flyTo({...cam,center:at(ctProg(l)),duration:4000});m.once('moveend',()=>sigue=1)};
+ setTimeout(seguir,1500);
+ m.on('dragstart',()=>sigue=0);
+ const v=box.querySelector('[data-v]');
+ v.onclick=()=>{if(sigue){sigue=0;m.flyTo({center:at(.5),zoom:1.5,pitch:0,bearing:0,duration:2500})}else seguir()};
+ return(p,rest)=>{bird.setLngLat(at(p));el.querySelector('.ct-bird').classList.toggle('ct-rest',rest);
+  const h=m.getSource('hecho');if(h)h.setData(linea([A,at(p)]));
+  if(sigue)m.easeTo({center:at(p),duration:1000,easing:t=>t})};
+}
 function ctTrack(l){
- ctShow(`<h2>🕊️ ${l.test?'Vuelo de prueba':l.from==me?'Tu paloma va en camino':'Una paloma viene hacia ti'}</h2><div id="ctMap"></div><div class="ct-bar"><i id="ctBar"></i></div><p id="ctInfo"></p><div class="ct-btns">${ctX}</div>`);
+ ctShow(`<h2>${ctS('bird')}${l.from==me?'Tu paloma va en camino':'Una paloma viene hacia ti'}</h2><div id="ctMap"></div><div class="ct-bar"><i id="ctBar"></i></div><p id="ctInfo"></p><div class="ct-btns">${ctFlat?'':'<button data-v>'+ctS('world')+'Ver el mundo / seguirla</button>'}<button data-c="dim" data-i="${esc(l.id)}">${ctFlat?'Ver en 3D':'Ver mapa plano'}</button>${ctX}</div>`);
+ ctOv.track=l;
  const box=ctOv,A=[l.a.lat,l.a.lon],B=[l.b.lat,l.b.lon],total=ctKm(l.a,l.b);
  const at=p=>[A[0]+(B[0]-A[0])*p,A[1]+(B[1]-A[1])*p];
- let bird=null,flown=null;
+ let bird=null,flown=null,g=null;
  const tick=()=>{const p=ctProg(l);box.querySelector('#ctBar').style.width=p*100+'%';
   box.querySelector('#ctInfo').innerHTML=p<1?`Lleva ${(total*p).toFixed(1)} km y le faltan ${(total*(1-p)).toFixed(1)} km (${Math.floor(p*100)}%).<br>${l.plan?l.plan[ctSeg(l)].s+'.<br>':''}Llega en ${ctTxt(l.arrive-Date.now())}, el ${ctHora(l.arrive)}.`:'¡La paloma llegó con la carta!';
+  if(g)g(p,p>=1||(!!l.plan&&l.plan[ctSeg(l)].s[0]=='D'));
   if(bird){bird.getElement().firstChild.classList.toggle('ct-rest',p>=1||(!!l.plan&&l.plan[ctSeg(l)].s[0]=='D'));bird.setLatLng(at(p));flown.setLatLngs([A,at(p)])}
   if(p>=1&&l.to==me){const x=(data.letters||[]).find(y=>y.id==l.id);if(x)ctEnv('Te llegó una carta de '+esc(pname(x.from)),ctX+`<button class="pri" data-c="break" data-i="${esc(x.id)}">Romper el sello</button>`,x.style)}};
  tick();ctT=setInterval(tick,1000);
- ctLeaflet().then(()=>{if(ctOv!==box)return;
+ const plano=()=>ctLeaflet().then(()=>{if(ctOv!==box)return;
   ctMapObj=L.map(box.querySelector('#ctMap'));
   /* acuarela de Stamen (necesita registrar el dominio en Stadia); si no carga, mapa de Esri con filtro */
   const m=ctMapObj,st='https://tiles.stadiamaps.com/tiles/',op={maxNativeZoom:16,attribution:'© Stadia Maps © Stamen Design © OpenStreetMap'};
@@ -2199,16 +2261,20 @@ function ctTrack(l){
   [[A,l.from],[B,l.to]].forEach(([pt,k])=>L.circleMarker(pt,{radius:7,color:'#7c1220',fillOpacity:1}).addTo(ctMapObj).bindTooltip(esc(pname(k)),{permanent:true,direction:'top'}));
   bird=L.marker(at(ctProg(l)),{icon:L.divIcon({html:`<div class="ct-bird${l.b.lon>l.a.lon?' ct-east':''}"><i class="ct-a"></i><i class="ct-b"></i><i class="ct-c"></i></div>`,className:'',iconSize:[96,81]})}).addTo(ctMapObj);
  }).catch(()=>{const m=box.querySelector('#ctMap');if(m)m.style.display='none'});
+ if(ctFlat)return plano();
+ box.querySelector('#ctMap').className='ct-3d';
+ ctLibre().then(()=>{if(ctOv===box)g=ct3d(box,l)}).catch(()=>{if(ctOv!==box)return;
+  if(ctMapObj){ctMapObj.remove();ctMapObj=null}box.querySelector('#ctMap').className='';box.querySelectorAll('[data-v],[data-c="dim"]').forEach(b=>b.remove());plano()});
 }
 function ctRead(l){
  if(l.to==me&&!l.read){upd('letters',l.id,{read:true});l.read=true}
- ctShow(`<div class="ct-paper ct-s-${ctSt(l.style)}"><div class="ct-date">${ctFecha(l.sent)}</div><div class="ct-title">${esc(l.title)}</div><div class="ct-body">${esc(l.body)}</div><div class="ct-sign">Con amor, ${esc(pname(l.from))}</div></div><div class="ct-btns">${ctX}<button data-c="del" data-i="${esc(l.id)}" data-o="Borrar">Borrar</button></div>`);
+ ctShow(`<div class="ct-paper ct-s-${ctSt(l.style)}"><div class="ct-date">${ctFecha(l.sent)}</div><div class="ct-title">${esc(l.title)}</div>${CT_RULO}<div class="ct-body">${esc(l.body)}</div><div class="ct-sign">Con amor, ${esc(pname(l.from))}</div></div><div class="ct-btns">${ctX}<button data-c="del" data-i="${esc(l.id)}" data-o="Borrar">Borrar</button></div>`);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b){if(e.target.closest('[data-a]'))ctClose();return}
  const c=b.dataset.c,l=(data.letters||[]).find(x=>x.id==b.dataset.i);
  if(c=='close'){ctClose();render(1)}
- else if(c=='test'||c=='testr')ctTest(c=='testr');
  else if(c=='write')ctWrite();
+ else if(c=='dim'){const t=ctOv.track;ctFlat=ctFlat?0:1;ctTrack(t)}
  else if(c=='style')ctStyle(b.dataset.i);
  else if(c=='seal')ctSeal();
  else if(c=='send')ctSend();
@@ -2220,7 +2286,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b
 addEventListener('hashchange',()=>{if(V!='cartas')ctClose()});
 /* cuenta regresiva del buzón y aviso de llegada */
 setInterval(()=>{let done=0;document.querySelectorAll('#app [data-eta]').forEach(n=>{const left=n.dataset.eta-Date.now();if(left>0)n.textContent='Llega en '+ctTxt(left);else done=1});
- if(me)ctMine().forEach(l=>{if(l.to!=me||l.read)return;const ok=ctProg(l)>=1;if(ok&&ctSeen[l.id]===false){toast('🕊️ ¡Llegó una carta para ti!');done=1}ctSeen[l.id]=ok});
+ if(me)ctMine().forEach(l=>{if(l.to!=me||l.read)return;const ok=ctProg(l)>=1;if(ok&&ctSeen[l.id]===false){toast('¡Llegó una carta para ti!');done=1}ctSeen[l.id]=ok});
  if(done&&!ctOv)render(1)},1000);
 
 (()=>{
