@@ -442,18 +442,32 @@ html, body{overscroll-behavior-y:contain}
 .hl{max-width:430px;margin:10px auto}
 /* === Accesorios, decoración y cama de Kerman === */
 .kmfrog img.kmacc,.rpv img.kmacc{z-index:2}
-.dcimg{width:92%;height:auto;display:block;margin:10px auto 6px;pointer-events:none;-webkit-user-drag:none}
-.rpbig .dcimg{width:100%;margin:0}
+.dcimg{width:auto;max-width:92%;max-height:120px;object-fit:contain;height:auto;display:block;margin:10px auto 6px;pointer-events:none;-webkit-user-drag:none}
+.kmdeco{position:absolute;z-index:1;height:auto;transform:translateX(-50%);pointer-events:none;user-select:none;-webkit-user-drag:none;transition:filter .6s}
+.kms.sleeping .kmdeco{filter:brightness(.86) saturate(.95)}
+.kms.adj .kmdeco{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ac) 70%,#fff))}
+.rpbig .dcimg{max-width:100%;max-height:260px;margin:0 auto}
 .acrow{margin:14px 0 2px;text-align:center}
 .acrow>b{display:block;font-size:.85rem;margin-bottom:6px}
 .acrow .gt{justify-content:center;flex-wrap:wrap;overflow:visible}
-.kmbed,.kmbedcv{--bw:min(var(--bW,58%),250px);position:absolute;right:var(--bR,3%);bottom:var(--bB,20px);width:var(--bw);height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:filter .6s}
-.kmbed{z-index:1}
-.kmbedcv{z-index:3;display:none;clip-path:polygon(43% 31%,39% 33%,35% 39%,31% 54%,27% 70%,25.5% 77%,100% 100%,100% 25%)}
+.kmdfx{position:absolute;inset:0;z-index:1;pointer-events:none}
+.dcglow{position:absolute;transform:translate(-50%,50%);border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.62) 0,rgba(255,214,120,.26) 42%,transparent 70%);mix-blend-mode:screen;animation:dcGlw 3.4s ease-in-out infinite}
+@keyframes dcGlw{0%,100%{opacity:.85}50%{opacity:1}}
+.dcspk{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe08a 45%,transparent 72%);opacity:0;animation:dcSpk 2.4s ease-in-out infinite}
+@keyframes dcSpk{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.5)}}
+.kms.lampon .kmroom{filter:brightness(.93)}
+.kms.lampon .kmdeco[data-d="dc-lampara"]{filter:brightness(1.12) drop-shadow(0 0 6px rgba(255,214,130,.9))}
+.kms:not(.sleeping) .kmdeco[data-d="dc-arbol"]{animation:dcTwk 2.8s ease-in-out infinite}
+@keyframes dcTwk{0%,100%{filter:brightness(1)}50%{filter:brightness(1.1) saturate(1.15)}}
+@media (prefers-reduced-motion:reduce){.dcglow,.dcspk,.kms .kmdeco{animation:none!important}}
+.kms{container-type:inline-size;max-width:520px;margin-left:auto;margin-right:auto}
+.kmbed,.kmbedcv{--bw:calc(var(--bW,58)*1cqw);position:absolute;right:var(--bR,3%);bottom:var(--bB,20px);width:var(--bw);height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:filter .6s}
+.kmbed{z-index:var(--bZ,1)}
+.kmbedcv{z-index:var(--bC,3);display:none;clip-path:polygon(43% 31%,39% 33%,35% 39%,31% 54%,27% 70%,25.5% 77%,100% 100%,100% 25%)}
 .kms.sleeping .kmbedcv{display:block}
 .kms.sleeping .kmbed,.kms.sleeping .kmbedcv{filter:brightness(.86) saturate(.95)}
 .kms.hasbed.sleeping .kmfloor{display:none}
-.kmfrog.inbed{--bw:min(var(--bW,58%),250px);left:calc(100% - var(--bR,3%) - var(--bw) + var(--bw)*var(--fX,.285));bottom:calc(var(--bB,20px) + var(--bw)*.5605*(1 - var(--fY,.47)));width:calc(var(--bw)*var(--fS,.30));transform:translate(-50%,50%) rotate(var(--fA,-84deg));transform-origin:50% 50%;z-index:2}
+.kmfrog.inbed{--bw:calc(var(--bW,58)*1cqw);left:calc(100% - var(--bR,3%) - var(--bw) + var(--bw)*var(--fX,.285));bottom:calc(var(--bB,20px) + var(--bw)*.5605*(1 - var(--fY,.47)));width:calc(var(--bw)*var(--fS,.30));transform:translate(-50%,50%) rotate(var(--fA,-84deg));transform-origin:50% 50%;z-index:2}
 .kmfrog.inbed .kmzz{transform:rotate(calc(var(--fA,-84deg)*-1))}
 .kmfrog.inbed.tobed{animation:kmtb 1.1s cubic-bezier(.3,.7,.4,1) both}
 @keyframes kmtb{0%{transform:translate(-50%,calc(50% - 110px)) rotate(0deg)}55%{transform:translate(-50%,calc(50% + 4px)) rotate(var(--fA,-84deg))}75%{transform:translate(-50%,calc(50% - 10px)) rotate(var(--fA,-84deg))}100%{transform:translate(-50%,50%) rotate(var(--fA,-84deg))}}
@@ -461,6 +475,11 @@ html, body{overscroll-behavior-y:contain}
 .kms.adj{touch-action:none}
 .kms.adj .kmbed{pointer-events:auto;cursor:grab;filter:drop-shadow(0 0 0 transparent) drop-shadow(0 0 6px color-mix(in srgb,var(--ac) 70%,#fff))}
 .kms.adj .kmfrog{cursor:grab}
+.kmadjr{padding:8px 0;border-top:1px solid var(--bd)}
+.kmadjr>b{display:block}
+.kmadjr label{margin:4px 0}
+.kmcap{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.kmcap small{opacity:.7}
 .kmadj{margin:12px 4px 0;padding:12px 14px;border:1.5px dashed var(--bd);border-radius:20px;font-size:.85rem}
 .kmadj label{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:8px;margin:6px 0}
 .kmadj input{width:100%;accent-color:var(--ac)}
@@ -1212,8 +1231,8 @@ const locP=(k,o)=>{const i=data.profiles.findIndex(x=>x.id==k);i<0?data.profiles
 const avisar=(to,a)=>{if(to!='y'&&to!='e')return;if((prof(to).avisos||[]).some(x=>x&&x.id==a.id))return;
  if(D){try{D.doc('profiles/'+to).set({avisos:firebase.firestore.FieldValue.arrayUnion(a)},{merge:true}).catch(()=>{})}catch(e){}}
  else{locP(to,{avisos:[...(prof(to).avisos||[]),a]})}};
-const avTxt=a=>{const n=esc(pname(a.who));return a.k=='card'?`${n} consiguió la carta ${esc(((NosCard.CARDS||{})[a.card]||{}).name||'nueva')}`:a.k=='canje'?`${n} canjeó «${esc(a.n)}»`:a.k=='uso'?`${n} usó el vale «${esc(a.n)}»`:''};
-const avIc=a=>a.k=='card'?'🃏':a.k=='uso'?'🎟️':'🛍️';
+const avTxt=a=>{const n=esc(pname(a.who));return a.k=='card'?`${n} consiguió la carta ${esc(((NosCard.CARDS||{})[a.card]||{}).name||'nueva')}`:a.k=='canje'?`${n} canjeó «${esc(a.n)}»`:a.k=='regalo'?`${n} te regaló «${esc(a.n)}» 🎁`:a.k=='uso'?`${n} usó el vale «${esc(a.n)}»`:''};
+const avIc=a=>a.k=='card'?'🃏':a.k=='uso'?'🎟️':a.k=='regalo'?'🎁':'🛍️';
 const avSave=l=>{if(!me)return;if(D){D.doc('profiles/'+me).set({avisos:l},{merge:true}).catch(er)}else{locP(me,{avisos:l});render(1)}};
 const avList=()=>me?(prof(me).avisos||[]).filter(a=>a&&a.id&&a.who&&a.who!=me&&avTxt(a)):[];
 const avisosV=()=>{const L=avList();if(!L.length)return'';
@@ -1682,7 +1701,7 @@ function kmWalkTick(now){const w=kmWk;if(!w)return;
  if(w.m=='walk'){
   if(chg)setT(geo());
   const dx=w.tx-w.x,dy=w.ty-w.y,d=Math.hypot(dx,dy*1.3);
-  if(d<4){w.x=w.tx;w.y=w.ty;kmApplyW(st,w);w.m='rest';fg.classList.remove('walk','wkb','wkc');kmWSave(w);if(!(kmFD&&kmFdNear))kmImg(kmRestKey());w.u=now+2500+Math.random()*5000;if(chg&&kmChase.drop)kmChaseEat()}
+  if(d<4){w.x=w.tx;w.y=w.ty;kmApplyW(st,w);w.m='rest';fg.classList.remove('walk','wkb','wkc');kmWSave(w);kmDecoSay(st,w);if(!(kmFD&&kmFdNear))kmImg(kmRestKey());w.u=now+2500+Math.random()*5000;if(chg&&kmChase.drop)kmChaseEat()}
   else{
    const step=KM_WSP*(chg?1.8:1)*dt;w.x+=dx/d*step;w.y+=dy*1.3/d*step/1.3;
    w.ft+=dt;if(w.ft>=(chg?.2:.26)){w.ft=0;w.f^=1}
@@ -1698,11 +1717,11 @@ function kermanV(){
  if(!KS)KS=kmLoad();
  if(KS.p!=today()){KS.p=today();kmSoon()}
  const K=KMI(),z=kmSleeping();kmZ=z;
- if(!bedOn())kmBedAdj=0;const zv=z||!!kmBedAdj;
+ if(!dcOwn().length)kmBedAdj=0;const zv=z||(!!kmBedAdj&&bedOn());
  const bar=(ic,l,id,v)=>`<div class="kmrow"><i class="kmi">${KI[ic]}</i><div><div class="kmbt"><span>${l}</span><b id="${id}v">${Math.round(v)}%</b></div><div class="kmb${v<25?' low':''}"><i id="${id}" style="width:${Math.round(v)}%"></i></div></div></div>`,
  btn=(a,ic,t,c,x)=>`<button data-a="${a}" ${x||''} class="${c||''}${z?' dz':''}" aria-label="${t}" title="${t}"><i class="kmi">${KI[ic]}</i></button>`;
  return hd('Kerman',1)+`<div class="kmbox"><div class="kmbars">${bar('comida','Comida','kmH',KS.h)}${bar('cari','Cariño','kmC',KS.c)}${bar('moon','Energía','kmS',KS.s)}${bar('bano','Limpieza','kmD',KS.d)}${bar('animo','Ánimo','kmA',kmAni())}</div>`
- +`<div class="kms${zv?' sleeping':''}${bedOn()?' hasbed':''}${kmBedAdj?' adj':''}" id="kmStage" style="--fx:${kmX!=null?kmX+'%':'50%'};--fy:${kmY}px;--gy:${kmY}px;--ws:${kmWs(kmY)};${kmBedSt()}"><div class="kmroom" aria-hidden="true"><i class="kmsw"></i><i class="kmsw r"></i><i class="kmwood"></i><i class="kmzo"></i></div>${bedOn()?`<img class="kmbed" alt="" draggable="false" src="deco/cama.webp"><img class="kmbedcv" alt="" draggable="false" src="deco/cama.webp">`:''}<div class="kmbub"${kmLang()!='es'?' data-a="zkmv:" style="cursor:pointer"':''}><span id="kmBubT">${esc(kmTxt())}</span>${kmLang()!='es'&&kmVozOn()?'<b class="kmsp" aria-hidden="true">🔊</b>':''}</div><div id="kmFx"></div><div class="kmfloor"></div><div id="kmFrog" class="kmfrog${kmGrab?' grab':''}${zv?' zz':''}${zv&&bedOn()?' inbed'+(_tb?' tobed':''):''}">${K?`<img id="kmImg"${(rpGet(rpOn())||{}).nb?' class="rpnb'+((rpGet(rpOn())||{}).nb==2?' rpnb2':'')+'"':''} alt="Kerman" draggable="false" src="${kmBedAdj&&!z?kmSrcOf(K,'sleep'):kmRestSrc(K)}" data-k="${kmRestKey()}">`:'<div id="kmImg" class="kmemo">🐸</div>'}${rpOn()?rpOv(rpOn(),1):''}${accOn()?accOv(accOn(),1):''}${zv?(K&&K.flower?`<img class="kmflw" alt="" draggable="false" src="${K.flower}">`:'')+'<i class="kmdrl"></i><div class="kmzz"><b>z</b><b>z</b><b>Z</b></div>':''}</div></div>`
+ +`<div class="kms${zv?' sleeping':''}${bedOn()?' hasbed':''}${lampOn()?' lampon':''}${kmBedAdj?' adj':''}" id="kmStage" style="--fx:${kmX!=null?kmX+'%':'50%'};--fy:${kmY}px;--gy:${kmY}px;--ws:${kmWs(kmY)};${kmBedSt()}"><div class="kmroom" aria-hidden="true"><i class="kmsw"></i><i class="kmsw r"></i><i class="kmwood"></i><i class="kmzo"></i></div>${kmDecoHtml()}<div id="kmDfx" class="kmdfx">${kmDfxInner()}</div>${bedOn()?`<img class="kmbed" alt="" draggable="false" src="deco/cama.webp"><img class="kmbedcv" alt="" draggable="false" src="deco/cama.webp">`:''}<div class="kmbub"${kmLang()!='es'?' data-a="zkmv:" style="cursor:pointer"':''}><span id="kmBubT">${esc(kmTxt())}</span>${kmLang()!='es'&&kmVozOn()?'<b class="kmsp" aria-hidden="true">🔊</b>':''}</div><div id="kmFx"></div><div class="kmfloor"></div><div id="kmFrog" class="kmfrog${kmGrab?' grab':''}${zv?' zz':''}${zv&&bedOn()?' inbed'+(_tb?' tobed':''):''}">${K?`<img id="kmImg"${(rpGet(rpOn())||{}).nb?' class="rpnb'+((rpGet(rpOn())||{}).nb==2?' rpnb2':'')+'"':''} alt="Kerman" draggable="false" src="${zv&&!z?kmSrcOf(K,'sleep'):kmRestSrc(K)}" data-k="${kmRestKey()}">`:'<div id="kmImg" class="kmemo">🐸</div>'}${rpOn()?rpOv(rpOn(),1):''}${accOn()?accOv(accOn(),1):''}${zv?(K&&K.flower?`<img class="kmflw" alt="" draggable="false" src="${K.flower}">`:'')+'<i class="kmdrl"></i><div class="kmzz"><b>z</b><b>z</b><b>Z</b></div>':''}</div></div>`
  +`<div class="kmact">${btn('zkeat:','eat','Comer',kmTray?'on':'')}${btn('zkba:','bano','Bañar')}${kmNightAwake()?btn('zksl:','moon','A dormir'):''}${btn('zkwk:','move','Pasear solo',kmWalkOn?'on':'','id="kmWkBtn" aria-pressed="'+kmWalkOn+'"')}<button data-a="zrpv:" class="${z?'dz':''}" aria-label="Vestuario" title="Vestuario"><i class="kmi">${KI.ropa}</i></button><button data-a="zkshop:" aria-label="Tienda de Kerman" title="Tienda de Kerman"><i class="kmi">${KI.tienda}</i></button></div>`
  +kmBedUI()+`<div id="kmFood" class="kmfood${kmTray?' on':''}">${kmFoodHtml()}</div></div>`+(rpVi!=null?rpVMd():'')}
 const kmCfg=()=>`<div class="sec">Kerman</div><p class="sub">Tu ranito. Aparece flotando abajo a la izquierda: tócalo para jugar con él y arrástralo para moverlo donde quieras. Se duerme a las 10 de la noche para recargar energía y despierta a las 7 (si la despiertas, juega un ratito contigo).</p><div class="kmsw-row"><div><b>Mostrar a Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmOn()?'Aparece flotando en el inicio y en las demás pantallas':'Desactivado: no aparece en el inicio ni en ninguna pantalla'}</div></div><button type="button" class="kmtg${kmOn()?' on':''}" role="switch" aria-checked="${kmOn()}" aria-label="Mostrar a Kerman" data-a="zkmt:"><i></i></button></div><div class="kmsw-row"><div><b>Idioma de Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${{zh:'Kerman habla en chino (中文)',ru:'Kerman habla en ruso (Русский)'}[kmLang()]||'Kerman habla en español'}</div></div><div class="row" style="gap:6px;flex:none"><button type="button" class="chip${kmLang()=='es'?' on':''}" data-a="zkml:es">Español</button><button type="button" class="chip${kmLang()=='zh'?' on':''}" data-a="zkml:zh">中文</button><button type="button" class="chip${kmLang()=='ru'?' on':''}" data-a="zkml:ru">Русский</button></div></div><div class="kmsw-row"><div><b>Voz de Kerman</b><div class="mu" style="font-size:.85rem;margin-top:2px">${kmVozOn()?'Dice las frases en voz alta cuando habla en chino o en ruso (toca el globo para repetirla)':'Silenciado: solo escribe las frases'}</div></div><button type="button" class="kmtg${kmVozOn()?' on':''}" role="switch" aria-checked="${kmVozOn()}" aria-label="Voz de Kerman" data-a="zkmvt:"><i></i></button></div><div class="row" style="margin-top:10px"><button class="chip" data-a="zkmo:">Visitar a Kerman</button></div>`;
@@ -1730,14 +1749,19 @@ function kmWakeUp(){if(!KS)return;KS.w=Date.now()+20*6e4;kmWake=KS.w;KS.s=Math.m
   kmImg('angry');kmSay(fr[Math.floor(Math.random()*fr.length)],4800);kmFx('shake');const t=kmTok;
   setTimeout(()=>{if(kmTok==t&&!kmBusy&&document.getElementById('kmImg'))kmRestNow()},4200)},60)}
 let kmToBed=0;
-function kmSleepNow(){if(!KS)return;kmToBed=1;KS.w=0;kmWake=0;kmGrab=0;kmTray=0;kmSv=1;kmSaveNow();render(1)}
+function kmSleepNow(){if(!KS)return;kmToBed=1;KS.w=0;kmWake=0;kmGrab=0;kmTray=0;kmSv=1;kmSaveNow();
+ if(bedOn()&&kmStageOK()&&!kmBedWalk){kmZ=1;kmGoBed(()=>{kmToBed=1;render(1);setTimeout(()=>kmSay(kmBN(),4500),50)});return}
+ render(1)}
 let kmZ=0;
 /* ---- baño de verdad: pasas el jabón por encima, sale espuma y el barro se va frotando ---- */
 let kmBathOn=0,kmBT=null;
 function kmTick(){if(!KS||V!='kerman')return;kmAdvance(KS,KS.t,Date.now());KS.t=Date.now();kmSoon();
- const z=kmSleeping();
- if(z!=!!kmZ){kmGrab=0;kmTray=0;if(z)kmToBed=1;render(1);setTimeout(()=>kmSay(z?'¡Hora de dormir! 🌙 Zzz…':(KS.d<30?'¡Buenos días! ☀️ …pero amanecí todo sucio 🫧 ¡Báñame con jabón! 🧼':'¡Buenos días! ☀️ Dormí rico y recargué energía 💚'),5000),50)}
- else if(!kmBusy){kmUpd();kmRestNow()}else kmUpd()}
+ const z=kmSleeping();kmFxSync();
+ if(z!=!!kmZ){kmGrab=0;kmTray=0;
+  if(z&&bedOn()&&kmStageOK()&&!kmBedWalk){kmZ=z;kmGoBed(()=>{kmToBed=1;render(1);setTimeout(()=>kmSay(kmBN(),5000),50)});return}
+  if(kmBedWalk)return;
+  if(z)kmToBed=1;render(1);setTimeout(()=>kmSay(z?'¡Hora de dormir! 🌙 Zzz…':(KS.d<30?'¡Buenos días! ☀️ …pero amanecí todo sucio 🫧 ¡Báñame con jabón! 🧼':'¡Buenos días! ☀️ Dormí rico y recargué energía 💚'),5000),50)}
+ else if(kmBedWalk){}else if(!kmBusy){kmUpd();kmRestNow()}else kmUpd()}
 setInterval(()=>{kmSync();kmTick()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){kmSync();kmTick()}});
 function kmPos(x,y){const el=document.getElementById('kmn');if(!el)return;const w=el.offsetWidth||76,h=el.offsetHeight||74;x=Math.max(4,Math.min(innerWidth-w-4,x));y=Math.max(4,Math.min(innerHeight-h-4,y));el.style.left=x+'px';el.style.top=y+'px';el.style.bottom='auto'}
@@ -1945,7 +1969,9 @@ document.addEventListener('click',e=>{
  else if(a=='zkis'){ktPv=v.split(':');render(1)}
  else if(a=='zkib'){const p=v.split(':');kmItemBuy(p[0],p[1])}
  else if(a=='zace')accEquip(v)
+ else if(a=='zgift'){const q=v.split(':');kmGift(q[0],q[1])}
  else if(a=='zbja'){kmBedAdj=kmBedAdj?0:1;render(1)}
+ else if(a=='zcap'){const q=v.split(':'),o=bjGet();o.L=o.L||{};o.L[q[0]]=Math.max(0,Math.min(5,dcLv(q[0])+(+q[1])));try{localStorage.setItem('nos-bed',JSON.stringify(o))}catch(x){}render(1)}
  else if(a=='zbjr'){bjP={...BJ_D};try{localStorage.removeItem('nos-bed')}catch(x){}render(1)}
  else if(a=='zrpf'){rpFil=v||'';render(1)}
  else if(a=='zrpx'){rpPv=null;rpVi=null;ktPv=null;render(1)}
@@ -2046,7 +2072,10 @@ function ropaV(){return hd('Ropa de Kerman',1)+ropaBody()}
 const ACC=[{id:'ac-lentes-rosa',n:'Lentes rosados',price:12,src:'ropa/ac-lentes-rosa.webp',pos:{x:15.36,y:19.15,w:69.47}},
  {id:'ac-lentes-cafe',n:'Lentes café',price:12,src:'ropa/ac-lentes-cafe.webp',pos:{x:16.95,y:20.87,w:66.2}},
  {id:'ac-gorro-aviador',n:'Gorro de aviador',price:20,src:'ropa/gorro-aviador.webp',pos:{x:2,y:2,w:96}}];
-const DECO=[{id:'dc-cama',n:'Cama de Kerman',price:45,src:'deco/cama.webp'}];
+const DECO=[{id:'dc-alfombra',n:'Alfombra real',price:10,src:'deco/alfombra.webp',d:{x:42,b:6,w:52}},
+ {id:'dc-lampara',n:'Lámpara corona',price:12,src:'deco/lampara.webp',d:{x:9,b:30,w:11}},
+ {id:'dc-arbol',n:'Arbolito real',price:15,src:'deco/arbol.webp',d:{x:27,b:26,w:24}},
+ {id:'dc-cama',n:'Cama de Kerman',price:45,src:'deco/cama.webp',bed:1}];
 Object.assign(IC,{r_swap:_i('<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>')});
 const accOwn=()=>(me&&prof(me).acc)||[],accOn=()=>{const o=me&&prof(me).accOn;return o&&accOwn().includes(o)?o:''},dcOwn=()=>(me&&prof(me).deco)||[],bedOn=()=>dcOwn().includes('dc-cama');
 const accGet=id=>ACC.find(a=>a.id==id);
@@ -2060,16 +2089,16 @@ const ktItemCard=(t,it)=>{const own=ktOwn(t).includes(it.id);return `<button cla
 const ktDeco=()=>`<p class="sub" style="text-align:center">Lentes para Kerman y cosas para su casita 🏡</p><div class="rph"><b>Accesorios</b><small>${ACC.length}</small></div><div class="rpg">${ACC.map(a=>ktItemCard('acc',a)).join('')}</div><div class="rph"><b>Decoración</b><small>${DECO.length}</small></div><div class="rpg">${DECO.map(d=>ktItemCard('dc',d)).join('')}</div>`+ktItemMd();
 function ktItemMd(){if(!ktPv)return'';const[t,id]=ktPv,it=ktItems(t).find(x=>x.id==id);if(!it)return'';const own=ktOwn(t).includes(id),on=t=='acc'&&accOn()==id;
  const pv=t=='acc'?accPrev(id):`<img class="dcimg" alt="" draggable="false" src="${it.src}">`;
- const note=t=='acc'?'Muévelo para verlo desde otro ángulo':'Se coloca sola en la casita de Kerman. Cuando sea hora de dormir, se irá a su cama 🌙';
+ const note=t=='acc'?'Muévelo para verlo desde otro ángulo':it.bed?'Se coloca sola en la casita de Kerman. Cuando sea hora de dormir, se irá a su cama 🌙':'Se coloca en la casita de Kerman. Muévela con "Ajustar decoración" 🏡';
  const act=own?(t=='acc'?`<button class="bigb${on?' alt':''}" data-a="zace:${id}">${on?'Quitárselos':'Ponérselos'}</button>`:'<div class="mu" style="text-align:center">Ya está en la casita de Kerman ✓</div>'):`<button class="bigb" data-a="zkib:${t}:${id}">Comprar · ${KC} ${it.price}</button>`;
- return `<div class="md" data-a="zrpx:"><div class="mkc" data-a="znop:"><div class="mkh"><b>${t=='acc'?'Accesorios de Kerman':'Decoración de Kerman'}</b><button class="x" data-a="zrpx:" aria-label="Cerrar">✕</button></div><div class="rpbig">${pv}</div><p class="sub" style="text-align:center;margin:8px 0">${esc(it.n)}</p><p class="mu" style="text-align:center;margin:0 0 8px;font-size:.8rem">${note}</p>${act}</div></div>`}
+ return `<div class="md" data-a="zrpx:"><div class="mkc" data-a="znop:"><div class="mkh"><b>${t=='acc'?'Accesorios de Kerman':'Decoración de Kerman'}</b><button class="x" data-a="zrpx:" aria-label="Cerrar">✕</button></div><div class="rpbig">${pv}</div><p class="sub" style="text-align:center;margin:8px 0">${esc(it.n)}</p><p class="mu" style="text-align:center;margin:0 0 8px;font-size:.8rem">${note}</p>${act}${giftBtn(t,id,it)}</div></div>`}
 function kmItemBuy(t,id){const it=ktItems(t).find(x=>x.id==id);if(!it||!me)return;const own=ktOwn(t);
  if(own.includes(id)){toast('Ya lo tienes ✓');return}
  if(COINS(me)<it.price){toast('Te faltan KermanCoins');return}
  if(D){try{const F=firebase.firestore.FieldValue,o={coins:F.increment(-it.price)};o[t=='acc'?'acc':'deco']=F.arrayUnion(id);if(t=='acc')o.accOn=id;D.doc('profiles/'+me).set(o,{merge:true}).catch(er)}catch(e){er(e)}}
  else locP(me,t=='acc'?{coins:COINS(me)-it.price,acc:[...own,id],accOn:id}:{coins:COINS(me)-it.price,deco:[...own,id]});
  avisar(oth(),{id:'kit-'+U(),k:'canje',who:me,n:(t=='acc'?'Accesorio':'Decoración')+' de Kerman: '+it.n});
- ktPv=null;toast(t=='acc'?'¡Comprados! Kerman ya los lleva puestos 🤓':'¡Comprada! Ya está en la casita de Kerman 🛏️');render(1)}
+ ktPv=null;toast(t=='acc'?'¡Comprados! Kerman ya los lleva puestos 🤓':'¡Comprada! Ya está en la casita de Kerman 🏡');render(1)}
 function accEquip(id){if(!me)return;const n=accOn()==id?'':id;
  if(D){try{D.doc('profiles/'+me).set({accOn:n},{merge:true}).catch(er)}catch(e){er(e)}}else locP(me,{accOn:n});
  toast(n?'¡Kerman se puso los lentes! 🤓':'Kerman sin lentes');render(1)}
@@ -2081,34 +2110,97 @@ const ktConv=()=>{const mx=me?Math.floor(PTS(me)/COIN):0;
  return me?`<div class="card xconv"><b>Cambiar puntos por ${KC} KermanCoins</b><p class="sub" style="margin:4px 0 6px">Cada ${COIN} puntos = 1 ${KC}. Mueve la barra para elegir cuántos cambiar.</p>${mx?`<input id="cv_r" type="range" min="1" max="${mx}" value="${mx}" step="1" aria-label="KermanCoins a obtener"><div class="xconv-r"><span><b id="cv_p">${mx*COIN}</b> puntos</span><span>→</span><span>${KC} <b id="cv_n">${mx}</b></span></div><button class="bigb" data-a="zconv:">Cambiar</button>`:`<p class="mu" style="text-align:center;margin:8px 0 0">Necesitas al menos ${COIN} puntos para cambiar. Tienes ${PTS(me)}.</p>`}</div>`:''};
 /* ---- Ajuste de la cama: posición/tamaño de la cama y cómo se acuesta Kerman (se guarda en este dispositivo) ---- */
 const BJ_D={bx:37,B:20,W:58,X:28.5,Y:47,S:30,A:84};
-const BJ_L=[['bx','Cama: izq ↔ der',-30,43,1],['B','Cama: altura',0,120,1],['W','Cama: tamaño',35,80,1],['X','Kerman: izq ↔ der',10,50,.5],['Y','Kerman: arriba ↔ abajo',25,70,.5],['S','Kerman: tamaño',20,45,.5],['A','Kerman: giro',60,100,1]];
+const BJ_L=[['bx','Cama: izq ↔ der',-30,43,1],['B','Cama: altura',0,120,1],['W','Cama: tamaño',35,100,1],['X','Kerman: izq ↔ der',10,50,.5],['Y','Kerman: arriba ↔ abajo',25,70,.5],['S','Kerman: tamaño',20,45,.5],['A','Kerman: giro',60,100,1]];
 let kmBedAdj=0,bjP=null;
 const bjGet=()=>{if(!bjP){bjP={...BJ_D};try{Object.assign(bjP,JSON.parse(localStorage.getItem('nos-bed')||'{}'))}catch(e){}}return bjP};
-const bjVars=()=>{const o=bjGet();return {'--bR':(40-o.bx)+'%','--bB':o.B+'px','--bW':o.W+'%','--fX':o.X/100,'--fY':o.Y/100,'--fS':o.S/100,'--fA':(-o.A)+'deg'}};
+const bjVars=()=>{const o=bjGet();return {'--bR':(40-o.bx)+'%','--bB':o.B+'px','--bW':o.W,'--fX':o.X/100,'--fY':o.Y/100,'--fS':o.S/100,'--fA':(-o.A)+'deg','--bZ':dcZ('dc-cama'),'--bC':Math.max(3,dcZ('dc-cama')+1)}};
 const kmBedSt=()=>{if(!bedOn())return'';const v=bjVars();return Object.keys(v).map(k=>k+':'+v[k]).join(';')};
-const kmBedUI=()=>{if(!bedOn())return'';const o=bjGet();
- return `<button class="chip kmadjt" data-a="zbja:">${kmBedAdj?'Listo ✓':'Ajustar cama'}</button>`+(kmBedAdj?`<div class="kmadj"><p class="sub" style="margin:0 0 4px;text-align:center">Mantén apretada la cama o a Kerman y arrástralos para moverlos; con las barras cambias tamaño y giro 🌙</p>${BJ_L.map(([k,l,a,b,st])=>`<label>${l}<input type="range" id="bj_${k}" min="${a}" max="${b}" step="${st}" value="${o[k]}"></label>`).join('')}<div class="kmadjb"><button class="chip" data-a="zbjr:">Restablecer</button></div></div>`:'')};
-document.addEventListener('input',e=>{const id=e.target&&e.target.id;if(!id||id.slice(0,3)!='bj_')return;const o=bjGet();o[id.slice(3)]=+e.target.value;
+const dcLv=id=>{const v=(bjGet().L||{})[id];return v==null?(id=='dc-alfombra'?0:1):v},dcZ=id=>{const L=dcLv(id);return L<2?L:L+2};
+const dcD=it=>({...it.d,...((bjGet().d||{})[it.id]||{})});
+const dcStyle=it=>{const o=dcD(it);return `left:${o.x}%;bottom:${o.b}px;width:${o.w}%;z-index:${dcZ(it.id)}`};
+const kmDecoHtml=()=>DECO.filter(it=>!it.bed&&dcOwn().includes(it.id)).map(it=>`<img class="kmdeco" data-d="${it.id}" alt="" draggable="false" src="${it.src}" style="${dcStyle(it)}">`).join('');
+const kmBedUI=()=>{if(!dcOwn().length)return'';const o=bjGet();
+ const rows=DECO.filter(it=>dcOwn().includes(it.id)).map(it=>{const w=it.bed?o.W:dcD(it).w,L=dcLv(it.id);
+  return `<div class="kmadjr"><b>${esc(it.n)}</b><label>Tamaño<input type="range" id="${it.bed?'bj_W':'bj_d_'+it.id}" min="${it.bed?35:5}" max="${it.bed?100:90}" step="1" value="${w}"></label><div class="kmcap"><span>Capa</span><button class="chip" data-a="zcap:${it.id}:-1"${L<=0?' disabled':''}>⬇ Atrás</button><button class="chip" data-a="zcap:${it.id}:1"${L>=5?' disabled':''}>⬆ Adelante</button><small>${L==0?'al fondo':L==1?'detrás de Kerman':'delante de Kerman'}${L>2?' (+'+(L-2)+')':''}</small></div></div>`}).join('');
+ return `<button class="chip kmadjt" data-a="zbja:">${kmBedAdj?'Listo ✓':'Ajustar decoración'}</button>`+(kmBedAdj?`<div class="kmadj"><p class="sub" style="margin:0 0 4px;text-align:center">Mantén apretada una decoración (o a Kerman en su cama) y arrástrala para moverla 🌙</p>${rows}<div class="kmadjb"><button class="chip" data-a="zbjr:">Restablecer</button></div></div>`:'')};
+document.addEventListener('input',e=>{const id=e.target&&e.target.id;if(!id||id.slice(0,3)!='bj_')return;const o=bjGet(),v=+e.target.value;
+ if(id.slice(3,5)=='d_'){const did=id.slice(5),it=DECO.find(x=>x.id==did);if(!it)return;o.d=o.d||{};o.d[did]={...dcD(it),w:v};const el=document.querySelector('.kmdeco[data-d="'+did+'"]');if(el)el.style.width=v+'%'}
+ else o[id.slice(3)]=v;
  try{localStorage.setItem('nos-bed',JSON.stringify(o))}catch(x){}
- const st=document.getElementById('kmStage');if(st){const v=bjVars();for(const k in v)st.style.setProperty(k,v[k])}});
-/* arrastrar para ajustar: en modo "Ajustar cama", mantén apretada la cama (la mueve) o a Kerman (lo mueve dentro de la cama) */
-(()=>{let d=null;
+ const st=document.getElementById('kmStage');if(st){const vv=bjVars();for(const k in vv)st.style.setProperty(k,vv[k])}kmDfxSync()});
+/* arrastrar para ajustar: en modo "Ajustar decoración", mantén apretada una decoración o la cama (la mueve) o a Kerman (lo mueve dentro de la cama) */
+(()=>{let d=null;const AC={};
  const clamp=(v,k)=>{const L=BJ_L.find(x=>x[0]==k);return Math.max(L[2],Math.min(L[3],v))};
- const apply=()=>{const o=bjGet(),st=document.getElementById('kmStage');if(st){const v=bjVars();for(const k in v)st.style.setProperty(k,v[k])}
-  BJ_L.forEach(([k])=>{const i=document.getElementById('bj_'+k);if(i)i.value=o[k]})};
- document.addEventListener('pointerdown',e=>{if(!kmBedAdj||!bedOn())return;const st=document.getElementById('kmStage');if(!st||!st.contains(e.target))return;
-  const bed=st.querySelector('.kmbed');if(!bed)return;let m=null;
-  if(e.target.closest&&e.target.closest('#kmFrog'))m='f';
-  else{const r=bed.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)m='b'}
-  if(!m)return;e.stopPropagation();e.preventDefault();
-  const o=bjGet(),sr=st.getBoundingClientRect(),br=bed.getBoundingClientRect();
-  d={m,x:e.clientX,y:e.clientY,o:{...o},sw:sr.width,bw:br.width,bh:br.width*.5605};try{st.setPointerCapture(e.pointerId)}catch(x){}},true);
+ const apply=()=>{const st=document.getElementById('kmStage');if(st){const v=bjVars();for(const k in v)st.style.setProperty(k,v[k])}};
+ const inR=(e,r)=>e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+ const solid=(e,img)=>{const r=img.getBoundingClientRect();if(!inR(e,r))return false;
+  try{let c=AC[img.src];if(!c){c=document.createElement('canvas');c.width=160;c.height=Math.max(1,Math.round(160*img.naturalHeight/img.naturalWidth));c.getContext('2d').drawImage(img,0,0,c.width,c.height);AC[img.src]=c}
+   const x=Math.floor((e.clientX-r.left)/r.width*c.width),y=Math.floor((e.clientY-r.top)/r.height*c.height);return c.getContext('2d').getImageData(x,y,1,1).data[3]>25}catch(x){return true}};
+ document.addEventListener('pointerdown',e=>{if(!kmBedAdj||!dcOwn().length)return;const st=document.getElementById('kmStage');if(!st||!st.contains(e.target))return;
+  const sr=st.getBoundingClientRect(),bed=st.querySelector('.kmbed'),C=[];let idx=0;
+  if(bed&&e.target.closest&&e.target.closest('#kmFrog'))C.push({m:'f',z:2,i:1e6});
+  st.querySelectorAll('.kmdeco').forEach(x=>{if(solid(e,x))C.push({m:'d',el:x,z:+getComputedStyle(x).zIndex||0,i:idx});idx++});
+  if(bed&&solid(e,bed))C.push({m:'b',z:+getComputedStyle(bed).zIndex||0,i:idx});
+  if(!C.length)return;C.sort((p,q)=>q.z-p.z||q.i-p.i);const m=C[0].m,el=C[0].el;
+  e.stopPropagation();e.preventDefault();
+  const br=bed?bed.getBoundingClientRect():{width:1};
+  d={m,el,x:e.clientX,y:e.clientY,o:JSON.parse(JSON.stringify(bjGet())),sw:sr.width,bw:br.width,bh:br.width*.5605};try{st.setPointerCapture(e.pointerId)}catch(x){}},true);
  document.addEventListener('pointermove',e=>{if(!d)return;e.stopPropagation();e.preventDefault();const dx=e.clientX-d.x,dy=e.clientY-d.y,o=bjGet();
-  if(d.m=='b'){o.bx=clamp(d.o.bx+dx/d.sw*100,'bx');o.B=clamp(d.o.B-dy,'B')}
-  else{o.X=clamp(d.o.X+dx/d.bw*100,'X');o.Y=clamp(d.o.Y+dy/d.bh*100,'Y')}
-  apply()},true);
+  if(d.m=='b'){o.bx=clamp(d.o.bx+dx/d.sw*100,'bx');o.B=clamp(d.o.B-dy,'B');apply()}
+  else if(d.m=='f'){o.X=clamp(d.o.X+dx/d.bw*100,'X');o.Y=clamp(d.o.Y+dy/d.bh*100,'Y');apply()}
+  else{const it=DECO.find(x=>x.id==d.el.dataset.d),b0={...it.d,...((d.o.d||{})[it.id]||{})};o.d=o.d||{};
+   o.d[it.id]={...b0,x:Math.max(-10,Math.min(110,b0.x+dx/d.sw*100)),b:Math.max(-20,b0.b-dy)};d.el.style.left=o.d[it.id].x+'%';d.el.style.bottom=o.d[it.id].b+'px';kmDfxSync()}},true);
  const up=e=>{if(!d)return;d=null;try{localStorage.setItem('nos-bed',JSON.stringify(bjGet()))}catch(x){}};
  document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true)})();
+/* ---- Decoración con vida: lámpara que se enciende de noche, arbolito que titila, Kerman camina a su cama ---- */
+const lampOn=()=>{const h=new Date().getHours();return dcOwn().includes('dc-lampara')&&(h>=19||h<7)&&!kmSleeping()};
+const DFX_TREE=[[.58,.38],[.40,.52],[.33,.66],[.62,.60],[.27,.80],[.72,.78],[.50,.28],[.45,.74]];
+const kmDfxInner=()=>{let h='';const sl=kmSleeping(),g=id=>DECO.find(x=>x.id==id);
+ if(lampOn()){const o=dcD(g('dc-lampara'));h+=`<i class="dcglow" style="left:${o.x}%;bottom:calc(${o.b}px + ${(o.w*2.967*.8).toFixed(2)}cqw);width:${(o.w*5.5).toFixed(2)}cqw;height:${(o.w*5.5).toFixed(2)}cqw"></i>`}
+ if(dcOwn().includes('dc-arbol')&&!sl){const o=dcD(g('dc-arbol'));h+=DFX_TREE.map((p,i)=>`<i class="dcspk" style="left:calc(${o.x}% + ${((p[0]-.5)*o.w).toFixed(2)}cqw);bottom:calc(${o.b}px + ${((1-p[1])*o.w*1.562).toFixed(2)}cqw);animation-delay:${(i*.37).toFixed(2)}s"></i>`).join('')}
+ return h};
+function kmFxSync(){const st=document.getElementById('kmStage');if(!st)return;st.classList.toggle('lampon',lampOn());const c=document.getElementById('kmDfx');if(c){const h=kmDfxInner();if(c.dataset.h!=h){c.dataset.h=h;c.innerHTML=h}}}
+const kmDfxSync=kmFxSync;
+const kmStageOK=()=>V=='kerman'&&!!document.getElementById('kmStage');
+const kmBN=()=>['¡Buenas noches! 🌙 Zzz…','A mimir… 💤 ¡Hasta mañana!','¡Qué sueñito! 🌙 Buenas noches 💚','Buenas noches 🐸 Zzz…'][Math.floor(Math.random()*4)];
+let kmBedWalk=0;
+function kmGoBed(done){const st=document.getElementById('kmStage'),fg=document.getElementById('kmFrog'),bed=st&&st.querySelector('.kmbed');
+ let red=false;try{red=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){}
+ if(!st||!fg||!bed||kmBedWalk||document.hidden||red){done();return}
+ kmBedWalk=1;const a=st.getBoundingClientRect(),br=bed.getBoundingClientRect(),o=bjGet();
+ if(kmWk&&kmWk.m=='walk')kmWalkStop(0);
+ const w={x:kmX!=null?kmX/100*a.width:a.width/2,y:kmY},fh=fg.offsetHeight||fg.offsetWidth*.92;
+ const tx=Math.max(20,Math.min(a.width-20,br.left-a.left+br.width*.30)),ty=Math.max(22,Math.min(kmYMax(a.height,fh),o.B-4));
+ const dressed=!!(rpOn()||accOn());let last=performance.now(),ft=0,f=0;
+ kmSay('¡Ya es hora! Me voy a mi camita 🌙',4500);fg.classList.add('walk');
+ const end=()=>{kmBedWalk=0;fg.classList.remove('walk','wkb','wkc')};
+ const step=now=>{if(!kmStageOK()){kmBedWalk=0;return}
+  const dt=Math.min(.05,(now-last)/1000);last=now;const dx=tx-w.x,dy=ty-w.y,d=Math.hypot(dx,dy*1.3);
+  if(d<4){w.x=tx;w.y=ty;kmApplyW(st,w);kmWSave(w);end();done();return}
+  const sp=KM_WSP*1.5*dt;w.x+=dx/d*sp;w.y+=dy*1.3/d*sp/1.3;ft+=dt;if(ft>=.22){ft=0;f^=1}
+  let key;if(Math.abs(dx)>=Math.abs(dy*1.3)*.9)key=dx<0?(f?'stepL':'sideL'):(f?'stepR':'sideR');else key=dy>0?'back':(f?'walkFR':'walkFL');
+  if(dressed){fg.classList.add('wkc');fg.style.setProperty('--ln',((Math.abs(dx)>=Math.abs(dy*1.3)*.9)?(dx<0?-1:1)*3:0)+'deg')}else{fg.classList.toggle('wkb',key=='back');kmImg(key)}
+  kmApplyW(st,w);requestAnimationFrame(step)};
+ requestAnimationFrame(step)}
+/* Kerman comenta cuando se detiene sobre o junto a una decoración */
+const DECO_SAY={'dc-alfombra':['¡Qué suave está mi alfombra real! 👑','Me encanta pisar mi alfombra 🐸💚'],'dc-arbol':['¡Qué bonito está mi arbolito! 🎄','Las lucecitas del arbolito me encantan ✨'],'dc-lampara':['Mi lámpara corona 👑 ¡qué elegante!','Qué calentita la luz de mi lámpara 💡']};
+let kmDecoSayT=0;
+function kmDecoSay(st,w){if(Date.now()-kmDecoSayT<90000||kmBusy||kmSleeping()||Math.random()>.55)return;
+ const a=st.getBoundingClientRect(),px=a.left+w.x,py=a.bottom-w.y;
+ for(const el of st.querySelectorAll('.kmdeco')){const r=el.getBoundingClientRect(),id=el.dataset.d,lines=DECO_SAY[id];if(!lines)continue;
+  if(px>=r.left-20&&px<=r.right+20&&py>=r.top&&py<=r.bottom+20){kmDecoSayT=Date.now();kmSay(lines[Math.floor(Math.random()*lines.length)],3200);return}}}
+/* ---- regalos: le compras algo de la tienda de Kerman a la otra persona ---- */
+const giftBtn=(t,id,it)=>{if(!me)return'';const to=oth(),f=t=='ro'?'ropa':t=='acc'?'acc':'deco';
+ if((prof(to)[f]||[]).includes(id))return `<p class="mu" style="text-align:center;margin:8px 0 0;font-size:.8rem">${esc(pname(to))} ya lo tiene ✓</p>`;
+ return `<button class="bigb alt" style="margin-top:8px" data-a="zgift:${t}:${id}">🎁 Regalar a ${esc(pname(to))} · ${KC} ${it.price}</button>`};
+function kmGift(t,id){if(!me)return;const it=t=='ro'?rpGet(id):ktItems(t).find(x=>x.id==id);if(!it)return;
+ const to=oth(),f=t=='ro'?'ropa':t=='acc'?'acc':'deco',have=prof(to)[f]||[];
+ if(have.includes(id)){toast(pname(to)+' ya lo tiene ✓');return}
+ if(COINS(me)<it.price){toast('Te faltan KermanCoins');return}
+ if(D){try{const F=firebase.firestore.FieldValue;D.doc('profiles/'+me).set({coins:F.increment(-it.price)},{merge:true}).catch(er);D.doc('profiles/'+to).set({[f]:F.arrayUnion(id)},{merge:true}).catch(er)}catch(e){er(e)}}
+ else{locP(me,{coins:COINS(me)-it.price});locP(to,{[f]:[...have,id]})}
+ avisar(to,{id:'regalo-'+U(),k:'regalo',who:me,n:(t=='ro'?'Ropa de Kerman: ':t=='acc'?'Accesorio de Kerman: ':'Decoración de Kerman: ')+it.n});
+ ktPv=null;rpPv=null;toast('¡Regalo enviado a '+pname(to)+'! 🎁');render(1)}
 /* ---- Tienda de Kerman: comida · ropa · accesorios y decoración · cambio ---- */
 const KM_PRICE={galleta:2,fresa:3,sandia:4,mosca:2,pececito:4,camaron:4,pezglobo:6,pulpo:8,pezdorado:10,tiburon:14,ballena:18}; // KermanCoins por unidad
 const KM_GRP=[['Básicos',['galleta','fresa','sandia','mosca']],['Del mar',['pececito','camaron','pezglobo','pulpo','pezdorado','tiburon','ballena']]];
@@ -2133,7 +2225,7 @@ function ktiendaV(){
   +KM_GRP.map(([t,ids])=>`<div class="rph"><b>${t}</b><small>${ids.length}</small></div><div class="ktf">${ids.map(k=>{const f=KFOOD[k],pr=KM_PRICE[k];return `<button class="tile card" data-a="zkfb:${k}" aria-label="Comprar ${esc(f.n)}">${k==fav?'<b class="ktfv" title="Su comida favorita">♥</b>':''}<i class="ic">${KI[k]||`<span class="kme">${FIC[k]||f.e}</span>`}</i><b>${esc(f.n)}</b><span>${KC} ${pr}</span><small class="mu">Tiene ${+L[k]||0}</small></button>`}).join('')}</div>`).join('')}
  return hd('Tienda de Kerman',1)+bal+tabs+body}
 function rpShopMd(){const r=rpGet(rpPv);if(!r)return'';const own=rpOwn().includes(r.id);
- return `<div class="md" data-a="zrpx:"><div class="mkc" data-a="znop:"><div class="mkh"><b>Ropa de Kerman</b><button class="x" data-a="zrpx:" aria-label="Cerrar">✕</button></div><div class="rpbig">${rpPrev(r.id)}</div><p class="sub" style="text-align:center;margin:8px 0">${esc(r.n)}</p><p class="mu" style="text-align:center;margin:0 0 8px;font-size:.8rem">Muévelo para verlo desde otro ángulo</p>${own?'<div class="mu" style="text-align:center">Ya es tuya ✓ Póntela desde el Vestuario de Kerman</div>':`<button class="bigb" data-a="zrpb:${r.id}">Comprar · ${KC} ${r.price}</button>`}</div></div>`}
+ return `<div class="md" data-a="zrpx:"><div class="mkc" data-a="znop:"><div class="mkh"><b>Ropa de Kerman</b><button class="x" data-a="zrpx:" aria-label="Cerrar">✕</button></div><div class="rpbig">${rpPrev(r.id)}</div><p class="sub" style="text-align:center;margin:8px 0">${esc(r.n)}</p><p class="mu" style="text-align:center;margin:0 0 8px;font-size:.8rem">Muévelo para verlo desde otro ángulo</p>${own?'<div class="mu" style="text-align:center">Ya es tuya ✓ Póntela desde el Vestuario de Kerman</div>':`<button class="bigb" data-a="zrpb:${r.id}">Comprar · ${KC} ${r.price}</button>`}${giftBtn('ro',r.id,r)}</div></div>`}
 function rpVMd(){const L=rpList(),i=Math.max(0,Math.min(L.length-1,rpVi)),id=L[i],r=rpGet(id),on=rpOn()==id;
  const dots=L.map((x,j)=>`<i class="${j==i?'on':''}"></i>`).join('');
  const adj='';
