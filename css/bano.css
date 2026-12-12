@@ -1,0 +1,15 @@
+.kmmud, .kmfoam{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.kmfoam{z-index:2}
+.kmmud.rinse, .kmfoam.rinse{opacity:0;transition:opacity 1.4s ease-in,filter 1.4s;filter:blur(3px)}
+.kmsoap{position:absolute;left:87%;top:68%;width:92px;transform:translate(-50%,-50%) rotate(-12deg);z-index:6;cursor:grab;touch-action:none;filter:drop-shadow(0 8px 6px rgba(0,0,0,.28));transition:transform .15s,opacity .5s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.kmsoap svg{width:100%;display:block;pointer-events:none}
+.kmsoap.on{cursor:grabbing;transform:translate(-50%,-50%) rotate(8deg) scale(1.1)}
+.kmsoap.hint{animation:kmsoaph 1.3s ease-in-out infinite}
+.kmbathui{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:7;white-space:nowrap;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:20px;background:color-mix(in srgb,var(--sf) 88%,transparent);border:1px solid var(--bd);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.kmbathui button{padding:5px 12px;border-radius:14px;font-size:.8rem;font-weight:600}
+.kmbp{width:72px;height:10px;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--ac) 14%,var(--sf));box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
+.kmbp i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#7fd4f5,#e9fbff);transition:width .2s}
+.kmbb{position:absolute;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;border:2px solid #fff;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(150,215,255,.3));box-shadow:0 0 0 1px rgba(70,150,215,.45);animation:kmbb 1.6s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.kmbb{animation:none}}
+@keyframes kmsoaph{0%,100%{transform:translate(-50%,-50%) rotate(-12deg)}50%{transform:translate(-50%,-56%) rotate(-4deg) scale(1.06)}}
+@keyframes kmbb{0%{opacity:0;transform:translateY(10px) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1.2)}}
