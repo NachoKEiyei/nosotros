@@ -764,7 +764,7 @@ input::selection, textarea::selection, [contenteditable]::selection{background:H
 <script>
 </script>
 <script>/* ---- módulos: lo pesado se carga solo cuando se usa (la configuración, el tema y los datos son los mismos porque todo vive en la misma página) ---- */
-const MODS={juegos:{js:'js/juegos.js?v=1',css:'css/juegos.css?v=1'},calc:{js:'js/calc.js?v=1',css:'css/calc.css?v=1'},bano:{js:'js/bano.js?v=1',css:'css/bano.css?v=1'}};
+const MODS={juegos:{js:'js/juegos.js?v=4',css:'css/juegos.css?v=4'},calc:{js:'js/calc.js?v=1',css:'css/calc.css?v=1'},bano:{js:'js/bano.js?v=1',css:'css/bano.css?v=1'}};
 const modP={};
 function loadMod(n){if(modP[n])return modP[n];const m=MODS[n];if(!m)return Promise.reject(new Error('mod '+n));
  return modP[n]=new Promise((ok,no)=>{let k=0;const need=m.css?2:1,done=()=>{if(++k==need)ok()},fail=()=>{delete modP[n];no(new Error('mod '+n))};
@@ -1281,6 +1281,9 @@ IC.games='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="2
 /* iconos de línea (mismo estilo que el menú) */
 const _i=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 Object.assign(IC,{
+ g_gacha:_i('<circle cx="12" cy="9" r="6.5"/><path d="M7.5 14L6 21h12l-1.5-7"/><circle cx="9.8" cy="10" r="1.7"/><circle cx="14.2" cy="10.5" r="1.7"/><circle cx="12.3" cy="6.3" r="1.5"/><path d="M10.5 18h3"/>'),
+ g_info:_i('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/>'),
+ stats:_i('<path d="M4 20h16"/><path d="M7 20v-6M12 20V5M17 20v-10"/>'),
  g_ttt:_i('<path d="M8 3v18M16 3v18M3 8h18M3 16h18"/><circle cx="12" cy="12" r="2.3"/><path d="M4.2 4.2l2.6 2.6M6.8 4.2L4.2 6.8"/>'),
  g_c4:_i('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><circle cx="12" cy="9" r="1.5"/><circle cx="16" cy="9" r="1.5"/><circle cx="8" cy="14.5" r="1.5"/><circle cx="12" cy="14.5" r="1.5"/><circle cx="16" cy="14.5" r="1.5"/>'),
  g_mem:_i('<rect x="3.5" y="7" width="12" height="14" rx="2"/><path d="M7.5 4h11a2 2 0 0 1 2 2v11"/><path d="M9.5 16.4s-2.6-1.7-2.6-3.5a1.4 1.4 0 0 1 2.6-.8 1.4 1.4 0 0 1 2.6.8c0 1.8-2.6 3.5-2.6 3.5z"/>'),
@@ -1390,7 +1393,7 @@ function gamesV(){
  return hd('Juegos y herramientas')
  +`<div class="gtop"><button class="rb" data-a="zmk:" aria-label="Ver marcador"><i>${IC.trophy}</i>Marcador</button><button class="rb" data-a="zshop:" aria-label="Ir a la tienda"><i>${IC.shop}</i>Tienda</button></div>`
  +pl+(me?'':'<p class="sub" style="text-align:center;margin-top:8px">Toca quién eres para sumarte los puntos (también lo cambias en Configuración).</p>')
- +`<div class="sec">Juegos</div><p class="sub">Ganan puntos jugando (más si eligen una dificultad mayor). En la Tienda pueden cambiar sus puntos por ${KC} KermanCoins: cada ${COIN} puntos = 1.</p><div class="grid sq">${GAMES.map(g=>`<button class="tile card" data-a="zg:${g.id}" title="${esc(g.d)}"><i class="ic">${IC['g_'+g.id]}</i><b>${g.t}</b></button>`).join('')}</div>`
+ +`<div class="sec">Juegos</div><p class="sub">Ganan puntos jugando (más si eligen una dificultad mayor). En la Tienda pueden cambiar sus puntos por ${KC} KermanCoins: cada ${COIN} puntos = 1.</p><div class="grid sq">${GAMES.map(g=>`<button class="tile card" data-a="zg:${g.id}" title="${esc(g.d)}"><i class="ic">${IC['g_'+g.id]}</i><b>${g.t}</b></button>`).join('')}<button class="tile card" data-a="zg:gacha" title="Mete monedas y abre una cápsula"><i class="ic">${IC.g_gacha}</i><b>Gachapón</b></button></div>`
  +`<div class="sec">Herramientas</div><div class="grid sq"><button class="tile card" data-a="zrl:" title="Pon tus propias opciones y gírala"><i class="ic">${IC.roulette}</i><b>Ruleta</b></button><button class="tile card" data-a="zcalc:" title="Calculadora química y otros cálculos (notas por porcentajes, regla de tres…)"><i class="ic">${IC.calc}</i><b>Calculadora</b></button></div>`
  +(mkOpen?topV():'')}
 
@@ -1900,7 +1903,7 @@ function customRlV(){
 const bdTxt=t=>{const d=pd(t);return d.getDate()+' de '+MES[d.getMonth()]};
 function profHead(){
  const p=prof(pf),cj=p.canjes||[];
- return `<div class="card" style="text-align:center"><div style="display:flex;justify-content:center">${av(pf,'lg')}</div><div style="font-size:1.3rem;font-weight:600;margin-top:8px">${esc(pname(pf))}</div>${p.bday?`<div class="mu">🎂 ${esc(bdTxt(p.bday))}</div>`:''}<div class="stat"><span>⭐ ${PTS(pf)}</span><span>${KC} ${COINS(pf)}</span></div><button class="chip" data-a="dec:profiles" data-i="${pf}">✎ Editar foto, nombre y cumpleaños</button> <button class="chip" data-stat="${pf}">📊 Ver estadísticas</button></div>`
+ return `<div class="card" style="text-align:center"><div style="display:flex;justify-content:center">${av(pf,'lg')}</div><div style="font-size:1.3rem;font-weight:600;margin-top:8px">${esc(pname(pf))}</div>${p.bday?`<div class="mu">🎂 ${esc(bdTxt(p.bday))}</div>`:''}<div class="stat"><span>⭐ ${PTS(pf)}</span><span>${KC} ${COINS(pf)}</span></div><button class="chip" data-a="dec:profiles" data-i="${pf}">✎ Editar foto, nombre y cumpleaños</button> <button class="chip" data-stat="${pf}"><i style="display:inline-block;width:17px;height:17px;vertical-align:-3px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round">${IC.stats}</i>Ver estadísticas</button></div>`
  +`<div class="sec">Canjes</div>`+(cj.length?`<div class="card">${cj.slice().reverse().map(x=>`<div class="it ${x.u?'dn':''}"><i class="gi">${esc(x.e||'🎁')}</i><span class="t">${esc(x.n)}</span>${x.u?'<span class="tag">usado</span>':(x.id&&pf==me?`<button class="chip" data-a="zuse:${esc(x.id)}">Usar</button>`:'')}${x.t?`<span class="tag">${sh(x.t)}</span>`:''}</div>`).join('')}</div>`:`<div class="card" style="text-align:center"><span class="mu">Aquí aparecerán los canjes de la tienda.</span><div class="row" style="justify-content:center;margin-top:10px"><button data-a="zshop:">Ir a la tienda</button></div></div>`)
  +`<button class="tile card" style="width:100%;margin-top:14px" data-a="zcol:"><i class="ic">${IC.cards}</i><b>Coleccionables</b></button><div class="sec">Categorías</div>`}
 function gCol(){
@@ -2611,18 +2614,22 @@ function stAdd(k,o){if(!k)return;try{if(D){const F=firebase.firestore.FieldValue
 function statsOf(k){const p=prof(k),s=p.stats||{},L=data.letters||[],C=p.canjes||[],n=a=>(a||[]).length;
  const suma=(ids,get)=>(ids||[]).reduce((t,i)=>{try{return t+((get(i)||{}).price||0)}catch(e){return t}},0);
  const llego=l=>{try{return ctProg(l)>=1}catch(e){return true}};
- return{monedas:COINS(k),monedasGanadas:s.ganado||0,monedasGastadas:s.gastado||0,puntos:PTS(k),puntosGanados:s.puntosGanados||0,
+ const vales=C.reduce((t,c)=>t+((SHOP.find(x=>x.name==c.n)||{}).price||0),0),
+ valor=suma(p.ropa,rpGet)+suma(p.acc,accGet)+suma(p.deco,i=>DECO.find(d=>d.id==i)),
+ diarias=Object.values(p.claims||{}).reduce((t,v)=>t+(+v||0),0),
+ gastado=Math.max(s.gastado||0,valor-(s.gachaValor||0)+vales);
+ return{monedas:COINS(k),monedasDiarias:diarias,gastadoEnVales:vales,monedasGanadas:Math.max(s.ganado||0,diarias,COINS(k)+gastado),monedasGastadas:gastado,puntos:PTS(k),puntosGanados:s.puntosGanados||0,
  valorColeccion:suma(p.ropa,rpGet)+suma(p.acc,accGet)+suma(p.deco,i=>DECO.find(d=>d.id==i)),
  ropa:n(p.ropa),pijamas:(p.ropa||[]).filter(i=>i.startsWith('pillama')).length,accesorios:n(p.acc),decoraciones:n(p.deco),coleccionables:n(p.cards),
  canjes:C.length,canjesUsados:C.filter(c=>c.u).length,regalosHechos:s.regalos||0,
  juegosJugados:s.juegos||0,porJuego:Object.fromEntries(Object.entries(s).filter(([i])=>i.startsWith('j_')).map(([i,v])=>[i.slice(2),v])),
  cartasEnviadas:L.filter(l=>l.from==k).length,cartasRecibidas:L.filter(l=>l.to==k&&llego(l)).length,cartasSinLeer:L.filter(l=>l.to==k&&!l.read&&llego(l)).length,
- comidaComprada:s.comidaComprada||0,comidasDadas:s.comidas||0,banos:s.banos||0,abrazos:s.abrazos||0,
+ gacha:s.gacha||0,comidaComprada:s.comidaComprada||0,comidasDadas:s.comidas||0,banos:s.banos||0,abrazos:s.abrazos||0,
  recuerdos:n(data.memories),lugares:n(data.spots),proyectos:n(data.projects),eventos:n(data.events),itemsEnListas:n(data.items),itemsCumplidos:(data.items||[]).filter(i=>i.done).length}}
 
 function statsShow(k){const S=statsOf(k),N={mem:'Memorice',hang:'Ahorcado',snake:'Culebrita',bub:'Burbujas',hilos:'Hilos',fish:'Pesca',run:'Carrera'};
- const G=[['Dinero',[['KermanCoins ahora','monedas'],['Ganadas *','monedasGanadas'],['Gastadas *','monedasGastadas'],['Puntos ahora','puntos'],['Puntos ganados en juegos *','puntosGanados'],['Valor de ropa, accesorios y deco','valorColeccion']]],
- ['Colección',[['Prendas','ropa'],['Pijamas','pijamas'],['Accesorios','accesorios'],['Decoraciones','decoraciones'],['Coleccionables','coleccionables'],['Canjes','canjes'],['Canjes usados','canjesUsados'],['Regalos hechos *','regalosHechos']]],
+ const G=[['Dinero',[['KermanCoins ahora','monedas'],['Ganadas en total (aprox.)','monedasGanadas'],['Gastadas (aprox.)','monedasGastadas'],['De recompensas diarias','monedasDiarias'],['Gastadas en vales','gastadoEnVales'],['Puntos ahora','puntos'],['Puntos ganados en juegos *','puntosGanados'],['Valor de ropa, accesorios y deco','valorColeccion']]],
+ ['Colección',[['Prendas','ropa'],['Pijamas','pijamas'],['Accesorios','accesorios'],['Decoraciones','decoraciones'],['Coleccionables','coleccionables'],['Canjes','canjes'],['Canjes usados','canjesUsados'],['Cápsulas de gachapón *','gacha'],['Regalos hechos *','regalosHechos']]],
  ['Juegos',[['Partidas jugadas *','juegosJugados'],...Object.keys(S.porJuego).map(g=>[N[g]||g,'porJuego.'+g])]],
  ['Cartas',[['Enviadas','cartasEnviadas'],['Recibidas','cartasRecibidas'],['Sin leer','cartasSinLeer']]],
  ['Kerman',[['Comida comprada *','comidaComprada'],['Veces alimentado *','comidasDadas'],['Baños *','banos'],['Abrazos *','abrazos']]],
