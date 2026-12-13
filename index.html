@@ -1750,7 +1750,7 @@ function kmWalkTick(now){const w=kmWk;if(!w)return;
  w.r=requestAnimationFrame(kmWalkTick)}
 function kmApplyW(st,w){st.style.setProperty('--fx',w.x.toFixed(1)+'px');st.style.setProperty('--fy',w.y.toFixed(1)+'px');st.style.setProperty('--gy',w.y.toFixed(1)+'px');st.style.setProperty('--ws',kmWs(w.y))}
 function kermanV(){
- const _tb=kmToBed;kmToBed=0;
+ const _tb=kmToBed;kmToBed=0;vtWx();
  if(kmBathOn){kmBathOn=0;kmBT=null;kmBusy=0}
  if(!KS)KS=kmLoad();
  if(KS.p!=today()){KS.p=today();kmSoon()}
@@ -2127,7 +2127,7 @@ const DECO=[{id:'dc-alfombra',n:'Alfombra real',price:10,src:'deco/alfombra.webp
  {id:'dc-lampara',n:'Lámpara corona',price:12,src:'deco/lampara.webp',d:{x:9,b:30,w:11}},
  {id:'dc-arbol',n:'Arbolito real',price:15,src:'deco/arbol.webp',d:{x:27,b:26,w:24}},
  {id:'dc-cama',n:'Cama de Kerman',price:45,src:'deco/cama.webp',bed:1},
- {id:'dc-ventana',n:'Ventana',price:20,src:'deco/ventanadia.webp',srcN:'deco/ventananoche.webp',d:{x:72,b:150,w:26}}];
+ {id:'dc-ventana',n:'Ventana',price:20,src:'deco/ventanadia.webp',srcN:'deco/ventananoche.webp',srcR:'deco/ventanalluvia.webp',d:{x:72,b:150,w:26}}];
 Object.assign(IC,{r_swap:_i('<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>')});
 const accOwn=()=>(me&&prof(me).acc)||[],accL=()=>{const p=me?prof(me):{};const l=Array.isArray(p.accOnL)?p.accOnL:(p.accOn?[p.accOn]:[]);return l.filter(id=>accOwn().includes(id)&&accGet(id))},accOn=()=>accL()[0]||'',dcOwn=()=>(me&&prof(me).deco)||[],bedOn=()=>dcOwn().includes('dc-cama');
 const accGet=id=>ACC.find(a=>a.id==id);
@@ -2143,8 +2143,11 @@ const accOv=(id,stage)=>{const a=accGet(id);if(!a)return'';const g=accGeom(a,sta
 const accLayer=(l,stage)=>accL().filter(id=>accLy(id)==l).map(id=>accOv(id,stage)).join(''),accStack=(rid,stage)=>accLayer(0,stage)+(rid?rpOv(rid,stage):'')+accLayer(1,stage);
 function accRefresh(){document.querySelectorAll('img[data-ac]').forEach(i=>{const a=accGet(i.dataset.ac);if(!a)return;const g=accGeom(a,!i.closest('.rpv'));i.style.left=g.x.toFixed(2)+'%';i.style.top=g.y.toFixed(2)+'%';i.style.width=g.w.toFixed(2)+'%';i.style.transform='scale('+g.s+')'})}
 function kmAlt(i){const l=(i.dataset.alt||'').split(',').filter(Boolean),n=l.shift();if(!n){i.onerror=null;return}i.dataset.alt=l.join(',');i.src=i.src.replace(/[^\/]+(\.\w+)$/,n+'$1')}
-const vtNight=()=>{const h=new Date().getHours();return h>=19||h<7},dcSrc=it=>it.srcN&&vtNight()?it.srcN:it.src;
-setInterval(()=>{const it=DECO.find(d=>d.id=='dc-ventana');if(!it)return;const u=dcSrc(it);document.querySelectorAll('img[data-d="dc-ventana"],.dcimg[src*="ventana"]').forEach(i=>{if(!i.src.endsWith(u))i.src=u})},6e4);
+let vtRain=false;const vtNight=()=>{const h=new Date().getHours();return h>=19||h<7},dcSrc=it=>it.srcR&&vtRain?it.srcR:it.srcN&&vtNight()?it.srcN:it.src;
+const vtSwap=()=>{const it=DECO.find(d=>d.id=='dc-ventana');if(!it)return;const u=dcSrc(it);document.querySelectorAll('img[data-d="dc-ventana"],.dcimg[src*="ventana"]').forEach(i=>{if(!i.src.endsWith(u))i.src=u})};
+const VT_R=c=>(c>=51&&c<=67)||(c>=80&&c<=82)||c>=95;
+function vtWx(){const L=wxLoc();if(!L)return;wxFor(L).then(E=>{if(!E)return;const d=new Date(),k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':00',h=E.h[k];if(!h)return;const r=VT_R(h.c);if(r!==vtRain){vtRain=r;vtSwap()}})}
+setInterval(()=>{vtWx();vtSwap()},6e4);setTimeout(vtWx,3000);
 Object.assign(IC,{r_moon:_i('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>')});
 document.addEventListener('pointerdown',e=>{const v=e.target.closest&&e.target.closest('.rpst .rpv');if(!v||!accSel||!accL().includes(accSel))return;e.stopPropagation();rpX0=null;const r=v.getBoundingClientRect(),o=accAdj()[accSel]||(accAdj()[accSel]={});accDg={id:accSel,x:e.clientX,y:e.clientY,w:r.width,h:r.height,dx:o.dx||0,dy:o.dy||0};try{v.setPointerCapture(e.pointerId)}catch(x){}},true);
 document.addEventListener('pointermove',e=>{if(!accDg)return;const o=accAdj()[accDg.id];o.dx=+(accDg.dx+(e.clientX-accDg.x)/accDg.w*100).toFixed(2);o.dy=+(accDg.dy+(e.clientY-accDg.y)/accDg.h*100).toFixed(2);accRefresh()});
@@ -2189,7 +2192,7 @@ const kmBedSt=()=>{if(!bedOn())return'';const v=bjVars();return Object.keys(v).m
 const dcLv=id=>{const v=(bjGet().L||{})[id];return v==null?(id=='dc-alfombra'||id=='dc-ventana'?0:1):v},dcZ=id=>{const L=dcLv(id);return L<2?L:L+2};
 const dcD=it=>({...it.d,...((bjGet().d||{})[it.id]||{})});
 const dcStyle=it=>{const o=dcD(it);return `left:${o.x}%;bottom:${o.b}px;width:${o.w}%;z-index:${dcZ(it.id)}`};
-const kmDecoHtml=()=>DECO.filter(it=>!it.bed&&dcOwn().includes(it.id)).map(it=>`<img class="kmdeco" data-d="${it.id}" alt="" draggable="false" src="${dcSrc(it)}" style="${dcStyle(it)}">`).join('');
+const kmDecoHtml=()=>DECO.filter(it=>!it.bed&&dcOwn().includes(it.id)).map(it=>`<img class="kmdeco" data-d="${it.id}"${it.srcR?` onerror="this.onerror=null;this.src='${it.src}'"`:''} alt="" draggable="false" src="${dcSrc(it)}" style="${dcStyle(it)}">`).join('');
 const kmBedUI=()=>{if(!dcOwn().length)return'';const o=bjGet();
  const rows=DECO.filter(it=>dcOwn().includes(it.id)).map(it=>{const w=it.bed?o.W:dcD(it).w,L=dcLv(it.id);
   return `<div class="kmadjr"><b>${esc(it.n)}</b><label>Tamaño<input type="range" id="${it.bed?'bj_W':'bj_d_'+it.id}" min="${it.bed?35:5}" max="${it.bed?100:90}" step="1" value="${w}"></label><div class="kmcap"><span>Capa</span><button class="chip" data-a="zcap:${it.id}:-1"${L<=0?' disabled':''}>⬇ Atrás</button><button class="chip" data-a="zcap:${it.id}:1"${L>=5?' disabled':''}>⬆ Adelante</button><small>${L==0?'al fondo':L==1?'detrás de Kerman':'delante de Kerman'}${L>2?' (+'+(L-2)+')':''}</small></div></div>`}).join('');
@@ -2465,6 +2468,12 @@ async function ctSeal(){
  const km=ctKm(from,to),wx=await ctWx(from,to),pl=ctPlanFly(from,to,km,wx,Date.now()),fin=pl[pl.length-1].t;ctPlan={from,to,km,wx};
  ctShow(`<div class="ct-env ct-s-${ctSt(ctD.style)}"><div class="ct-flap"></div><div class="ct-seal"><svg viewBox="0 0 24 24">${CT_SELLO[ctD.style]||CT_SELLO.x}</svg></div></div><div class="ct-to">Para ${esc(pname(oth()))}</div><div class="ct-panel"><label for="ct_sub">Título de la carta</label><input id="ct_sub" maxlength="60" autocomplete="off" placeholder="Ej: Para cuando me extrañes" value="${esc(ctD.sub||'')}"><div class="ct-sch"><button type="button" class="on" aria-pressed="true" data-c="when" data-i="now">Enviar ahora</button><button type="button" aria-pressed="false" data-c="when" data-i="later">Programar</button></div><div id="ct_sch" hidden><label for="ct_dt">Fecha y hora de salida</label><input type="datetime-local" id="ct_dt" min="${ctLoc(Date.now()+3e5)}" max="${ctLoc(Date.now()+13*864e5)}"></div><div class="ct-km">📍 Los separan ${Math.round(km)} km${wx?'':' · no pude consultar el clima'}</div><div id="ct_eta" aria-live="polite"></div><div class="ct-btns"><button data-c="write">Seguir escribiendo</button><button class="pri" id="ct_go" data-c="send">${ctS('bird')}Soltar la paloma</button></div></div>`);ctEta();
 }
+async function ctResched(l){const a=l.a,b=l.b;if(!a||!b)return toast('No puedo recalcular esta carta');
+ const km=ctKm(a,b),wx=await ctWx(a,b);ctPlan={from:a,to:b,km,wx,at:l.sent,later:1,rid:l.id};
+ ctShow(`<h2>Cambiar la hora de salida</h2><div class="ct-panel"><label for="ct_dt">Fecha y hora de salida</label><input type="datetime-local" id="ct_dt" value="${ctLoc(l.sent)}" min="${ctLoc(Date.now()+3e5)}" max="${ctLoc(Date.now()+13*864e5)}"><div id="ct_eta" aria-live="polite"></div><div class="ct-btns"><button data-c="rback" data-i="${esc(l.id)}">Volver</button><button data-c="rnow" data-i="${esc(l.id)}">Soltar ahora</button><button class="pri" data-c="rsave" data-i="${esc(l.id)}">Guardar</button></div></div>`);ctEta()}
+function ctResave(l,now){if(!ctPlan||ctPlan.rid!=l.id)return;if(!now&&!ctPlan.at)return toast('Elige una fecha y hora que aún no pasen');
+ const at=now?Date.now():Math.max(ctPlan.at,Date.now()),pl=ctPlanFly(ctPlan.from,ctPlan.to,ctPlan.km,ctPlan.wx,at),o={sent:at,arrive:pl[pl.length-1].t,plan:pl};ctPlan=null;upd('letters',l.id,o);
+ ctEnv(now?`La paloma salió. Llegará el ${ctHora(o.arrive)}.`:`Hora cambiada. La paloma saldrá el ${ctHora(at)} y llegará el ${ctHora(o.arrive)}.`,ctX,l.style);toast(now?'La paloma salió volando':'Hora actualizada')}
 function ctSend(){if(!ctPlan)return;const sb=(ctD.sub||'').trim();if(!sb){const i=ctOv&&ctOv.querySelector('#ct_sub');if(i){i.classList.add('bad');i.focus()}return toast('Ponle un título a tu carta')}if(ctPlan.later&&!ctPlan.at)return toast('Elige una fecha y hora que aún no pasen');const now=Date.now(),{from,to,km,wx}=ctPlan,at=ctPlan.later?Math.max(ctPlan.at,now):now,plan=ctPlanFly(from,to,km,wx,at),sch=at>now+6e4;ctPlan=null;
  const l={style:ctSt(ctD.style),from:me,to:oth(),title:ctD.title.trim(),sub:sb,body:ctD.body.trim(),ps:(ctD.ps||'').trim(),font:ctFnt(ctD.font),sent:at,arrive:plan[plan.length-1].t,plan,a:{lat:from.lat,lon:from.lon},b:{lat:to.lat,lon:to.lon},read:false};
  put('letters',l);ctD={title:'',body:''};try{localStorage.removeItem('nos-carta')}catch(e){}
@@ -2510,7 +2519,7 @@ function ct3d(box,l){
   if(sigue)m.easeTo({center:at(p),duration:1000,easing:t=>t})};
 }
 function ctTrack(l){
- ctShow(`<h2>${ctS('bird')}${l.from==me?(ctWait(l)?'Tu paloma espera la hora de salida':'Tu paloma va en camino'):'Una paloma viene hacia ti'}</h2><div id="ctMap"></div><div class="ct-bar"><i id="ctBar"></i></div><p id="ctInfo"></p><div class="ct-btns">${ctFlat?'':'<button data-v>'+ctS('world')+'Ver el mundo / seguirla</button>'}${l.from==me&&ctWait(l)?`<button data-c="del" data-i="${esc(l.id)}" data-o="Cancelar envío">Cancelar envío</button>`:''}<button data-c="dim" data-i="${esc(l.id)}">${ctFlat?'Ver en 3D':'Ver mapa plano'}</button>${ctX}</div>`);
+ ctShow(`<h2>${ctS('bird')}${l.from==me?(ctWait(l)?'Tu paloma espera la hora de salida':'Tu paloma va en camino'):'Una paloma viene hacia ti'}</h2><div id="ctMap"></div><div class="ct-bar"><i id="ctBar"></i></div><p id="ctInfo"></p><div class="ct-btns">${ctFlat?'':'<button data-v>'+ctS('world')+'Ver el mundo / seguirla</button>'}${l.from==me&&ctWait(l)?`<button data-c="resched" data-i="${esc(l.id)}">Cambiar hora</button><button data-c="del" data-i="${esc(l.id)}" data-o="Cancelar envío">Cancelar envío</button>`:''}<button data-c="dim" data-i="${esc(l.id)}">${ctFlat?'Ver en 3D':'Ver mapa plano'}</button>${ctX}</div>`);
  ctOv.track=l;
  const box=ctOv,A=[l.a.lat,l.a.lon],B=[l.b.lat,l.b.lon],total=ctKm(l.a,l.b);
  const at=p=>[A[0]+(B[0]-A[0])*p,A[1]+(B[1]-A[1])*p];
@@ -2558,7 +2567,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b
    ctOv.querySelector('#ct_go').innerHTML=ctS('bird')+(later?'Programar envío':'Soltar la paloma');ctEta()}
   else if(c=='ps'){ctD.ps=ctD.ps??'';ctWrite();const t=ctOv.querySelector('#ct_p');if(t){t.focus();t.scrollIntoView({block:'center'})}}
   else if(c=='nops'){const y=ctOv.scrollTop;delete ctD.ps;try{localStorage.setItem('nos-carta',JSON.stringify(ctD))}catch(x){}ctWrite();ctOv.scrollTop=y}
- else if(c=='del'&&l)sure(b,()=>{del('letters',l.id);ctClose();render(1)});
+ else if(c=='resched'&&l)ctResched(l);
+  else if(c=='rback'&&l){ctPlan=null;ctTrack(l)}
+  else if(c=='rsave'&&l)ctResave(l,0);
+  else if(c=='rnow'&&l)ctResave(l,1);
+  else if(c=='del'&&l)sure(b,()=>{del('letters',l.id);ctClose();render(1)});
 });
 addEventListener('hashchange',()=>{if(V!='cartas')ctClose()});
 document.addEventListener('keydown',e=>{if(!ctOv)return;if(e.key=='Escape'){ctClose();render(1);return}if(e.key!='Tab')return;const f=[...ctOv.querySelectorAll('button:not([disabled]),input,textarea')].filter(x=>x.offsetParent);if(!f.length){e.preventDefault();return}const a=f[0],z=f[f.length-1],on=document.activeElement;if(e.shiftKey&&(on===a||on===ctOv)){e.preventDefault();z.focus()}else if(!e.shiftKey&&on===z){e.preventDefault();a.focus()}});
