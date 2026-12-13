@@ -754,6 +754,7 @@ input::selection, textarea::selection, [contenteditable]::selection{background:H
 .acadj{margin-top:10px;padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--ac) 10%,var(--sf))}
 .acsz{display:flex;align-items:center;gap:10px;margin:8px 0}.acsz input{flex:1}
 .rptabs{justify-content:center;margin:2px 0 8px}
+.kmfrog img.kmacc.kmaccu,.rpv img.kmacc.kmaccu{z-index:0}
 </style></head><body>
 <div id="app"></div><div id="fr"></div><div id="md"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -2138,7 +2139,7 @@ const accNext=id=>[...accL().filter(x=>(accGet(x)||{}).c!=(accGet(id)||{}).c),id
 const accGeom=(a,stage)=>{const o=accAdj()[a.id]||{};let x=a.pos.x+(o.dx||0),y=a.pos.y+(o.dy||0),w=a.pos.w;
  if(stage){const S=RP_ST;x=(S.a*x/100*S.MW+S.bx)/S.W*100;y=(S.a*y/100*S.MH+S.by)/S.H*100;w=S.a*w/100*S.MW/S.W*100}return{x,y,w,s:o.s||1}};
 const accOv=(id,stage)=>{const a=accGet(id);if(!a)return'';const g=accGeom(a,stage);
- return `<img class="kmcl kmacc" data-ac="${a.id}"${a.alt?` data-alt="${a.alt.join(',')}" onerror="kmAlt(this)"`:''} alt="" draggable="false" src="${a.src}" style="left:${g.x.toFixed(2)}%;top:${g.y.toFixed(2)}%;width:${g.w.toFixed(2)}%;transform:scale(${g.s})">`};
+ return `<img class="kmcl kmacc${accLy(a.id)?'':' kmaccu'}" data-ac="${a.id}"${a.alt?` data-alt="${a.alt.join(',')}" onerror="kmAlt(this)"`:''} alt="" draggable="false" src="${a.src}" style="left:${g.x.toFixed(2)}%;top:${g.y.toFixed(2)}%;width:${g.w.toFixed(2)}%;transform:scale(${g.s})">`};
 const accLayer=(l,stage)=>accL().filter(id=>accLy(id)==l).map(id=>accOv(id,stage)).join(''),accStack=(rid,stage)=>accLayer(0,stage)+(rid?rpOv(rid,stage):'')+accLayer(1,stage);
 function accRefresh(){document.querySelectorAll('img[data-ac]').forEach(i=>{const a=accGet(i.dataset.ac);if(!a)return;const g=accGeom(a,!i.closest('.rpv'));i.style.left=g.x.toFixed(2)+'%';i.style.top=g.y.toFixed(2)+'%';i.style.width=g.w.toFixed(2)+'%';i.style.transform='scale('+g.s+')'})}
 function kmAlt(i){const l=(i.dataset.alt||'').split(',').filter(Boolean),n=l.shift();if(!n){i.onerror=null;return}i.dataset.alt=l.join(',');i.src=i.src.replace(/[^\/]+(\.\w+)$/,n+'$1')}
