@@ -153,3 +153,40 @@
 @keyframes fspi{from{transform:scale(.2) rotate(-25deg)}}
 @keyframes fsray{to{transform:rotate(360deg)}}
 @keyframes fsbp{to{transform:scale(1.04)}}
+/* ===== Gachapón ===== */
+.ga{text-align:center}
+.ga-top,.ga-modes{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.ga-modes{justify-content:center;flex-wrap:wrap}
+.ga-m{display:block;width:100%;max-width:270px;margin:0 auto 10px}
+.ga-k{transform-origin:135px 236px}
+.ga-spin .ga-k{animation:gak .8s linear var(--d) 2}
+.ga-spin .ga-b circle,.ga-spin .ga-b path{animation:gab .22s ease-in-out var(--d) 6 alternate}
+.ga-spin{position:relative}
+.ga-drop{position:absolute;left:calc(50% - 22px);bottom:16px;width:44px;height:44px;border:3px solid #4a3a33;border-radius:50%;background:linear-gradient(#fffaf3 48%,#4a3a33 49% 54%,var(--c) 55%);animation:gad 1.7s ease-in var(--d) both}
+.ga-e{font-size:4rem}
+.ga-ov{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(40,20,30,.5)}
+@keyframes gak{to{transform:rotate(360deg)}}
+@keyframes gab{to{translate:2px -5px}}
+@keyframes gad{0%,60%{transform:translateY(-70px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
+@keyframes gap{from{transform:scale(.4) rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){.ga *{animation:none!important}}
+.ga-i{display:inline-flex;vertical-align:middle;margin-right:5px;font-style:normal}
+.ga-i svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ga-i.big{display:flex;justify-content:center;align-items:center;width:54px;height:54px;margin:0 auto 8px;border-radius:50%;background:color-mix(in srgb,var(--ac) 18%,var(--sf));color:var(--ac)}
+.ga-i.big svg{width:30px;height:30px}
+.ga-prize,.ga-box{border:3px solid #4a3a33;border-radius:30px 24px 32px 22px}
+.ga-prize{width:100%;max-width:280px;padding:20px;display:grid;gap:8px;justify-items:center;text-align:center;background:radial-gradient(circle at 50% 35%,#fffaf3 35%,var(--c));color:#4a3a33;animation:gap .45s ease-out}
+.ga-prize em{font-style:normal;font-weight:700;background:var(--c);border-radius:14px 10px 15px 9px;padding:3px 14px}
+.ga-prize img,.ga-prize svg{width:130px;height:130px;object-fit:contain}
+.ga-box{width:100%;max-width:400px;max-height:85vh;overflow:auto;padding:18px;background:var(--sf);color:var(--fg);text-align:center}
+.ga-hd h2{margin:0}
+.ga-r{margin-top:10px;border:2px solid #4a3a33;border-radius:16px 12px 18px 13px;overflow:hidden}
+.ga-r summary{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:10px 14px;text-align:left;background:color-mix(in srgb,var(--c) 45%,var(--sf));cursor:pointer;list-style:none}
+.ga-r summary::-webkit-details-marker{display:none}
+.ga-bar{grid-column:1/-1;height:8px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,#4a3a33 12%,transparent)}
+.ga-bar i{display:block;height:100%;border-radius:6px;background:var(--c);filter:brightness(.78) saturate(1.2)}
+.ga-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px}
+.ga-it{display:grid;justify-items:center;align-content:start;gap:2px;font-size:.75rem;line-height:1.2}
+.ga-it>div{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:color-mix(in srgb,var(--c) 40%,#fffaf3)}
+.ga-it img,.ga-it svg{width:42px;height:42px;object-fit:contain}
+.ga-it .ga-e{font-size:1.8rem}
