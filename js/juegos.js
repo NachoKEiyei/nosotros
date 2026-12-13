@@ -2,11 +2,12 @@
 
 
 /* ---- empezar / jugar ---- */
-function openGame(id){if(!me){toast('Primero toca quién eres 👆');return}gm={g:id,setup:1,lvSel:loadLv(id)};V='game';render(1)}
+function openGame(id){if(!me){toast('Primero toca quién eres 👆');return}if(id=='gacha'){gm={g:id,setup:1,m:'n',st:'idle'};V='game';render(1);return}gm={g:id,setup:1,lvSel:loadLv(id)};V='game';render(1)}
 function startMode(m){const g=gm.g,sel=gm.lvSel??1;gm={g,mode:m,lvSel:sel,lv:(GLV[g]&&!(g=='hang'&&m!='cpu'))?sel:null};({ttt:iTtt,c4:iC4,mem:iMem,rps:iRps,hang:iHang,snake:iSnake,bub:iBub,hilos:iHilos,fish:iFish,run:iRun})[g]();render(1);if(g=='snake')snakeGo();if(g=='bub')bubGo();if(g=='fish')fishGo();if(g=='run')runGo()}
 function gPlay(v){({ttt:pTtt,c4:pC4,mem:pMem,rps:pRps,hang:pHang})[gm.g](gm.g=='ttt'||gm.g=='c4'||gm.g=='mem'?+v:v)}
 function gameV(){
  if(!gm)return hd('Juegos',1);
+ if(gm.g=='gacha')return gachaV();
  const g=GAMES.find(x=>x.id==gm.g);
  if(gm.setup)return hd(g.t,1)+`<div class="card" style="text-align:center"><i class="ic" style="margin:0 auto 10px">${IC['g_'+g.id]}</i><p style="margin:6px 0">${esc(g.d)}.</p>${g.id=='fish'?'<button class="fs-i2" data-a="zfinfo:"><i>i</i>¿Cómo se juega?</button>':''}<p class="mu">Juegas como <b>${esc(pname(me))}</b>${GMODES[gm.g].length>1?'. ¿Cómo quieres jugar?':''}</p>${lvUI(gm.g)}<div style="display:grid;gap:10px;max-width:340px;margin:14px auto 0">${GMODES[gm.g].map(([k,l])=>`<button class="bigb" data-a="zm:${k}">${l}</button>`).join('')}</div></div>`+(fsInfo&&g.id=='fish'?fishInfoMd():'');
  return hd(g.t,1)+({ttt:gTtt,c4:gC4,mem:gMem,rps:gRps,hang:gHang,snake:gSnake,bub:gBub,hilos:gHilos,fish:gFish,run:gRun})[gm.g]()+(gm.res?resMd():gm.ask?askMd():'')+(fsInfo&&gm.g=='fish'?fishInfoMd():'')}
@@ -695,3 +696,51 @@ document.addEventListener('pointermove',e=>{
  hSync()});
 const hEndDrag=()=>{if(!hSel)return;hSel.el.classList.remove('drag');const s=hSel;hSel=null;if(gm===s.G&&s.p.c!==s.c0)hAfter(gm)};
 document.addEventListener('pointerup',hEndDrag);document.addEventListener('pointercancel',hEndDrag);
+
+/* ===== Gachapón de Kerman ===== */
+/* CONFIGURA AQUÍ: precio y % de cada rareza [Común, Poco común, Raro, Épico, Legendario] */
+const GA_M={n:{t:'Normal',price:1,w:[82,15,2.4,.5,.1]},p:{t:'Premium',price:25,w:[18,24,32,19,7]}};
+const GA_R=[['Común','#a9d9b0'],['Poco común','#a8d3ee'],['Raro','#c9b6ec'],['Épico','#f6b3c6'],['Legendario','#f8d479']];
+const gaTier=p=>p<=4?0:p<=11?1:p<=24?2:p<=39?3:4;
+const GA_F={ro:'ropa',acc:'acc',deco:'deco'};
+/* puede salir todo; si ropa, accesorio o deco ya es tuyo, se paga su valor en monedas */
+function gaPool(){
+ return[...Object.entries(KFOOD).map(([id,f])=>({t:'food',id,n:f.n,price:KM_PRICE[id]})),
+  ...[['ro',ROPA],['acc',ACC],['deco',DECO]].flatMap(([t,L])=>L.map(x=>({t,id:x.id,n:x.n,price:x.price})))].filter(x=>x.price)}
+/* probabilidad real de cada premio: rareza y, dentro de ella, lo más caro sale menos */
+function gaOdds(m){const P=gaPool(),W=GA_M[m].w,sum=GA_R.map((_,i)=>P.filter(x=>gaTier(x.price)==i).reduce((a,x)=>a+1/x.price,0)),tot=W.reduce((a,w,i)=>a+(sum[i]?w:0),0);
+ return P.map(x=>{const r=gaTier(x.price);return{...x,r,pr:W[r]/tot*(1/x.price)/sum[r]}})}
+function gaPic(x){try{
+ if(x.t=='food')return FIC[x.id]||`<span class="ga-e">${KFOOD[x.id].e}</span>`;
+ const src=x.t=='ro'?rpSrc(rpGet(x.id)):x.t=='acc'?accGet(x.id).src:dcSrc(DECO.find(d=>d.id==x.id));
+ return `<img src="${src}" alt="">`}catch(e){return'<span class="ga-e">🎁</span>'}}
+function gaPull(){const G=gm,m=GA_M[G.m];if(!G||G.st!='idle')return;
+ if(COINS(me)<m.price){toast('Te faltan KermanCoins');return}
+ const O=gaOdds(G.m);let r=Math.random(),it=O[O.length-1];for(const x of O){r-=x.pr;if(r<0){it=x;break}}
+ addCoins(me,-m.price);
+ if(it.t=='food')larderAdd(it.id,1);
+ else if(((prof(me)||{})[GA_F[it.t]]||[]).includes(it.id)){it={...it,dup:1};addCoins(me,it.price)}
+ else{const f=GA_F[it.t];if(D){try{D.doc('profiles/'+me).set({[f]:firebase.firestore.FieldValue.arrayUnion(it.id)},{merge:true}).catch(er)}catch(e){er(e)}}else locP(me,{[f]:[...(prof(me)[f]||[]),it.id]})}
+ if(typeof stAdd=='function')stAdd(me,{gacha:1,gachaValor:it.t=='food'||it.dup?0:it.price});
+ G.st='spin';G.got=it;G.t0=Date.now();sfx('pop');vib(30);render(1);
+ setTimeout(()=>{if(gm!==G)return;G.st='show';sfx(it.r>=3?'win':'coin');vib([30,40,30]);render(1)},1700)}
+function gaBalls(){const c=GA_R.map(r=>r[1]);
+ return[[62,150],[98,156],[136,152],[172,148],[204,154],[78,122],[118,126],[156,120],[190,124],[100,96],[140,92],[172,98]].map(([x,y],i)=>`<g class="ga-b" transform="translate(${x} ${y}) rotate(${i*47%70-35})"><circle r="17" fill="#fffaf3"/><path d="M-17 0A17 17 0 0 0 17 0Z" fill="${c[i*3%5]}"/><path d="M-17 1Q0 -3 17 0" fill="none"/><circle r="17" fill="none"/></g>`).join('')}
+function gaMachine(){return `<svg class="ga-m" viewBox="0 0 270 340" aria-hidden="true"><defs><filter id="gacr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".09" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></defs>
+<g filter="url(#gacr)" stroke="#4a3a33" stroke-width="3" stroke-linecap="round">
+<circle cx="135" cy="108" r="100" fill="#dff1fa" fill-opacity=".7"/>${gaBalls()}
+<path d="M62 72Q78 34 118 24" fill="none" stroke="#fff" stroke-width="9"/>
+<path d="M40 180Q135 200 230 180L246 322Q135 334 24 322Z" fill="#f4a9bd"/>
+<path d="M48 205l-9 24M60 208l-14 40M214 262l-12 34M226 270l-9 26" stroke="#fff" opacity=".6"/>
+<circle cx="135" cy="236" r="28" fill="#fff3d6"/><g class="ga-k"><path d="M112 236H158" stroke-width="10"/></g>
+<path d="M96 318v-26q0-20 39-20t39 20v26Z" fill="#8c5f6d"/>
+<path d="M118 14q17-16 34 0l-2 12h-30Z" fill="#f8d479"/></g></svg>`}
+function gaInfo(){const O=gaOdds(gm.m),pc=v=>(v*100<1?(v*100).toFixed(2):(v*100).toFixed(1)).replace('.',',')+'%';
+ return `<div class="ga-ov"><div class="ga-box"><div class="ga-hd"><i class="ga-i big">${IC.g_gacha}</i><h2>Probabilidades</h2><span>${GA_M[gm.m].t}, ${GA_M[gm.m].price} ${KC}</span></div>${GA_R.map(([n,c],i)=>{const L=O.filter(x=>x.r==i).sort((a,b)=>b.pr-a.pr);if(!L.length)return'';const t=L.reduce((a,x)=>a+x.pr,0);return `<details class="ga-r" style="--c:${c}"${i==4?' open':''}><summary><b>${n}</b><b>${pc(t)}</b><span class="ga-bar"><i style="width:${Math.max(3,t*100)}%"></i></span></summary><div class="ga-g">${L.map(x=>`<div class="ga-it"><div>${gaPic(x)}</div><span>${esc(x.n)}</span><b>${pc(x.pr)}</b></div>`).join('')}</div></details>`}).join('')}<p class="mu">Toca una rareza para ver sus premios. Si te sale algo que ya tienes, recibes su valor en monedas.</p><button class="pri" data-gc="info">Cerrar</button></div></div>`}
+function gachaV(){const G=gm,m=GA_M[G.m],spin=G.st=='spin',x=G.got;
+ return hd('Gachapón',1)+`<div class="card ga"><i class="ga-i big">${IC.g_gacha}</i><div class="ga-top"><span>${KC} <b>${COINS(me)}</b></span><button class="chip" data-gc="info"><i class="ga-i">${IC.g_info}</i>Probabilidades</button></div>
+<div class="ga-modes">${Object.entries(GA_M).map(([k,v])=>`<button class="chip${G.m==k?' on':''}" data-gc="${k}">${v.t} · ${v.price} ${KC}</button>`).join('')}</div>
+<div class="${spin?'ga-spin':''}" style="--d:-${spin?Date.now()-G.t0:0}ms">${gaMachine()}${spin?`<i class="ga-drop" style="--c:${GA_R[x.r][1]}"></i>`:''}</div>
+<button class="bigb" data-gc="pull" ${spin?'disabled':''}>${spin?'Girando…':`Meter ${m.price} ${KC} y girar`}</button></div>${G.info?gaInfo():''}${G.st=='show'?`<div class="ga-ov"><div class="ga-prize" style="--c:${GA_R[x.r][1]}"><em>${GA_R[x.r][0]}</em><div>${gaPic(x)}</div><b>${esc(x.n)}</b><span>${x.dup?`¡Repetida! Te dan ${x.price} ${KC}`:x.t=='food'?'Va a la despensa de Kerman':x.t=='ro'?'Va a su ropero':x.t=='acc'?'Va a sus accesorios':'Va a la casita de Kerman'}</span><button class="pri" data-gc="ok">Aceptar</button></div></div>`:''}`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(!b||!gm||gm.g!='gacha')return;const v=b.dataset.gc;
+ if(v=='pull')return gaPull();if(v=='ok'){toast(gm.got.dup?'Monedas sumadas ✓':'Guardado en lo tuyo ✓');gm.st='idle';gm.got=null;return render(1)}if(v=='info')gm.info=!gm.info;else if(gm.st!='spin')gm.m=v;render(1)});
