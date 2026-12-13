@@ -142,7 +142,7 @@ function gamesV(){
 
 /* ---- tienda ---- */
 const SHOP=[ // {id,g:'p'|'m'|'g',emoji,name,price}
- {id:'v-peli',g:'p',emoji:'🎬',name:'Vale: elegir película o serie',price:10},
+ {id:'v-peli',g:'p',emoji:'🎬',name:'Elegir película o serie',price:10},
  {id:'v-comer',g:'p',emoji:'🍽️',name:'Yo elijo dónde comer',price:10},
  {id:'v-musica',g:'p',emoji:'🎵',name:'Tú eliges la música todo el día',price:10},
  {id:'v-abrazo',g:'p',emoji:'🤗',name:'Abrazo largo y besos sin apuro',price:10},
@@ -151,7 +151,7 @@ const SHOP=[ // {id,g:'p'|'m'|'g',emoji,name,price}
  {id:'v-helado',g:'m',emoji:'🍦',name:'Te invito un helado',price:25},
  {id:'v-cocino',g:'m',emoji:'🍳',name:'Te cocino lo que quieras',price:40},
  {id:'v-gano',g:'m',emoji:'🏳️',name:'Gano una discusión pequeña, sin reclamos',price:40},
- {id:'v-desayuno',g:'m',emoji:'🥞',name:'Desayuno en la cama',price:45},
+ {id:'v-desayuno',g:'m',emoji:'🥞',name:'Te compro un desayuno',price:45},
  {id:'v-paseo',g:'m',emoji:'🚶',name:'Paseo sorpresa',price:50},
  {id:'v-estrellas',g:'g',emoji:'🌙',name:'Picnic o noche de estrellas',price:80},
  {id:'v-cine',g:'g',emoji:'🎟️',name:'Salida al cine con todo incluido',price:100},
@@ -177,11 +177,18 @@ Object.assign(IC,{
  's_v-libre':_i('<path d="M4 18L3 7l5 4 4-7 4 7 5-4-1 11zM4 21h16"/>')});
 const SHOP_G=[['p','Vales pequeños'],['m','Vales medianos'],['g','Vales grandes']];
 
+let shopSec=''; // categoría abierta en la tienda ('' = portada)
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-a="zshop:"]')){shopSec='';return}
+ const b=e.target.closest('[data-sh]');if(!b)return;shopSec=b.dataset.sh;render(1);scrollTo(0,0)},true);
 function shopV(){
  const bal=me?`<div class="stat"><span>${KC} ${COINS(me)} ${KCN(COINS(me))}</span><span>⭐ ${PTS(me)} puntos</span></div><p class="sub" style="text-align:center">KermanCoins de ${esc(pname(me))}</p>`:'<p class="mu" style="text-align:center">Elige quién eres en Configuración para ver tus KermanCoins.</p>';
  const mx=me?Math.floor(PTS(me)/COIN):0,
  conv=me?`<div class="card xconv"><b>Cambiar puntos por ${KC} KermanCoins</b><p class="sub" style="margin:4px 0 6px">Cada ${COIN} puntos = 1 ${KC}. Mueve la barra para elegir cuántos cambiar.</p>${mx?`<input id="cv_r" type="range" min="1" max="${mx}" value="${mx}" step="1" aria-label="KermanCoins a obtener"><div class="xconv-r"><span><b id="cv_p">${mx*COIN}</b> puntos</span><span>→</span><span>${KC} <b id="cv_n">${mx}</b></span></div><button class="bigb" data-a="zconv:">Cambiar</button>`:`<p class="mu" style="text-align:center;margin:8px 0 0">Necesitas al menos ${COIN} puntos para cambiar. Tienes ${PTS(me)}.</p>`}</div>`:'';
- return hd('Tienda',1)+bal+conv+`<p class="sub" style="text-align:center;margin-top:12px">Lo que canjees aparecerá en tu perfil y le avisamos a la otra persona.</p>${SHOP_G.map(([k,n])=>`<div class="sec">${n}</div><div class="grid">${SHOP.filter(s=>s.g==k).map(s=>s.soon?`<div class="tile card" style="border-style:dashed"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>Próximamente</span></div>`:`<button class="tile card" data-a="zbuy:${s.id}"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>${KC} ${s.price}</span></button>`).join('')}</div>`).join('')}<div class="sec">Más</div><div class="grid">${SHOP.filter(s=>!s.g).map(s=>s.soon?`<div class="tile card" style="border-style:dashed"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>Próximamente</span></div>`:`<button class="tile card" data-a="zbuy:${s.id}"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>${KC} ${s.price}</span></button>`).join('')}${ktTile()}</div>`}
+ const tile=s=>s.soon?`<div class="tile card" style="border-style:dashed"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>Próximamente</span></div>`:`<button class="tile card" data-a="zbuy:${s.id}"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>${KC} ${s.price}</span></button>`;
+ if(shopSec=='vales')return hd('Tienda',1)+`<div style="text-align:center;margin-bottom:8px"><button class="chip" data-sh="">← Volver a la Tienda</button></div>`+bal+`<p class="sub" style="text-align:center;margin-top:12px">Lo que canjees aparecerá en tu perfil y le avisamos a la otra persona.</p>`+SHOP_G.map(([k,n])=>`<div class="sec">${n}</div><div class="grid">${SHOP.filter(s=>s.g==k).map(tile).join('')}</div>`).join('');
+ // cada categoría es un cuadro; para agregar otra (ej. estampillas) se suma un botón aquí
+ return hd('Tienda',1)+bal+conv+`<div class="grid" style="margin-top:16px"><button class="tile card" data-sh="vales"><i class="ic">${IC.s_s2}</i><b>Vales</b></button>${SHOP.filter(s=>!s.g).map(tile).join('')}</div>`}
 function convPts(n){
  n=Math.floor(+n);if(!me||!(n>0)||n*COIN>PTS(me)){toast('No te alcanzan los puntos');return}
  if(D){try{const F=firebase.firestore.FieldValue;D.doc('profiles/'+me).set({pts:F.increment(-n*COIN),coins:F.increment(n)},{merge:true}).catch(er);stAdd(me,{ganado:n})}catch(e){er(e)}}
