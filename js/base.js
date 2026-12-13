@@ -1,5 +1,5 @@
 /* ---- módulos: lo pesado se carga solo cuando se usa (la configuración, el tema y los datos son los mismos porque todo vive en la misma página) ---- */
-const MODS={juegos:{js:'js/juegos.js?v=4',css:'css/juegos.css?v=4'},calc:{js:'js/calc.js?v=1',css:'css/calc.css?v=1'},bano:{js:'js/bano.js?v=1',css:'css/bano.css?v=1'}};
+const MODS={juegos:{js:'js/juegos.js?v=5',css:'css/juegos.css?v=5'},calc:{js:'js/calc.js?v=1',css:'css/calc.css?v=1'},bano:{js:'js/bano.js?v=1',css:'css/bano.css?v=1'}};
 const modP={};
 function loadMod(n){if(modP[n])return modP[n];const m=MODS[n];if(!m)return Promise.reject(new Error('mod '+n));
  return modP[n]=new Promise((ok,no)=>{let k=0;const need=m.css?2:1,done=()=>{if(++k==need)ok()},fail=()=>{delete modP[n];no(new Error('mod '+n))};

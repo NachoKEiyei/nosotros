@@ -704,13 +704,15 @@ const GA_R=[['Común','#a9d9b0'],['Poco común','#a8d3ee'],['Raro','#c9b6ec'],['
 const gaTier=p=>p<=4?0:p<=11?1:p<=24?2:p<=39?3:4;
 const GA_F={ro:'ropa',acc:'acc',deco:'deco'};
 /* puede salir todo; si ropa, accesorio o deco ya es tuyo, se paga su valor en monedas */
-function gaPool(){
+function gaPool(m){
  return[...Object.entries(KFOOD).map(([id,f])=>({t:'food',id,n:f.n,price:KM_PRICE[id]})),
-  ...[['ro',ROPA],['acc',ACC],['deco',DECO]].flatMap(([t,L])=>L.map(x=>({t,id:x.id,n:x.n,price:x.price})))].filter(x=>x.price)}
+  ...[['ro',ROPA],['acc',ACC],['deco',DECO]].flatMap(([t,L])=>L.map(x=>({t,id:x.id,n:x.n,price:x.price})))/* vale legendario: solo en el premium (price solo define su rareza) */
+  ,...(m=='p'?[{t:'vale',id:'v-libre',n:'Vale: hago lo que quieras',price:60,k:6}]:[])].filter(x=>x.price)}
 /* probabilidad real de cada premio: rareza y, dentro de ella, lo más caro sale menos */
-function gaOdds(m){const P=gaPool(),W=GA_M[m].w,sum=GA_R.map((_,i)=>P.filter(x=>gaTier(x.price)==i).reduce((a,x)=>a+1/x.price,0)),tot=W.reduce((a,w,i)=>a+(sum[i]?w:0),0);
- return P.map(x=>{const r=gaTier(x.price);return{...x,r,pr:W[r]/tot*(1/x.price)/sum[r]}})}
+function gaOdds(m){const P=gaPool(m),W=GA_M[m].w,sum=GA_R.map((_,i)=>P.filter(x=>gaTier(x.price)==i).reduce((a,x)=>a+(x.k||1)/x.price,0)),tot=W.reduce((a,w,i)=>a+(sum[i]?w:0),0);
+ return P.map(x=>{const r=gaTier(x.price);return{...x,r,pr:W[r]/tot*((x.k||1)/x.price)/sum[r]}})}
 function gaPic(x){try{
+ if(x.t=='vale')return IC['s_'+x.id];
  if(x.t=='food')return FIC[x.id]||`<span class="ga-e">${KFOOD[x.id].e}</span>`;
  const src=x.t=='ro'?rpSrc(rpGet(x.id)):x.t=='acc'?accGet(x.id).src:dcSrc(DECO.find(d=>d.id==x.id));
  return `<img src="${src}" alt="">`}catch(e){return'<span class="ga-e">🎁</span>'}}
@@ -719,9 +721,10 @@ function gaPull(){const G=gm,m=GA_M[G.m];if(!G||G.st!='idle')return;
  const O=gaOdds(G.m);let r=Math.random(),it=O[O.length-1];for(const x of O){r-=x.pr;if(r<0){it=x;break}}
  addCoins(me,-m.price);
  if(it.t=='food')larderAdd(it.id,1);
+ else if(it.t=='vale'){const c={id:U(),n:it.n,e:'👑',v:it.id,t:today()};if(D){try{D.doc('profiles/'+me).set({canjes:firebase.firestore.FieldValue.arrayUnion(c)},{merge:true}).catch(er)}catch(e){er(e)}}else locP(me,{canjes:[...(prof(me).canjes||[]),c]});avisar(oth(),{id:'canje-'+c.id,k:'canje',who:me,n:it.n})}
  else if(((prof(me)||{})[GA_F[it.t]]||[]).includes(it.id)){it={...it,dup:1};addCoins(me,it.price)}
  else{const f=GA_F[it.t];if(D){try{D.doc('profiles/'+me).set({[f]:firebase.firestore.FieldValue.arrayUnion(it.id)},{merge:true}).catch(er)}catch(e){er(e)}}else locP(me,{[f]:[...(prof(me)[f]||[]),it.id]})}
- if(typeof stAdd=='function')stAdd(me,{gacha:1,gachaValor:it.t=='food'||it.dup?0:it.price});
+ if(typeof stAdd=='function')stAdd(me,{gacha:1,gachaValor:it.t=='food'||it.t=='vale'||it.dup?0:it.price});
  G.st='spin';G.got=it;G.t0=Date.now();sfx('pop');vib(30);render(1);
  setTimeout(()=>{if(gm!==G)return;G.st='show';sfx(it.r>=3?'win':'coin');vib([30,40,30]);render(1)},1700)}
 function gaBalls(){const c=GA_R.map(r=>r[1]);
@@ -741,6 +744,6 @@ function gachaV(){const G=gm,m=GA_M[G.m],spin=G.st=='spin',x=G.got;
  return hd('Gachapón',1)+`<div class="card ga"><i class="ga-i big">${IC.g_gacha}</i><div class="ga-top"><span>${KC} <b>${COINS(me)}</b></span><button class="chip" data-gc="info"><i class="ga-i">${IC.g_info}</i>Probabilidades</button></div>
 <div class="ga-modes">${Object.entries(GA_M).map(([k,v])=>`<button class="chip${G.m==k?' on':''}" data-gc="${k}">${v.t} · ${v.price} ${KC}</button>`).join('')}</div>
 <div class="${spin?'ga-spin':''}" style="--d:-${spin?Date.now()-G.t0:0}ms">${gaMachine()}${spin?`<i class="ga-drop" style="--c:${GA_R[x.r][1]}"></i>`:''}</div>
-<button class="bigb" data-gc="pull" ${spin?'disabled':''}>${spin?'Girando…':`Meter ${m.price} ${KC} y girar`}</button></div>${G.info?gaInfo():''}${G.st=='show'?`<div class="ga-ov"><div class="ga-prize" style="--c:${GA_R[x.r][1]}"><em>${GA_R[x.r][0]}</em><div>${gaPic(x)}</div><b>${esc(x.n)}</b><span>${x.dup?`¡Repetida! Te dan ${x.price} ${KC}`:x.t=='food'?'Va a la despensa de Kerman':x.t=='ro'?'Va a su ropero':x.t=='acc'?'Va a sus accesorios':'Va a la casita de Kerman'}</span><button class="pri" data-gc="ok">Aceptar</button></div></div>`:''}`}
+<button class="bigb" data-gc="pull" ${spin?'disabled':''}>${spin?'Girando…':`Meter ${m.price} ${KC} y girar`}</button></div>${G.info?gaInfo():''}${G.st=='show'?`<div class="ga-ov"><div class="ga-prize" style="--c:${GA_R[x.r][1]}"><em>${GA_R[x.r][0]}</em><div>${gaPic(x)}</div><b>${esc(x.n)}</b><span>${x.dup?`¡Repetida! Te dan ${x.price} ${KC}`:x.t=='vale'?'Va a tus canjes':x.t=='food'?'Va a la despensa de Kerman':x.t=='ro'?'Va a su ropero':x.t=='acc'?'Va a sus accesorios':'Va a la casita de Kerman'}</span><button class="pri" data-gc="ok">Aceptar</button></div></div>`:''}`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(!b||!gm||gm.g!='gacha')return;const v=b.dataset.gc;
  if(v=='pull')return gaPull();if(v=='ok'){toast(gm.got.dup?'Monedas sumadas ✓':'Guardado en lo tuyo ✓');gm.st='idle';gm.got=null;return render(1)}if(v=='info')gm.info=!gm.info;else if(gm.st!='spin')gm.m=v;render(1)});

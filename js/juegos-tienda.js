@@ -141,14 +141,47 @@ function gamesV(){
  +(mkOpen?topV():'')}
 
 /* ---- tienda ---- */
-const SHOP=[ // {id,emoji,name,price,soon:1}  · sin soon:1 y con price, se puede canjear
- {id:'v-peli',emoji:'🎬',name:'Vale: elegir película o serie',price:10},
- {id:'s1',emoji:'🎁',name:'Canjes',soon:1},{id:'s3',emoji:'✨',name:'Sorpresas',soon:1}];
+const SHOP=[ // {id,g:'p'|'m'|'g',emoji,name,price}
+ {id:'v-peli',g:'p',emoji:'🎬',name:'Vale: elegir película o serie',price:10},
+ {id:'v-comer',g:'p',emoji:'🍽️',name:'Yo elijo dónde comer',price:10},
+ {id:'v-musica',g:'p',emoji:'🎵',name:'Tú eliges la música todo el día',price:10},
+ {id:'v-abrazo',g:'p',emoji:'🤗',name:'Abrazo largo y besos sin apuro',price:10},
+ {id:'v-fotos',g:'p',emoji:'📸',name:'Sesión de fotos juntos',price:15},
+ {id:'v-masaje',g:'p',emoji:'💆',name:'Masaje de 15 minutos',price:20},
+ {id:'v-helado',g:'m',emoji:'🍦',name:'Te invito un helado',price:25},
+ {id:'v-cocino',g:'m',emoji:'🍳',name:'Te cocino lo que quieras',price:40},
+ {id:'v-gano',g:'m',emoji:'🏳️',name:'Gano una discusión pequeña, sin reclamos',price:40},
+ {id:'v-desayuno',g:'m',emoji:'🥞',name:'Desayuno en la cama',price:45},
+ {id:'v-paseo',g:'m',emoji:'🚶',name:'Paseo sorpresa',price:50},
+ {id:'v-estrellas',g:'g',emoji:'🌙',name:'Picnic o noche de estrellas',price:80},
+ {id:'v-cine',g:'g',emoji:'🎟️',name:'Salida al cine con todo incluido',price:100},
+ {id:'v-cena',g:'g',emoji:'🕯️',name:'Cena especial, yo invito',price:120},
+ {id:'v-dia',g:'g',emoji:'🗺️',name:'Un día entero planeado por mí',price:150},
+ {id:'s3',emoji:'✨',name:'Sorpresas',soon:1}];
+Object.assign(IC,{
+ 's_v-peli':_i('<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l17-4 .6 3.6M8 7.9l3 4M14 6.5l3 3.8"/>'),
+ 's_v-comer':_i('<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-3 2-3.5 7-3 10h3"/>'),
+ 's_v-musica':_i('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'),
+ 's_v-abrazo':_i('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 11.5q3.5 3 7 0"/>'),
+ 's_v-fotos':_i('<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>'),
+ 's_v-masaje':_i('<path d="M7 13V6a1.5 1.5 0 0 1 3 0v5V4.5a1.5 1.5 0 0 1 3 0V11V6a1.5 1.5 0 0 1 3 0v7l2-2a1.6 1.6 0 0 1 2.3 2.2L15 19q-6 4-8-6z"/>'),
+ 's_v-helado':_i('<path d="M7 10a5 5 0 0 1 10 0zM7.5 10L12 21l4.5-11"/>'),
+ 's_v-cocino':_i('<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6V4M13 6V3M17 6V4"/>'),
+ 's_v-gano':_i('<path d="M5 21V4M5 5q4-2 7 0t7 0v9q-4 2-7 0t-7 0"/>'),
+ 's_v-desayuno':_i('<path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1a3 3 0 0 1 0 6h-1.5M8 5V3M12 5V3M4 22h15"/>'),
+ 's_v-paseo':_i('<path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>'),
+ 's_v-estrellas':_i('<path d="M16 15A8 8 0 0 1 9 3a9 9 0 1 0 11 11 8 8 0 0 1-4 1zM17 4v4M15 6h4"/>'),
+ 's_v-cine':_i('<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM15 7v10"/>'),
+ 's_v-cena':_i('<path d="M9 10h6v11H9zM12 7c-2-1-1.5-3 0-5 1.5 2 2 4 0 5zM5 21h14"/>'),
+ 's_v-dia':_i('<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>'),
+ 's_v-libre':_i('<path d="M4 18L3 7l5 4 4-7 4 7 5-4-1 11zM4 21h16"/>')});
+const SHOP_G=[['p','Vales pequeños'],['m','Vales medianos'],['g','Vales grandes']];
+
 function shopV(){
  const bal=me?`<div class="stat"><span>${KC} ${COINS(me)} ${KCN(COINS(me))}</span><span>⭐ ${PTS(me)} puntos</span></div><p class="sub" style="text-align:center">KermanCoins de ${esc(pname(me))}</p>`:'<p class="mu" style="text-align:center">Elige quién eres en Configuración para ver tus KermanCoins.</p>';
  const mx=me?Math.floor(PTS(me)/COIN):0,
  conv=me?`<div class="card xconv"><b>Cambiar puntos por ${KC} KermanCoins</b><p class="sub" style="margin:4px 0 6px">Cada ${COIN} puntos = 1 ${KC}. Mueve la barra para elegir cuántos cambiar.</p>${mx?`<input id="cv_r" type="range" min="1" max="${mx}" value="${mx}" step="1" aria-label="KermanCoins a obtener"><div class="xconv-r"><span><b id="cv_p">${mx*COIN}</b> puntos</span><span>→</span><span>${KC} <b id="cv_n">${mx}</b></span></div><button class="bigb" data-a="zconv:">Cambiar</button>`:`<p class="mu" style="text-align:center;margin:8px 0 0">Necesitas al menos ${COIN} puntos para cambiar. Tienes ${PTS(me)}.</p>`}</div>`:'';
- return hd('Tienda',1)+bal+conv+`<p class="sub" style="text-align:center;margin-top:12px">Lo que canjees aparecerá en tu perfil y le avisamos a la otra persona.</p><div class="grid">${SHOP.map(s=>s.soon?`<div class="tile card" style="border-style:dashed"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>Próximamente</span></div>`:`<button class="tile card" data-a="zbuy:${s.id}"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>${KC} ${s.price}</span></button>`).join('')}${ktTile()}</div>`}
+ return hd('Tienda',1)+bal+conv+`<p class="sub" style="text-align:center;margin-top:12px">Lo que canjees aparecerá en tu perfil y le avisamos a la otra persona.</p>${SHOP_G.map(([k,n])=>`<div class="sec">${n}</div><div class="grid">${SHOP.filter(s=>s.g==k).map(s=>s.soon?`<div class="tile card" style="border-style:dashed"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>Próximamente</span></div>`:`<button class="tile card" data-a="zbuy:${s.id}"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>${KC} ${s.price}</span></button>`).join('')}</div>`).join('')}<div class="sec">Más</div><div class="grid">${SHOP.filter(s=>!s.g).map(s=>s.soon?`<div class="tile card" style="border-style:dashed"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>Próximamente</span></div>`:`<button class="tile card" data-a="zbuy:${s.id}"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>${KC} ${s.price}</span></button>`).join('')}${ktTile()}</div>`}
 function convPts(n){
  n=Math.floor(+n);if(!me||!(n>0)||n*COIN>PTS(me)){toast('No te alcanzan los puntos');return}
  if(D){try{const F=firebase.firestore.FieldValue;D.doc('profiles/'+me).set({pts:F.increment(-n*COIN),coins:F.increment(n)},{merge:true}).catch(er);stAdd(me,{ganado:n})}catch(e){er(e)}}
