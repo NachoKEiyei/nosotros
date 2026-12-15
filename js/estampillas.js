@@ -4,16 +4,19 @@
    2) agrega una línea en EST con un id corto, sin espacios
       price:N -> se vende en la Tienda por N KermanCoins (aparece en su edición: set)
       need:[ids] -> se desbloquea sola al juntar todas esas estampillas (no se vende)
+      gift:false -> no sale en los regalos al azar (igual se puede comprar)
       base:true -> siempre disponible para enviar, gratis
       sin price ni base -> solo se consigue cuando alguien te la envía en una carta
    3) si es una edición nueva, agrégala en ES_SETS
    Los ids no se deben cambiar después: se guardan en las cartas y en los perfiles. */
 const ES_SETS={ // cada edición tiene su nombre e icono (icon: una clave de ES_ICO)
- nav26:{name:'Edición Navideña 2026',short:'Navidad 2026',icon:'tree'}
+ nav26:{name:'Edición Navideña 2026',short:'Navidad 2026',icon:'tree'},
+ nosotros:{name:'Nosotros',short:'Nosotros',icon:'heart',shop:false} // shop:false -> no se vende en la Tienda (solo regalos y cartas)
  // ejemplo: pri27:{name:'Edición Primavera 2027',short:'Primavera 2027',icon:'flower'},
 };
 const ES_ICO={ // iconos de línea (24x24); para uno nuevo agrega una clave aquí
  stamps:'<rect x="3.5" y="2.5" width="17" height="19" rx="1" stroke-width="1.9" stroke-dasharray="0.01 2.8"/><rect x="6.6" y="5.6" width="10.8" height="12.8" rx="1" stroke-width="1.4"/><path d="M9.6 9.4l.5-2 1.2 1.2.7-1.5.7 1.5 1.2-1.2.5 2" stroke-width="1.2"/><circle cx="10.2" cy="12.2" r=".9"/><circle cx="13.8" cy="12.2" r=".9"/><path d="M9.8 15.1q2.2 1.9 4.4 0" stroke-width="1.4"/>',
+ heart:'<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z"/><path d="M18.5 3.5v3M17 5h3" stroke-width="1.4"/><path d="M9 11.2q1 1.1 2.2.4" stroke-width="1.3"/>',
  tree:'<path d="M12 2.4l.9 1.8 2 .3-1.45 1.4.35 2L12 7l-1.8.95.35-2L9.1 4.5l2-.3z" stroke-width="1.3"/><path d="M12 8.6l-3.2 3.8h1.8L7.5 16.3h2.2L6 20.4h12l-3.7-4.1h2.2l-3.1-3.9h1.8z"/><path d="M12 20.4v1.6"/><circle cx="11" cy="17.6" r=".6"/><circle cx="13.4" cy="14.4" r=".6"/>'
 };
 function esIc(k){return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ES_ICO[k]||ES_ICO.stamps}</svg>`}
@@ -25,6 +28,13 @@ const EST={
  trineo:{name:'Kerman en trineo',src:'estampillas/trineo.webp',set:'nav26',price:20},
  cocoa:{name:'Kerman con chocolate caliente',src:'estampillas/cocoa.webp',set:'nav26',price:25},
  muneco:{name:'Kerman y muñeco de nieve',src:'estampillas/muneco.webp',set:'nav26',price:30},
+ mesv:{name:'Mesversario',src:'estampillas/mesversario.webp',set:'nosotros'},
+ buzon:{name:'Cartas bajo el farol',src:'estampillas/buzon.webp',set:'nosotros'},
+ claveles:{name:'Claveles',src:'estampillas/claveles.webp',set:'nosotros'},
+ paraguas:{name:'Kerman bajo el paraguas',src:'estampillas/paraguas.webp',set:'nosotros'},
+ collar:{name:'Collar de corazones',src:'estampillas/collar.webp',set:'nosotros'},
+ casete:{name:'Nuestras canciones',src:'estampillas/casete.webp',set:'nosotros'},
+ paraguasoro:{name:'Kerman bajo el paraguas dorado',src:'estampillas/paraguas-oro.webp',set:'nosotros',need:['mesv','buzon','claveles','paraguas','collar','casete']},
  oro:{name:'Globo de nieve dorado',src:'estampillas/oro.webp',set:'nav26',need:['arbol','globo','media','trineo','cocoa','muneco']}
 };
 
@@ -66,6 +76,43 @@ function esCollect(l){
 }
 
 
+/* ---- regalos: una estampilla al azar que aún no tengas (nunca las secretas) ---- */
+const esPool=w=>Object.keys(EST).filter(id=>!EST[id].need&&EST[id].gift!==false&&!esHas(w,id));
+function esGift(w,extra,msg){
+ const L=esPool(w);if(!L.length)return null;
+ const id=L[Math.floor(Math.random()*L.length)];
+ try{
+  if(D)D.doc('profiles/'+w).set({...extra,stamps:firebase.firestore.FieldValue.arrayUnion(id)},{merge:true}).catch(er);
+  else locP(w,{...extra,stamps:[...esOwn(w),id]});
+ }catch(e){try{er(e)}catch(_){}return null}
+ toast((msg||'Nueva estampilla')+': '+EST[id].name+' 🎁');
+ return id}
+const esFecha=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+/* el día 3 de cada mes (mesversario): regalo de una estampilla que no tengas, una vez por mes y por perfil */
+let esMesDone='';
+function esMesTick(){
+ try{
+  const d=new Date();if(d.getDate()!=3||!me)return;
+  const k=esFecha(d).slice(0,7);if(esMesDone==k)return;
+  const p=(data.profiles||[]).find(x=>x.id==me);
+  if(D&&!p)return; // el perfil todavía no carga
+  if(p&&p.stampMes==k){esMesDone=k;return}
+  esMesDone=k;
+  esGift(me,{stampMes:k},'¡Es día 3! Estampilla de regalo');
+ }catch(e){}}
+setTimeout(esMesTick,4000);setInterval(esMesTick,30000);
+
+/* Kerman al 100% en todos sus estados: llama esKermanFull() cuando eso pase (máximo 1 regalo por día) */
+let esKDone='';
+function esKermanFull(){
+ try{
+  if(!me)return;const k=esFecha(new Date());
+  if(esKDone==k||(prof(me)||{}).stampKerman==k)return;
+  esKDone=k;
+  esGift(me,{stampKerman:k},'Kerman está feliz al 100%')
+ }catch(e){}}
+
 /* ---- venta en la Tienda ---- */
 const esBuying={};
 function esBuy(id){
@@ -96,12 +143,12 @@ const esSecKey=id=>{const n=EST[id].need||[];return n.length};
 
 /* la sección «Estampillas» de la Tienda: primero las ediciones, al tocar una se ven sus estampillas */
 function esShopV(sec,bal){
- const k=(sec||'').split(':')[1],G=esGroups().find(x=>x.k==k),
+ const k=(sec||'').split(':')[1],GS=esGroups().filter(g=>(ES_SETS[g.k]||{}).shop!==false).map(g=>({...g,reg:g.reg.filter(id=>EST[id].price)})).filter(g=>g.reg.length||g.sec.length),G=GS.find(x=>x.k==k),
  back=(t,l)=>`<div style="text-align:center;margin-bottom:8px"><button class="chip" data-sh="${t}">← ${l}</button></div>`,
  cnt=g=>{const all=g.reg.concat(g.sec);return me?all.filter(id=>esHas(me,id)).length:0};
  if(!G){
   return back('','Volver a la Tienda')+bal+`<p class="sub" style="text-align:center;margin-top:12px">Las estampillas se pegan en tus cartas. Cuando compras una es tuya para siempre y la puedes usar en todas las cartas que quieras.</p><div class="grid" style="margin-top:16px">`
-   +esGroups().map(g=>{const t=g.reg.length+g.sec.length;return `<button class="tile card" data-sh="estampillas:${esc(g.k)}"><i class="ic">${esSetIc(g.k)}</i><b>${esc((ES_SETS[g.k]||{}).short||esSetName(g.k))}</b><span>${me?cnt(g)+' de '+t:t+' estampillas'}</span></button>`}).join('')+`</div>`}
+   +GS.map(g=>{const t=g.reg.length+g.sec.length;return `<button class="tile card" data-sh="estampillas:${esc(g.k)}"><i class="ic">${esSetIc(g.k)}</i><b>${esc((ES_SETS[g.k]||{}).short||esSetName(g.k))}</b><span>${me?cnt(g)+' de '+t:t+' estampillas'}</span></button>`}).join('')+`</div>`}
  const card=id=>{const s=EST[id],own=me&&esHas(me,id),ok=me&&COINS(me)>=s.price;
   return `<div class="card es-pc${own?' es-own':''}"><img src="${esc(s.src)}" alt="Estampilla: ${esc(s.name)}" draggable="false"><b>${esc(s.name)}</b>${own?'<span class="es-got">✓ La tienes</span>':`<button type="button" class="es-buy${ok?'':' es-no'}" data-e="buy" data-i="${esc(id)}" aria-label="Comprar ${esc(s.name)} por ${s.price} KermanCoins">${KC} ${s.price}</button>`}</div>`},
  secret=id=>{const s=EST[id],own=me&&esHas(me,id),got=me?s.need.filter(x=>esHas(me,x)).length:0;
@@ -138,7 +185,7 @@ function esCol(w){
  esOv.className='es-ov';esOv.setAttribute('role','dialog');esOv.setAttribute('aria-modal','true');esOv.setAttribute('aria-label','Estampillas');esOv.tabIndex=-1;
  esOv.innerHTML=`<div class="es-in"><div class="es-hd"><b>Estampillas de ${esc(pname(w))}</b><span>${n} de ${ids.length}</span><button type="button" class="es-x" data-e="x" aria-label="Cerrar">✕</button></div>`
   +esGroups().map(grp).join('')
-  +`<p class="es-tip">Las estampillas nuevas las compras en la Tienda o llegan en las cartas que te envían.</p></div>`;
+  +`<p class="es-tip">Las estampillas nuevas las compras en la Tienda, te las regalan o llegan en las cartas que te envían.</p></div>`;
  document.body.appendChild(esOv);
  esOv.focus({preventScroll:true});
 }
