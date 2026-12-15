@@ -157,6 +157,7 @@ const SHOP=[ // {id,g:'p'|'m'|'g',emoji,name,price}
  {id:'v-cine',g:'g',emoji:'🎟️',name:'Salida al cine con todo incluido',price:100},
  {id:'v-cena',g:'g',emoji:'🕯️',name:'Cena especial, yo invito',price:120},
  {id:'v-dia',g:'g',emoji:'🗺️',name:'Un día entero planeado por mí',price:150},
+ {id:'v-libre',g:'g',emoji:'👑',name:'Hago lo que quieras',price:200},
  {id:'s3',emoji:'✨',name:'Sorpresas',soon:1}];
 Object.assign(IC,{
  's_v-peli':_i('<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l17-4 .6 3.6M8 7.9l3 4M14 6.5l3 3.8"/>'),
@@ -181,12 +182,18 @@ let shopSec=''; // categoría abierta en la tienda ('' = portada)
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-a="zshop:"]')){shopSec='';return}
  const b=e.target.closest('[data-sh]');if(!b)return;shopSec=b.dataset.sh;render(1);scrollTo(0,0)},true);
+// términos y condiciones de los canjes (la novia es el perfil 'e')
+const terminos=()=>{const ella=esc(pname('e')||'Ella'),li=a=>`<ul style="margin:6px 0;padding-left:20px;text-align:left">${a.map(t=>`<li style="margin-bottom:6px">${t}</li>`).join('')}</ul>`;
+ return `<details class="card" style="margin-top:14px;padding:12px 14px"><summary style="cursor:pointer;font-weight:700">📜 Términos y condiciones</summary>
+ <p class="sub" style="margin:10px 0 0"><b>Reglas para nosotros</b></p>${li(['Para que un canje sea válido, los dos debemos estar de acuerdo.','Si el canje implica gastar plata, se conversa el presupuesto con anterioridad para no generar un problema.','Los planes que necesitan tiempo (salidas, cenas, paseos) se avisan con anticipación.','Si no se puede cumplir ese día, no se pierde: se acuerda otra fecha.','Cada vale se usa una sola vez.'])}
+ <p class="sub" style="margin:10px 0 0"><b>Excepciones: siempre válidos</b></p>${li(['«Gano una discusión pequeña, sin reclamos» vale siempre, aunque no estemos de acuerdo.','«Hago lo que quieras» vale siempre.',`<b>${ella}</b> siempre podrá hacer válidos sus canjes, sin excepción, aunque las reglas digan lo contrario.`])}
+ <p class="sub" style="margin:10px 0 0">💗 Y ante todo: ningún vale obliga a nadie a hacer algo que le incomode o le haga daño.</p></details>`};
 function shopV(){
  const bal=me?`<div class="stat"><span>${KC} ${COINS(me)} ${KCN(COINS(me))}</span><span>⭐ ${PTS(me)} puntos</span></div><p class="sub" style="text-align:center">KermanCoins de ${esc(pname(me))}</p>`:'<p class="mu" style="text-align:center">Elige quién eres en Configuración para ver tus KermanCoins.</p>';
  const mx=me?Math.floor(PTS(me)/COIN):0,
  conv=me?`<div class="card xconv"><b>Cambiar puntos por ${KC} KermanCoins</b><p class="sub" style="margin:4px 0 6px">Cada ${COIN} puntos = 1 ${KC}. Mueve la barra para elegir cuántos cambiar.</p>${mx?`<input id="cv_r" type="range" min="1" max="${mx}" value="${mx}" step="1" aria-label="KermanCoins a obtener"><div class="xconv-r"><span><b id="cv_p">${mx*COIN}</b> puntos</span><span>→</span><span>${KC} <b id="cv_n">${mx}</b></span></div><button class="bigb" data-a="zconv:">Cambiar</button>`:`<p class="mu" style="text-align:center;margin:8px 0 0">Necesitas al menos ${COIN} puntos para cambiar. Tienes ${PTS(me)}.</p>`}</div>`:'';
  const tile=s=>s.soon?`<div class="tile card" style="border-style:dashed"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>Próximamente</span></div>`:`<button class="tile card" data-a="zbuy:${s.id}"><i class="ic">${IC['s_'+s.id]||s.emoji}</i><b>${esc(s.name)}</b><span>${KC} ${s.price}</span></button>`;
- if(shopSec=='vales')return hd('Tienda',1)+`<div style="text-align:center;margin-bottom:8px"><button class="chip" data-sh="">← Volver a la Tienda</button></div>`+bal+`<p class="sub" style="text-align:center;margin-top:12px">Lo que canjees aparecerá en tu perfil y le avisamos a la otra persona.</p>`+SHOP_G.map(([k,n])=>`<div class="sec">${n}</div><div class="grid">${SHOP.filter(s=>s.g==k).map(tile).join('')}</div>`).join('');
+ if(shopSec=='vales')return hd('Tienda',1)+`<div style="text-align:center;margin-bottom:8px"><button class="chip" data-sh="">← Volver a la Tienda</button></div>`+bal+`<p class="sub" style="text-align:center;margin-top:12px">Lo que canjees aparecerá en tu perfil y le avisamos a la otra persona.</p>`+terminos()+SHOP_G.map(([k,n])=>`<div class="sec">${n}</div><div class="grid">${SHOP.filter(s=>s.g==k).map(tile).join('')}</div>`).join('');
  // cada categoría es un cuadro; para agregar otra (ej. estampillas) se suma un botón aquí
  return hd('Tienda',1)+bal+conv+`<div class="grid" style="margin-top:16px"><button class="tile card" data-sh="vales"><i class="ic">${IC.s_s2}</i><b>Vales</b></button>${SHOP.filter(s=>!s.g).map(tile).join('')}</div>`}
 function convPts(n){
@@ -198,7 +205,7 @@ document.addEventListener('input',e=>{if(e.target.id!='cv_r')return;const n=+e.t
 function buy(id){
  const s=SHOP.find(x=>x.id==id);if(!s||s.soon||!me)return;
  if(COINS(me)<s.price){toast('Te faltan KermanCoins');return}
- if(!confirm('¿Canjear «'+s.name+'» por '+s.price+' KermanCoins?'))return;
+ if(!confirm('¿Canjear «'+s.name+'» por '+s.price+' KermanCoins?\nAl canjear aceptas los términos y condiciones.'))return;
  const c={id:U(),n:s.name,e:s.emoji,t:today()};
  if(D){try{const F=firebase.firestore.FieldValue;D.doc('profiles/'+me).set({coins:F.increment(-s.price),canjes:F.arrayUnion(c)},{merge:true}).catch(er)}catch(e){er(e)}}
  else locP(me,{coins:COINS(me)-s.price,canjes:[...(prof(me).canjes||[]),c]});
