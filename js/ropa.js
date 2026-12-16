@@ -10,6 +10,7 @@ const ROPA=[{id:'rp-1',n:'Conjunto murciélago',c:'heroes',price:35,pos:{x:4.9,y
  {id:'rp-7',n:'Soldado del Invierno',c:'heroes',price:55,ext:'webp',pos:{x:4.9,y:37.4,w:90.2}},
  {id:'rp-9',n:'Traje de Deadpool',c:'heroes',price:55,ext:'webp',pos:{x:4.9,y:37.6,w:90.2}},
  {id:'rp-10',n:'Nightcrawler',c:'heroes',price:60,ext:'webp',nb:1,pos:{x:2.9,y:4.7,w:94.6}},
+ {id:'yotaro',n:'Yotaro',c:'heroes',price:40,ext:'webp',nb:3,pos:{x:0,y:0,w:100}},
  {id:'rp-8',n:'Árbol de Navidad',c:'navidad',price:45,ext:'webp',nb:1,pos:{x:4.0,y:4.2,w:92.4}},
  {id:'rp-13',n:'Traje de Papá Noel',c:'navidad',price:40,ext:'webp',pos:{x:4.9,y:37.6,w:90.2}},
  {id:'rp-11',n:'Sirvienta gatita',c:'disfraces',price:50,ext:'webp',nb:2,pos:{x:7.2,y:9.2,w:86}},
@@ -21,8 +22,8 @@ const ROPA=[{id:'rp-1',n:'Conjunto murciélago',c:'heroes',price:35,pos:{x:4.9,y
  {id:'pillamaceleste',n:'Pijama celeste',c:'pijamas',price:25,ext:'webp',pos:{x:0,y:0,w:100}},
  {id:'pillamaazul',n:'Pijama azul',c:'pijamas',price:25,ext:'webp',pos:{x:0,y:0,w:100}},
  {id:'pillamarojo',n:'Pijama rojo',c:'pijamas',price:25,ext:'webp',alt:['pillamaroja'],pos:{x:0,y:0,w:100}},
- {id:'pillamarosa',n:'Pijama rosa',c:'pijamas',price:25,ext:'webp',pos:{x:0,y:0,w:100}},
- {id:'yotaro',n:'Yotaro',c:'disfraces',price:40,ext:'webp',pos:{x:0,y:0,w:100}}]; // pos = % sobre la imagen de Kerman
+ {id:'pillamarosa',n:'Pijama rosa',c:'pijamas',price:25,ext:'webp',pos:{x:0,y:0,w:100}}]; // pos = % sobre la imagen de Kerman
+/* nb:1/2 = corta el cuerpo del modelo por debajo de la ropa · nb:3 = difumina solo el brazo izquierdo del modelo (traje con el brazo levantado; ver .rpnb3 en app.css) */
 /* categorías de la tienda: para agregar otra, añade una línea aquí y pon c:'id' en la prenda */
 const RP_CATS=[{id:'deportes',n:'Ropa deportiva',i:'r_shirt'},{id:'heroes',n:'Superhéroes',i:'r_heroes'},{id:'casual',n:'Ropa casual',i:'r_shirt'},{id:'fantasia',n:'Fantasía y magia',i:'r_fantasia'},{id:'navidad',n:'Navidad',i:'r_navidad'},{id:'disfraces',n:'Disfraces',i:'r_tag'},{id:'pijamas',n:'Pijamas',i:'r_moon'}];
 Object.assign(IC,{r_navidad:_i('<path d="m12 3 5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>'),r_all:_i('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),r_shirt:_i('<path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2z"/>'),r_heroes:_i('<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m12.5 8-2.5 4h4l-2.5 4"/>'),r_fantasia:_i('<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/>'),r_tag:_i('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/>')});
@@ -36,7 +37,7 @@ const rpOv=(id,stage)=>{const r=rpGet(id);if(!r)return'';const p=rpPos(r);let x=
  if(stage){const S=RP_ST;x=(S.a*p.x/100*S.MW+S.bx)/S.W*100;y=(S.a*p.y/100*S.MH+S.by)/S.H*100;w=S.a*p.w/100*S.MW/S.W*100}
  return `<img class="kmcl" alt="" draggable="false"${r.alt?` data-alt="${r.alt.join(',')}" onerror="kmAlt(this)"`:''}${r.fr?` data-rpa="${r.id}"`:''} src="${rpSrc(r)}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${w.toFixed(2)}%">`};
 const RP_MODELO='ropa/modelo.png'; // maniquí: la rana sin ropa, para el preview de la tienda y el vestuario
-const rpPrev=(id,wa)=>`<div class="rpv"><img class="rpf${(rpGet(id)||{}).nb?' rpnb'+((rpGet(id)||{}).nb==2?' rpnb2':''):''}" alt="Kerman" draggable="false" src="${RP_MODELO}">${wa?accStack(id):(id?rpOv(id):'')}</div>`;
+const rpPrev=(id,wa)=>`<div class="rpv"><img class="rpf${(rpGet(id)||{}).nb?' rpnb'+((rpGet(id)||{}).nb>1?' rpnb'+(rpGet(id)||{}).nb:''):''}" alt="Kerman" draggable="false" src="${RP_MODELO}">${wa?accStack(id):(id?rpOv(id):'')}</div>`;
 let rpPv=null,rpVi=null,rpDir=0,rpX0=null;
 /* ---- Ropa puesta en Kerman ----
    Con ropa puesta, Kerman usa los cuadros SIN flor (ropa/ropa-*.webp, carpeta ropa) y la prenda va encima.
