@@ -43,6 +43,8 @@ const esOwn=w=>{const a=(prof(w)||{}).stamps;return Array.isArray(a)?a.filter(es
 const esNeed=(w,id)=>{const n=EST[id]&&EST[id].need;return !!(n&&n.length&&n.every(x=>esOk(x)&&(!!EST[x].base||esOwn(w).includes(x))))};
 const esHas=(w,id)=>esOk(id)&&(!!EST[id].base||esOwn(w).includes(id)||esNeed(w,id));
 const esList=w=>Object.keys(EST).filter(id=>esHas(w,id));
+/* los const de un script no cuelgan de window: se exponen para que correo.js y otros los encuentren */
+try{Object.assign(window,{EST,esOk,esOwn,esNeed,esHas,esList})}catch(e){}
 
 /* la imagen de una estampilla; k = 'env' (sobre) o 'paper' (carta abierta) */
 function esStamp(id,k){
@@ -74,6 +76,13 @@ function esCollect(l){
   toast('Nueva estampilla: '+EST[id].name);
  }catch(e){esDone[id]=0}
 }
+
+/* red de seguridad: si hay cartas que ya recibiste y abriste con una estampilla que aún no tienes en el perfil, la guarda */
+function esSweep(){
+ try{if(!me||!data||!Array.isArray(data.letters))return;
+  data.letters.forEach(l=>{if(l&&l.to==me&&l.read&&esOk(l.stamp)&&!esHas(me,l.stamp))esCollect(l)})
+ }catch(e){}}
+setTimeout(esSweep,5000);setInterval(esSweep,30000);
 
 
 /* ---- regalos: una estampilla al azar que aún no tengas (nunca las secretas) ---- */

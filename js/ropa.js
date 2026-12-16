@@ -27,7 +27,9 @@ const ROPA=[{id:'rp-1',n:'Conjunto murciélago',c:'heroes',price:35,pos:{x:4.9,y
 const RP_CATS=[{id:'deportes',n:'Ropa deportiva',i:'r_shirt'},{id:'heroes',n:'Superhéroes',i:'r_heroes'},{id:'casual',n:'Ropa casual',i:'r_shirt'},{id:'fantasia',n:'Fantasía y magia',i:'r_fantasia'},{id:'navidad',n:'Navidad',i:'r_navidad'},{id:'disfraces',n:'Disfraces',i:'r_tag'},{id:'pijamas',n:'Pijamas',i:'r_moon'}];
 Object.assign(IC,{r_navidad:_i('<path d="m12 3 5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>'),r_all:_i('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),r_shirt:_i('<path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2z"/>'),r_heroes:_i('<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m12.5 8-2.5 4h4l-2.5 4"/>'),r_fantasia:_i('<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/>'),r_tag:_i('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/>')});
 const rpFrame=(r,k)=>'ropa/'+r.id+'-'+(k+1)+'.webp',rpSrc=r=>r.fr?rpFrame(r,r.seq?r.seq[0]:0):'ropa/'+r.id+'.'+(r.ext||'png'),rpGet=id=>ROPA.find(r=>r.id==id);
-const rpOwn=()=>(me&&prof(me).ropa)||[],rpOn=()=>{let o=me&&prof(me).ropaOn;try{if(vtNight()){const P=rpOwn().filter(i=>i.startsWith('pillama'));if(P.length&&!P.includes(o))o=P[0]}}catch(e){}return o&&rpOwn().includes(o)?o:''};
+const rpOwn=()=>(me&&prof(me).ropa)||[],rpNk=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4-432e5)/864e5)},rpNOf=id=>{try{return vtNight()?{ropaN:{k:rpNk(),id:id}}:{}}catch(e){return{}}},
+rpOn=()=>{const p=me?prof(me):null;let o=p&&p.ropaOn;try{if(vtNight()){const N=p&&p.ropaN; /* de noche se pone pijama solo, pero si eliges otra ropa (o ninguna) esa noche, se respeta */
+ if(N&&N.k==rpNk()&&(N.id===''||rpOwn().includes(N.id)))o=N.id;else{const P=rpOwn().filter(i=>i.startsWith('pillama'));if(P.length&&!P.includes(o))o=P[0]}}}catch(e){}return o&&rpOwn().includes(o)?o:''};
 const rpAdjAll=()=>({});try{localStorage.removeItem('nos-rpf')}catch(e){}
 const rpPos=r=>({...r.pos,...(rpAdjAll()[r.id]||{})});
 const rpOv=(id,stage)=>{const r=rpGet(id);if(!r)return'';const p=rpPos(r);let x=p.x,y=p.y,w=p.w;
@@ -82,11 +84,29 @@ const accOv=(id,stage)=>{const a=accGet(id);if(!a)return'';const g=accGeom(a,sta
 const accLayer=(l,stage)=>accL().filter(id=>accLy(id)==l).map(id=>accOv(id,stage)).join(''),accStack=(rid,stage)=>accLayer(0,stage)+(rid?rpOv(rid,stage):'')+accLayer(1,stage);
 function accRefresh(){document.querySelectorAll('img[data-ac]').forEach(i=>{const a=accGet(i.dataset.ac);if(!a)return;const g=accGeom(a,!i.closest('.rpv'));i.style.left=g.x.toFixed(2)+'%';i.style.top=g.y.toFixed(2)+'%';i.style.width=g.w.toFixed(2)+'%';i.style.transform='scale('+g.s+')'})}
 function kmAlt(i){const l=(i.dataset.alt||'').split(',').filter(Boolean),n=l.shift();if(!n){i.onerror=null;return}i.dataset.alt=l.join(',');i.src=i.src.replace(/[^\/]+(\.\w+)$/,n+'$1')}
-let vtRain=false;const vtNight=()=>{const h=new Date().getHours();return h>=19||h<7},dcSrc=it=>it.srcR&&vtRain?it.srcR:it.srcN&&vtNight()?it.srcN:it.src;
-const vtSwap=()=>{const it=DECO.find(d=>d.id=='dc-ventana');if(!it)return;const u=dcSrc(it);document.querySelectorAll('img[data-d="dc-ventana"],.dcimg[src*="ventana"]').forEach(i=>{if(!i.src.endsWith(u))i.src=u})};
+/* ---- hora real del atardecer y amanecer donde vives (por fecha y ubicación) ---- */
+const VT_DEF=[-35.5,-71.7]; // Maule, Chile (por si no hay ubicación guardada)
+function vtLL(){let L=null;try{L=wxLoc()}catch(e){}let la=null,lo=null;const g=(o,ks)=>{for(const k of ks)if(o&&o[k]!=null&&isFinite(+o[k]))return +o[k];return null};
+ if(Array.isArray(L)){la=+L[0];lo=+L[1]}else if(L){la=g(L,['lat','latitude','la']);lo=g(L,['lon','lng','longitude','lo'])}
+ if(la==null||lo==null||!isFinite(la)||!isFinite(lo)||Math.abs(la)>66||Math.abs(lo)>180)return VT_DEF;return[la,lo]}
+let vtSC={k:'',r:null,s:null};
+function vtSunDay(){const d=new Date(),k=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();if(vtSC.k==k)return vtSC;
+ const[la,lo]=vtLL(),R=Math.PI/180,Y=d.getFullYear(),M=d.getMonth(),D=d.getDate(),N=Math.floor((Date.UTC(Y,M,D)-Date.UTC(Y,0,0))/864e5),lh=lo/15,noon=new Date(Y,M,D,12).getTime();
+ const calc=up=>{const t=N+((up?6:18)-lh)/24,m=.9856*t-3.289;let L=(m+1.916*Math.sin(m*R)+.02*Math.sin(2*m*R)+282.634)%360;if(L<0)L+=360;
+  let ra=Math.atan(.91764*Math.tan(L*R))/R;ra=(ra%360+360)%360;ra+=Math.floor(L/90)*90-Math.floor(ra/90)*90;ra/=15;
+  const sd=.39782*Math.sin(L*R),cd=Math.cos(Math.asin(sd)),ch=(Math.cos(90.833*R)-sd*Math.sin(la*R))/(cd*Math.cos(la*R));if(ch>1||ch<-1)return null;
+  let H=Math.acos(ch)/R;if(up)H=360-H;H/=15;const T=H+ra-.06571*t-6.622,ut=((T-lh)%24+24)%24;let ms=Date.UTC(Y,M,D)+ut*36e5;
+  while(ms-noon>432e5)ms-=864e5;while(noon-ms>432e5)ms+=864e5;return ms};
+ return vtSC={k,r:calc(1),s:calc(0)}}
+/* 0 = de día · 1 = de noche; cambia de a poco (≈30 min antes y después del amanecer/atardecer) */
+function vtDark(n){n=n||Date.now();const S=vtSunDay();if(S.r==null||S.s==null){const h=new Date(n).getHours();return h>=19||h<7?1:0}
+ const W=18e5,ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+ if(n<S.r-W)return 1;if(n<S.r+W)return 1-ss((n-(S.r-W))/(2*W));if(n<S.s-W)return 0;if(n<S.s+W)return ss((n-(S.s-W))/(2*W));return 1}
+let vtRain=false;const vtNight=()=>vtDark()>=.5,dcSrc=it=>it.srcR&&vtRain?it.srcR:it.srcN&&vtNight()?it.srcN:it.src;
+const vtSwap=()=>{try{document.documentElement.style.setProperty('--kmdk',vtDark().toFixed(3))}catch(e){}const it=DECO.find(d=>d.id=='dc-ventana');if(!it)return;const u=dcSrc(it);document.querySelectorAll('img[data-d="dc-ventana"],.dcimg[src*="ventana"]').forEach(i=>{if(!i.src.endsWith(u))i.src=u})};
 const VT_R=c=>(c>=51&&c<=67)||(c>=80&&c<=82)||c>=95;
 function vtWx(){const L=wxLoc();if(!L)return;wxFor(L).then(E=>{if(!E)return;const d=new Date(),k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':00',h=E.h[k];if(!h)return;const r=VT_R(h.c);if(r!==vtRain){vtRain=r;vtSwap()}})}
-setInterval(()=>{vtWx();vtSwap()},6e4);setTimeout(vtWx,3000);
+setInterval(()=>{vtWx();vtSwap()},6e4);setTimeout(vtWx,3000);vtSwap();
 Object.assign(IC,{r_moon:_i('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>')});
 document.addEventListener('pointerdown',e=>{const v=e.target.closest&&e.target.closest('.rpst .rpv');if(!v||!accSel||!accL().includes(accSel))return;e.stopPropagation();rpX0=null;const r=v.getBoundingClientRect(),o=accAdj()[accSel]||(accAdj()[accSel]={});accDg={id:accSel,x:e.clientX,y:e.clientY,w:r.width,h:r.height,dx:o.dx||0,dy:o.dy||0};try{v.setPointerCapture(e.pointerId)}catch(x){}},true);
 document.addEventListener('pointermove',e=>{if(!accDg)return;const o=accAdj()[accDg.id];o.dx=+(accDg.dx+(e.clientX-accDg.x)/accDg.w*100).toFixed(2);o.dy=+(accDg.dy+(e.clientY-accDg.y)/accDg.h*100).toFixed(2);accRefresh()});
@@ -166,7 +186,7 @@ document.addEventListener('input',e=>{const id=e.target&&e.target.id;if(!id||id.
  const up=e=>{if(!d)return;d=null;try{localStorage.setItem('nos-bed',JSON.stringify(bjGet()))}catch(x){}};
  document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true)})();
 /* ---- Decoración con vida: lámpara que se enciende de noche, arbolito que titila, Kerman camina a su cama ---- */
-const lampOn=()=>{const h=new Date().getHours();return dcOwn().includes('dc-lampara')&&(h>=19||h<7)&&!kmSleeping()};
+const lampOn=()=>dcOwn().includes('dc-lampara')&&vtNight()&&!kmSleeping();
 const DFX_TREE=[[.58,.38],[.40,.52],[.33,.66],[.62,.60],[.27,.80],[.72,.78],[.50,.28],[.45,.74]];
 const kmDfxInner=()=>{let h='';const sl=kmSleeping(),g=id=>DECO.find(x=>x.id==id);
  if(lampOn()){const o=dcD(g('dc-lampara'));h+=`<i class="dcglow" style="left:${o.x}%;bottom:calc(${o.b}px + ${(o.w*2.967*.8).toFixed(2)}cqw);width:${(o.w*5.5).toFixed(2)}cqw;height:${(o.w*5.5).toFixed(2)}cqw"></i>`}
@@ -255,12 +275,13 @@ function rpVMd(){const L=rpList(),i=Math.max(0,Math.min(L.length-1,rpVi)),id=L[i
 function rpBuy(id){const r=rpGet(id);if(!r||!me)return;
  if(rpOwn().includes(id)){toast('Ya la tienes ✓');return}
  if(COINS(me)<r.price){toast('Te faltan KermanCoins');return}
- if(D){try{const F=firebase.firestore.FieldValue;D.doc('profiles/'+me).set({coins:F.increment(-r.price),ropa:F.arrayUnion(id),ropaOn:id},{merge:true}).catch(er)}catch(e){er(e)}}
- else locP(me,{coins:COINS(me)-r.price,ropa:[...rpOwn(),id],ropaOn:id});
+ if(D){try{const F=firebase.firestore.FieldValue;D.doc('profiles/'+me).set({coins:F.increment(-r.price),ropa:F.arrayUnion(id),ropaOn:id,...rpNOf(id)},{merge:true}).catch(er)}catch(e){er(e)}}
+ else locP(me,{coins:COINS(me)-r.price,ropa:[...rpOwn(),id],ropaOn:id,...rpNOf(id)});
  stAdd(me,{gastado:r.price});avisar(oth(),{id:'ropa-'+U(),k:'canje',who:me,n:'Ropa de Kerman: '+r.n});
  rpPv=null;toast('¡Comprada! Kerman ya la lleva puesta 🐸');render(1)}
 function rpEquip(id){if(!me)return;
- if(D){try{D.doc('profiles/'+me).set({ropaOn:id},{merge:true}).catch(er)}catch(e){er(e)}}else locP(me,{ropaOn:id});
+ const o=vtNight()?{ropaN:{k:rpNk(),id:id}}:{ropaOn:id}; /* de noche solo cambia la ropa de esa noche (la de día queda guardada) */
+ if(D){try{D.doc('profiles/'+me).set(o,{merge:true}).catch(er)}catch(e){er(e)}}else locP(me,o);
  toast(id?'¡Kerman se la puso! 👕':'Kerman sin ropa');render(1)}
 /* ---- ropa animada: r.fr = nº de cuadros (ropa/<id>-1.webp …), r.seq = orden en que se reproducen ---- */
 const rpPre=()=>ROPA.forEach(r=>{for(let k=0;k<(r.fr||0);k++){const i=new Image();i.src=rpFrame(r,k)}});
