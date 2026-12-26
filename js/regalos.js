@@ -27,12 +27,14 @@ function pedir(titulo){return new Promise(ok=>{const c=document.createElement('d
   c.querySelector('b').textContent=titulo;const i=c.querySelector('input'),[si,no]=c.querySelectorAll('button');
   const fin=v=>{c.remove();ok(v)};si.onclick=()=>fin(i.value);no.onclick=()=>fin(null);i.onkeydown=e=>{if(e.key=='Enter')fin(i.value)};
   document.body.appendChild(c);i.focus()})}
+let libre=null; // perfil desbloqueado; vive solo en memoria, se borra al cerrar o recargar
 async function candado(){
+  if(libre===me)return true;
   let h;if(D){const d=await ref().get();h=d.exists&&d.data().pin}else h=localStorage.getItem(key()+'-pin');
   const x=await pedir(h?'Tu clave de Regalos':'Crea una clave (mínimo 4)');if(x===null)return false;
-  if(h){if(await huella(x)===h)return true;aviso('Clave incorrecta');return false}
+  if(h){if(await huella(x)===h){libre=me;return true}aviso('Clave incorrecta');return false}
   if(x.length<4){aviso('La clave es muy corta');return false}
-  const n=await huella(x);if(D)await ref().set({pin:n},{merge:true});else localStorage.setItem(key()+'-pin',n);return true}
+  const n=await huella(x);if(D)await ref().set({pin:n},{merge:true});else localStorage.setItem(key()+'-pin',n);libre=me;return true}
 async function abrir(){
   if(abriendo||document.getElementById('rgBox'))return;abriendo=1;
   try{
@@ -53,11 +55,13 @@ function icono(g){
   else Object.entries({width:'28',height:'28',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'}).forEach(([k,v])=>n.setAttribute(k,v));
   n.setAttribute('viewBox','0 0 24 24');n.innerHTML=d;return n.outerHTML}
 function recuadro(){
+  if(libre&&libre!==me)libre=null; // cambiar de perfil vuelve a pedir la clave
   if(V!='home'||document.getElementById('rgTile'))return;
   const g=document.querySelector('#app .grid');if(!g)return;
   const b=document.createElement('button');b.id='rgTile';b.type='button';b.className='tile card';
   b.innerHTML='<i class="ic">'+icono(g)+'</i><b>Planificador de regalos</b><span>Registra todas tus ideas de regalos</span>';
-  b.onclick=abrir;g.appendChild(b)}
+  b.onclick=abrir;const cfg=[...document.querySelectorAll('#app button,#app a')].find(e=>/configuraci/i.test(e.textContent+' '+(e.getAttribute('aria-label')||'')));
+  if(cfg)cfg.before(b);else g.appendChild(b)}
 new MutationObserver(recuadro).observe(document.getElementById('app'),{childList:true,subtree:true});
 addEventListener('pagehide',flush);
 recuadro();
