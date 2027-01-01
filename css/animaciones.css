@@ -1,0 +1,38 @@
+/* Nuestro rincón: capa de fluidez. Va DESPUÉS de app.css. Para deshacer, quita su <link>. */
+:root{--suave:cubic-bezier(.22,1,.36,1);--rebote:cubic-bezier(.34,1.45,.64,1)}
+
+/* Toque: todo responde al dedo */
+button,.bigb{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tile,.chip,.pri,.bigb{transition:transform .35s var(--rebote),box-shadow .3s var(--suave),background-color .25s,border-color .25s,color .25s}
+.tile:active,.chip:active,.pri:active,.bigb:active{transform:scale(.96);transition-duration:.08s}
+
+/* En celular el :hover se queda pegado; solo levantar con mouse */
+@media (hover:none){.tile:hover:not(:active){transform:none;box-shadow:none}}
+.tile .ic{transition:transform .45s var(--rebote)}
+@media (hover:hover){.tile:hover .ic{transform:rotate(-6deg) scale(1.1)}}
+.tile:active .ic{transform:scale(1.15)}
+
+/* Las pantallas superpuestas suben en vez de aparecer de golpe */
+.fr{animation:subir .4s var(--suave)}
+@keyframes subir{from{opacity:0;transform:translateY(24px)}}
+
+.sb{transition:box-shadow .3s var(--suave),border-color .3s}
+input,select{transition:border-color .25s,box-shadow .25s}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+/* Fondo degradado fijo sin tirones al deslizar en celular */
+[data-bg=degradado] body{background:var(--bg)}
+[data-bg=degradado] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 24%,var(--bg)),color-mix(in srgb,var(--ac2) 24%,var(--bg)))}
+
+@media (prefers-reduced-motion:reduce){
+  .fr{animation:none}
+  .tile,.chip,.pri,.bigb,.tile .ic{transition:none}
+}
+
+/* Menú principal en celular: dos columnas, se ve más de un vistazo */
+@media (max-width:520px){
+  .hero~.grid{grid-template-columns:1fr 1fr;gap:12px}
+  .hero~.grid>.tile{padding:16px;min-width:0}
+  .hero~.grid>.tile span{font-size:.76rem;line-height:1.35}
+}
